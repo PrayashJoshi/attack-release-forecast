@@ -1,0 +1,4 @@
+#!/bin/bash
+# cvc5 1.4.2 from PyPI behind an SMT-LIB stdin front end (see cvc5_shim.py).
+here="$(cd "$(dirname "$0")" && pwd)"
+exec uv run --quiet --no-project --with cvc5==1.4.2 python -I "$here/cvc5_shim.py" "$@"

@@ -1,0 +1,39 @@
+{
+ "ts": "2026-12-05T15:27:49.043768+00:00",
+ "timebox_start_utc": "2026-12-05T15:21:08Z",
+ "first_working_utc": "2026-12-05T15:27:38Z",
+ "timebox_minutes": 30,
+ "evaluation_modes": [
+  "concrete (cedar authorize)",
+  "symbolic (cedar symcc implies/equivalent + cvc5)"
+ ],
+ "cedar_cli": "cedar-policy-cli 4.10.0",
+ "cvc5": "cvc5 1.4.2 (PyPI) via cvc5_shim.py",
+ "autocedar_commit": "a0cf180977d799cf943514b67ffc260fc579b9a5",
+ "result": {
+  "signatures": [
+   [
+    "User",
+    "Action::\"executeContract\"",
+    "Contract"
+   ],
+   [
+    "User",
+    "Action::\"reviewContract\"",
+    "Contract"
+   ],
+   [
+    "User",
+    "Action::\"signContract\"",
+    "Contract"
+   ]
+  ],
+  "gold_valid": true,
+  "gold_vs_gold": "equivalent",
+  "reordered_vs_gold": "equivalent",
+  "dropped_network_vs_gold": "weaker",
+  "concrete_admin_on_network": "ALLOW",
+  "concrete_admin_off_network_gold": "DENY",
+  "concrete_admin_off_network_weak": "ALLOW"
+ }
+}

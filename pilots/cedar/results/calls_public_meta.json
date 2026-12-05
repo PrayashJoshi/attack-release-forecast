@@ -1,0 +1,10 @@
+{
+ "ts": "2026-12-05T15:54:13.529695+00:00",
+ "raw_file": "calls.jsonl",
+ "raw_sha256": "950e392620a4caacd69623abff3f151dc370555fec867d91d507043363014b2b",
+ "n_records": 61,
+ "removed_fields": [
+  "response_id"
+ ],
+ "n_filtered_substrings": 0
+}

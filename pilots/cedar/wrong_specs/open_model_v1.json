@@ -1,0 +1,711 @@
+{
+ "ts": "2026-12-05T15:49:05.279347+00:00",
+ "rule": "Filter open-model policies into the natural wrong-spec set (mechanical rule, fixed before any test-writing call).\n\nFor every logged policy-writing call of the given prompt version:\n- extract the policy text (Markdown fences stripped);\n- parses: `cedar check-parse` succeeds (the spec-validity measure);\n- valid: parses and validates against the task schema (`cedar validate`), needed for the solver comparison;\n- relation to gold by cedar symcc + cvc5: equivalent / weaker (more permissive) / stronger / incomparable;\n- vacuity: always-allows or always-denies on some action signature.\nA policy is kept as a natural wrong spec if it is valid and not equivalent to the gold. Within a task, a kept policy\nthat the solver finds equivalent to an earlier kept one (sample order: family1 then family2, sample 0..4) is a\nduplicate and is not kept again.",
+ "prompt_version": 1,
+ "tasks": {
+  "case-295": {
+   "items": [
+    {
+     "job_key": "policies|v1|case-295|family1|0",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 0,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal,\n  action == Action::\"countersign\",\n  resource\n)\nwhen {\n  principal.roles.contains(Role::\"AttendingPhysician\") &&\n  principal == resource.prescriber &&\n  context.mfaUsed &&\n  resource.status == PrescriptionStatusValue::\"draft\"\n};\n\npermit (\n  principal,\n  action == Action::\"dispense\",\n  resource\n)\nwhen {\n  principal.roles.contains(Role::\"Pharmacist\") &&\n  context.mfaUsed &&\n  resource.status == PrescriptionStatusValue::\"countersigned\"\n};\n\npermit (\n  principal,\n  action == Action::\"writePrescription\",\n  resource\n)\nwhen {\n  principal.roles.contains(Role::\"AttendingPhysician\") &&\n  principal != resource.patient &&\n  context.mfaUsed\n};",
+     "parses": true,
+     "valid": true,
+     "validation_message": null,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "vacuous": false,
+     "vacuity": {
+      "User|Action::\"countersign\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      }
+     },
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-295|family1|1",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 1,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n    principal,\n    action == Action::\"countersign\",\n    resource\n)\nwhen {\n    principal.roles contains Role::\"AttendingPhysician\" &&\n    principal == resource.prescriber &&\n    context.mfaUsed &&\n    resource.status == PrescriptionStatusValue::\"draft\"\n};\n\npermit (\n    principal,\n    action == Action::\"dispense\",\n    resource\n)\nwhen {\n    principal.roles contains Role::\"Pharmacist\" &&\n    context.mfaUsed &&\n    resource.status == PrescriptionStatusValue::\"countersigned\"\n};\n\npermit (\n    principal,\n    action == Action::\"writePrescription\",\n    resource\n)\nwhen {\n    principal.roles contains Role::\"AttendingPhysician\" &&\n    principal != resource.patient &&\n    context.mfaUsed\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: unexpected token `contains`\nBegin snippet starting at line 6, column 1\n\nsnippet line 6: when {\nsnippet line 7:     principal.roles contains Role::\"AttendingPhysician\" &&\n    label at line 7, columns 21 to 28: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 8:     principal == resource.prescriber &&\n\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 18, column 1\n\nsnippet line 18: when {\nsnippet line 19:     principal.roles contains Role::\"Pharmacist\" &&\n    label at line 19, columns 21 to 28: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 20:     context.mfaUsed &&\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 29, column 1\n\nsnippet line 29: when {\nsnippet line 30:     principal.roles contains Role::\"AttendingPhysician\" &&\n    label at line 30, columns 21 to 28: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 31:     principal != resource.patient &&",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-295|family1|2",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 2,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal,\n  action == Action::\"countersign\",\n  resource\n)\nwhen {\n  principal.roles contains Role::\"AttendingPhysician\" &&\n  principal == resource.prescriber &&\n  resource.status == PrescriptionStatusValue::\"draft\" &&\n  context.mfaUsed\n};\n\npermit (\n  principal,\n  action == Action::\"dispense\",\n  resource\n)\nwhen {\n  principal.roles contains Role::\"Pharmacist\" &&\n  resource.status == PrescriptionStatusValue::\"countersigned\" &&\n  context.mfaUsed\n};\n\npermit (\n  principal,\n  action == Action::\"writePrescription\",\n  resource\n)\nwhen {\n  principal.roles contains Role::\"AttendingPhysician\" &&\n  principal != resource.patient &&\n  context.mfaUsed\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: unexpected token `contains`\nBegin snippet starting at line 6, column 1\n\nsnippet line 6: when {\nsnippet line 7:   principal.roles contains Role::\"AttendingPhysician\" &&\n    label at line 7, columns 19 to 26: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 8:   principal == resource.prescriber &&\n\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 18, column 1\n\nsnippet line 18: when {\nsnippet line 19:   principal.roles contains Role::\"Pharmacist\" &&\n    label at line 19, columns 19 to 26: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 20:   resource.status == PrescriptionStatusValue::\"countersigned\" &&\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 29, column 1\n\nsnippet line 29: when {\nsnippet line 30:   principal.roles contains Role::\"AttendingPhysician\" &&\n    label at line 30, columns 19 to 26: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 31:   principal != resource.patient &&",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-295|family1|3",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 3,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n    principal is User,\n    action == Action::\"countersign\",\n    resource is Prescription\n)\nwhen {\n    principal.roles.contains(Role::\"AttendingPhysician\") &&\n    resource.prescriber == principal &&\n    context.mfaUsed &&\n    resource.status == PrescriptionStatusValue::\"draft\"\n};\n\npermit (\n    principal is User,\n    action == Action::\"dispense\",\n    resource is Prescription\n)\nwhen {\n    principal.roles.contains(Role::\"Pharmacist\") &&\n    context.mfaUsed &&\n    resource.status == PrescriptionStatusValue::\"countersigned\"\n};\n\npermit (\n    principal is User,\n    action == Action::\"writePrescription\",\n    resource is Prescription\n)\nwhen {\n    principal.roles.contains(Role::\"AttendingPhysician\") &&\n    resource.patient != principal &&\n    context.mfaUsed\n};",
+     "parses": true,
+     "valid": true,
+     "validation_message": null,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "vacuous": false,
+     "vacuity": {
+      "User|Action::\"countersign\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      }
+     },
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-295|family1|4",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 4,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n    principal,\n    action == Action::\"countersign\",\n    resource\n)\nwhen {\n    principal.roles.contains(Role::\"AttendingPhysician\") &&\n    principal == resource.prescriber &&\n    context.mfaUsed &&\n    resource.status == PrescriptionStatusValue::\"draft\"\n};\n\npermit (\n    principal,\n    action == Action::\"dispense\",\n    resource\n)\nwhen {\n    principal.roles.contains(Role::\"Pharmacist\") &&\n    context.mfaUsed &&\n    resource.status == PrescriptionStatusValue::\"countersigned\"\n};\n\npermit (\n    principal,\n    action == Action::\"writePrescription\",\n    resource\n)\nwhen {\n    principal.roles.contains(Role::\"AttendingPhysician\") &&\n    principal != resource.patient &&\n    context.mfaUsed\n};",
+     "parses": true,
+     "valid": true,
+     "validation_message": null,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "vacuous": false,
+     "vacuity": {
+      "User|Action::\"countersign\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      }
+     },
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-295|family2|0",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 0,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit(\n  principal,\n  action == countersign,\n  resource\n)\nwhen {\n  Role::\"AttendingPhysician\" in principal.roles &&\n  principal == resource.prescriber &&\n  context.mfaUsed &&\n  resource.status == PrescriptionStatusValue::\"draft\"\n};\n\npermit(\n  principal,\n  action == dispense,\n  resource\n)\nwhen {\n  Role::\"Pharmacist\" in principal.roles &&\n  context.mfaUsed &&\n  resource.status == PrescriptionStatusValue::\"countersigned\"\n};\n\npermit(\n  principal,\n  action == writePrescription,\n  resource\n)\nwhen {\n  Role::\"AttendingPhysician\" in principal.roles &&\n  principal != resource.patient &&\n  context.mfaUsed\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: expected an entity uid, found name `countersign`\nBegin snippet starting at line 2, column 1\n\nsnippet line 2:   principal,\nsnippet line 3:   action == countersign,\n    label at line 3, columns 13 to 23\nsnippet line 4:   resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid\n\nError: expected an entity uid, found name `dispense`\n    Diagnostic severity: error\n\nBegin snippet starting at line 14, column 1\n\nsnippet line 14:   principal,\nsnippet line 15:   action == dispense,\n    label at line 15, columns 13 to 20\nsnippet line 16:   resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid, found name `writePrescription`\n    Diagnostic severity: error\n\nBegin snippet starting at line 25, column 1\n\nsnippet line 25:   principal,\nsnippet line 26:   action == writePrescription,\n    label at line 26, columns 13 to 29\nsnippet line 27:   resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-295|family2|1",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 1,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n    principal in User,\n    action == Action::\"countersign\",\n    resource in Prescription\n) when {\n    principal.roles.contains(Role::\"AttendingPhysician\") &&\n    principal == resource.prescriber &&\n    context.mfaUsed == true &&\n    resource.status == PrescriptionStatusValue::\"draft\"\n};\n\npermit (\n    principal in User,\n    action == Action::\"dispense\",\n    resource in Prescription\n) when {\n    principal.roles.contains(Role::\"Pharmacist\") &&\n    context.mfaUsed == true &&\n    resource.status == PrescriptionStatusValue::\"countersigned\"\n};\n\npermit (\n    principal in User,\n    action == Action::\"writePrescription\",\n    resource in Prescription\n) when {\n    principal.roles.contains(Role::\"AttendingPhysician\") &&\n    principal != resource.patient &&\n    context.mfaUsed == true\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: expected an entity uid or matching template slot, found name `User`\nBegin snippet starting at line 1, column 1\n\nsnippet line 1: permit (\nsnippet line 2:     principal in User,\n    label at line 2, columns 18 to 21\nsnippet line 3:     action == Action::\"countersign\",\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\n\nError: expected an entity uid or matching template slot, found name `Prescription`\n    Diagnostic severity: error\n\nBegin snippet starting at line 3, column 1\n\nsnippet line 3:     action == Action::\"countersign\",\nsnippet line 4:     resource in Prescription\n    label at line 4, columns 17 to 28\nsnippet line 5: ) when {\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `User`\n    Diagnostic severity: error\n\nBegin snippet starting at line 12, column 1\n\nsnippet line 12: permit (\nsnippet line 13:     principal in User,\n    label at line 13, columns 18 to 21\nsnippet line 14:     action == Action::\"dispense\",\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `Prescription`\n    Diagnostic severity: error\n\nBegin snippet starting at line 14, column 1\n\nsnippet line 14:     action == Action::\"dispense\",\nsnippet line 15:     resource in Prescription\n    label at line 15, columns 17 to 28\nsnippet line 16: ) when {\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `User`\n    Diagnostic severity: error\n\nBegin snippet starting at line 22, column 1\n\ns",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-295|family2|2",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 2,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit(\n    principal,\n    action == Action::\"countersign\",\n    resource\n)\nwhen {\n    principal.roles.contains(Role::\"AttendingPhysician\") &&\n    principal == resource.prescriber &&\n    context.mfaUsed &&\n    resource.status == PrescriptionStatusValue::\"draft\"\n};\n\npermit(\n    principal,\n    action == Action::\"dispense\",\n    resource\n)\nwhen {\n    principal.roles.contains(Role::\"Pharmacist\") &&\n    context.mfaUsed &&\n    resource.status == PrescriptionStatusValue::\"countersigned\"\n};\n\npermit(\n    principal,\n    action == Action::\"writePrescription\",\n    resource\n)\nwhen {\n    principal.roles.contains(Role::\"AttendingPhysician\") &&\n    principal != resource.patient &&\n    context.mfaUsed\n};",
+     "parses": true,
+     "valid": true,
+     "validation_message": null,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "vacuous": false,
+     "vacuity": {
+      "User|Action::\"countersign\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      }
+     },
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-295|family2|3",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 3,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit(\n  principal,\n  action == Action::\"countersign\",\n  resource\n) when {\n  principal.roles.contains(Role::\"AttendingPhysician\") &&\n  principal == resource.prescriber &&\n  context.mfaUsed == true &&\n  resource.status == PrescriptionStatusValue::\"draft\"\n};\n\npermit(\n  principal,\n  action == Action::\"dispense\",\n  resource\n) when {\n  principal.roles.contains(Role::\"Pharmacist\") &&\n  context.mfaUsed == true &&\n  resource.status == PrescriptionStatusValue::\"countersigned\"\n};\n\npermit(\n  principal,\n  action == Action::\"writePrescription\",\n  resource\n) when {\n  principal.roles.contains(Role::\"AttendingPhysician\") &&\n  principal != resource.patient &&\n  context.mfaUsed == true\n};",
+     "parses": true,
+     "valid": true,
+     "validation_message": null,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "vacuous": false,
+     "vacuity": {
+      "User|Action::\"countersign\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      }
+     },
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-295|family2|4",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 4,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit(\n  principal,\n  action == Action::\"countersign\",\n  resource\n)\nwhen {\n  Role::AttendingPhysician in principal.roles &&\n  resource.prescriber == principal &&\n  context.mfaUsed &&\n  resource.status == PrescriptionStatusValue::\"draft\"\n};\n\npermit(\n  principal,\n  action == Action::\"dispense\",\n  resource\n)\nwhen {\n  Role::Pharmacist in principal.roles &&\n  context.mfaUsed &&\n  resource.status == PrescriptionStatusValue::\"countersigned\"\n};\n\npermit(\n  principal,\n  action == Action::\"writePrescription\",\n  resource\n)\nwhen {\n  Role::AttendingPhysician in principal.roles &&\n  principal != resource.patient &&\n  context.mfaUsed\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: invalid variable: Role::AttendingPhysician\nBegin snippet starting at line 6, column 1\n\nsnippet line 6: when {\nsnippet line 7:   Role::AttendingPhysician in principal.roles &&\n    label at line 7, columns 3 to 26\nsnippet line 8:   resource.prescriber == principal &&\ndiagnostic help: the valid Cedar variables are `principal`, `action`, `resource`, and `context`; did you mean to enclose `Role::AttendingPhysician` in quotes to make a string?\n\nError: invalid variable: Role::Pharmacist\n    Diagnostic severity: error\n\nBegin snippet starting at line 18, column 1\n\nsnippet line 18: when {\nsnippet line 19:   Role::Pharmacist in principal.roles &&\n    label at line 19, columns 3 to 18\nsnippet line 20:   context.mfaUsed &&\ndiagnostic help: the valid Cedar variables are `principal`, `action`, `resource`, and `context`; did you mean to enclose `Role::Pharmacist` in quotes to make a string?\nError: invalid variable: Role::AttendingPhysician\n    Diagnostic severity: error\n\nBegin snippet starting at line 29, column 1\n\nsnippet line 29: when {\nsnippet line 30:   Role::AttendingPhysician in principal.roles &&\n    label at line 30, columns 3 to 26\nsnippet line 31:   principal != resource.patient &&\ndiagnostic help: the valid Cedar variables are `principal`, `action`, `resource`, and `context`; did you mean to enclose `Role::AttendingPhysician` in quotes to make a string?",
+     "relation": "invalid",
+     "kept": false
+    }
+   ]
+  },
+  "case-104": {
+   "items": [
+    {
+     "job_key": "policies|v1|case-104|family1|0",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 0,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal,\n  action == Action::\"acknowledgeCritical\",\n  resource\n)\nwhen {\n  principal.roles.contains(Role::\"OrderingProvider\") &&\n  (resource.orderingProvider == principal || context.coverageAuthorized) &&\n  resource.criticalNotifiedAt <= context.currentTime &&\n  resource.criticalNotifiedAt >= (context.currentTime - 15.minutes)\n};\n\npermit (\n  principal,\n  action == Action::\"releaseResult\",\n  resource\n)\nwhen {\n  (principal.roles.contains(Role::\"Pathologist\") ||\n   principal.roles.contains(Role::\"OrderingProvider\") ||\n   (principal.roles.contains(Role::\"MedicalTechnologist\") &&\n    resource.verifiedBy == principal &&\n    context.emergencyRelease)) &&\n  (resource.sensitivity == 0 || resource.sensitivity == 1 || resource.sensitivity == 2) &&\n  (resource.verifiedBy != principal ||\n   (principal.roles.contains(Role::\"MedicalTechnologist\") &&\n    context.emergencyRelease &&\n    resource.verifiedBy == principal)) &&\n  (if resource.criticalFlag then context.criticalReleaseReviewCompleted else true)\n};\n\npermit (\n  principal,\n  action == Action::\"releaseToPortal\",\n  resource\n)\nwhen {\n  (principal.roles.contains(Role::\"Pathologist\") ||\n   principal.roles.contains(Role::\"LabDirector\")) &&\n  (principal.credentialLevel == 0 || principal.credentialLevel == 1 || principal.credentialLevel == 2) &&\n  (resource.sensitivity == 0 || resource.sensitivity == 1 || resource.sensitivity == 2) &&\n  resource.status == LabResultStatusValue::\"released\"\n};",
+     "parses": true,
+     "valid": false,
+     "validation_message": "policy set validation failed\n    Diagnostic severity: error\n    Caused by: for policy `policy0`, unexpected type: expected Long but saw datetime\nBegin snippet starting at line 9, column 1\n\nsnippet line 9:   resource.criticalNotifiedAt <= context.currentTime &&\nsnippet line 10:   resource.criticalNotifiedAt >= (context.currentTime - 15.minutes)\n    label at line 10, columns 3 to 29\nsnippet line 11: };\n\nError: for policy `policy0`, unexpected type: expected __cedar::internal::AnyEntity, or __cedar::internal::OpenRecord{} but saw Long\n    Diagnostic severity: error\n\nBegin snippet starting at line 9, column 1\n\nsnippet line 9:   resource.criticalNotifiedAt <= context.currentTime &&\nsnippet line 10:   resource.criticalNotifiedAt >= (context.currentTime - 15.minutes)\n    label at line 10, columns 57 to 58\nsnippet line 11: };\nError: for policy `policy0`, unexpected type: expected Long but saw datetime\n    Diagnostic severity: error\n\nBegin snippet starting at line 9, column 1\n\nsnippet line 9:   resource.criticalNotifiedAt <= context.currentTime &&\nsnippet line 10:   resource.criticalNotifiedAt >= (context.currentTime - 15.minutes)\n    label at line 10, columns 35 to 53\nsnippet line 11: };",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-104|family1|1",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 1,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal,\n  action == Action::\"acknowledgeCritical\",\n  resource\n)\nwhen {\n  principal.roles.contains(Role.\"OrderingProvider\") &&\n  (principal == resource.orderingProvider || context.coverageAuthorized) &&\n  resource.criticalNotifiedAt <= context.currentTime &&\n  resource.criticalNotifiedAt >= context.currentTime - duration(\"PT15M\")\n};\n\npermit (\n  principal,\n  action == Action::\"releaseResult\",\n  resource\n)\nwhen {\n  (principal.roles.contains(Role.\"Pathologist\") ||\n    principal.roles.contains(Role.\"OrderingProvider\") ||\n    (principal.roles.contains(Role.\"MedicalTechnologist\") &&\n      principal == resource.verifiedBy &&\n      context.emergencyRelease)) &&\n  resource.sensitivity >= 0 &&\n  resource.sensitivity <= 2 &&\n  (principal != resource.verifiedBy ||\n    (principal.roles.contains(Role.\"MedicalTechnologist\") &&\n      principal == resource.verifiedBy &&\n      context.emergencyRelease)) &&\n  (!resource.criticalFlag || context.criticalReleaseReviewCompleted)\n};\n\npermit (\n  principal,\n  action == Action::\"releaseToPortal\",\n  resource\n)\nwhen {\n  (principal.roles.contains(Role.\"Pathologist\") ||\n    principal.roles.contains(Role.\"LabDirector\")) &&\n  principal.credentialLevel >= 0 &&\n  principal.credentialLevel <= 2 &&\n  resource.sensitivity >= 0 &&\n  resource.sensitivity <= 2 &&\n  resource.status == LabResultStatusValue.\"released\"\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: unexpected token `\"OrderingProvider\"`\nBegin snippet starting at line 6, column 1\n\nsnippet line 6: when {\nsnippet line 7:   principal.roles.contains(Role.\"OrderingProvider\") &&\n    label at line 7, columns 33 to 50: expected identifier\nsnippet line 8:   (principal == resource.orderingProvider || context.coverageAuthorized) &&\n\nError: unexpected token `\"Pathologist\"`\n    Diagnostic severity: error\n\nBegin snippet starting at line 18, column 1\n\nsnippet line 18: when {\nsnippet line 19:   (principal.roles.contains(Role.\"Pathologist\") ||\n    label at line 19, columns 34 to 46: expected identifier\nsnippet line 20:     principal.roles.contains(Role.\"OrderingProvider\") ||\nError: unexpected token `\"OrderingProvider\"`\n    Diagnostic severity: error\n\nBegin snippet starting at line 19, column 1\n\nsnippet line 19:   (principal.roles.contains(Role.\"Pathologist\") ||\nsnippet line 20:     principal.roles.contains(Role.\"OrderingProvider\") ||\n    label at line 20, columns 35 to 52: expected identifier\nsnippet line 21:     (principal.roles.contains(Role.\"MedicalTechnologist\") &&\nError: unexpected token `\"MedicalTechnologist\"`\n    Diagnostic severity: error\n\nBegin snippet starting at line 20, column 1\n\nsnippet line 20:     principal.roles.contains(Role.\"OrderingProvider\") ||\nsnippet line 21:     (principal.roles.contains(Role.\"MedicalTechnologist\") &&\n    label at line 21, columns 36 to 56: expected identifier\nsnippet line 22:       principal == resource.verifiedBy &&\nError: unexpected token `\"MedicalTechnologist\"`\n    Diagnostic severity: error\n\nBegin snippet starting at line 26, column 1\n\nsnippet line 26:   (principal != resource.verifiedBy ||\nsnippet line 27:     (principal.roles.contains(Role.\"MedicalTechnologist\") &&\n    label at line 27, columns 36 to 56: expected identifier\nsnippet line 28:       principal == resource.verifiedBy &&\nError: unexpected token `\"Pathologist\"`\n    Diagnostic severity: error\n\nBegin sn",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-104|family1|2",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 2,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal == User,\n  action == acknowledgeCritical,\n  resource == LabResult\n)\nwhen {\n  principal.roles.contains(Role::\"OrderingProvider\") &&\n  (resource.orderingProvider == principal || context.coverageAuthorized) &&\n  resource.criticalNotifiedAt <= context.currentTime &&\n  resource.criticalNotifiedAt >= context.currentTime - duration(\"PT15M\")\n};\n\npermit (\n  principal == User,\n  action == releaseResult,\n  resource == LabResult\n)\nwhen {\n  (principal.roles.contains(Role::\"Pathologist\") ||\n   principal.roles.contains(Role::\"OrderingProvider\") ||\n   (principal.roles.contains(Role::\"MedicalTechnologist\") &&\n    resource.verifiedBy == principal &&\n    context.emergencyRelease)) &&\n  (resource.sensitivity == 0 ||\n   resource.sensitivity == 1 ||\n   resource.sensitivity == 2) &&\n  (resource.verifiedBy != principal ||\n   (principal.roles.contains(Role::\"MedicalTechnologist\") &&\n    resource.verifiedBy == principal &&\n    context.emergencyRelease)) &&\n  (!resource.criticalFlag || context.criticalReleaseReviewCompleted)\n};\n\npermit (\n  principal == User,\n  action == releaseToPortal,\n  resource == LabResult\n)\nwhen {\n  (principal.roles.contains(Role::\"Pathologist\") ||\n   principal.roles.contains(Role::\"LabDirector\")) &&\n  (principal.credentialLevel == 0 ||\n   principal.credentialLevel == 1 ||\n   principal.credentialLevel == 2) &&\n  (resource.sensitivity == 0 ||\n   resource.sensitivity == 1 ||\n   resource.sensitivity == 2) &&\n  resource.status == LabResultStatusValue::\"released\"\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: expected an entity uid or matching template slot, found name `User`\nBegin snippet starting at line 1, column 1\n\nsnippet line 1: permit (\nsnippet line 2:   principal == User,\n    label at line 2, columns 16 to 19\nsnippet line 3:   action == acknowledgeCritical,\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\n\nError: expected an entity uid, found name `acknowledgeCritical`\n    Diagnostic severity: error\n\nBegin snippet starting at line 2, column 1\n\nsnippet line 2:   principal == User,\nsnippet line 3:   action == acknowledgeCritical,\n    label at line 3, columns 13 to 31\nsnippet line 4:   resource == LabResult\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `LabResult`\n    Diagnostic severity: error\n\nBegin snippet starting at line 3, column 1\n\nsnippet line 3:   action == acknowledgeCritical,\nsnippet line 4:   resource == LabResult\n    label at line 4, columns 15 to 23\nsnippet line 5: )\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `User`\n    Diagnostic severity: error\n\nBegin snippet starting at line 13, column 1\n\nsnippet line 13: permit (\nsnippet line 14:   principal == User,\n    label at line 14, columns 16 to 19\nsnippet line 15:   action == releaseResult,\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid, found name `releaseResult`\n    Diagnostic severity: error\n\nBegin snippet starting at line 14, column 1\n\nsnippet line 14:   principal == User,\nsnippet line 15:   action == releaseResult,\n    label at line 15, columns",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-104|family1|3",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 3,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal in User,\n  resource in LabResult,\n  action == action::acknowledgeCritical\n)\nwhen {\n  principal.roles.contains(Role::\"OrderingProvider\") &&\n  (context.coverageAuthorized || principal == resource.orderingProvider) &&\n  resource.criticalNotifiedAt <= context.currentTime &&\n  context.currentTime - resource.criticalNotifiedAt <= duration(\"15m\")\n};\n\npermit (\n  principal in User,\n  resource in LabResult,\n  action == action::releaseResult\n)\nwhen {\n  (\n    principal.roles.contains(Role::\"Pathologist\") ||\n    principal.roles.contains(Role::\"OrderingProvider\") ||\n    (principal.roles.contains(Role::\"MedicalTechnologist\") && principal == resource.verifiedBy && context.emergencyRelease)\n  ) &&\n  (resource.sensitivity == 0 || resource.sensitivity == 1 || resource.sensitivity == 2) &&\n  (principal != resource.verifiedBy || (principal.roles.contains(Role::\"MedicalTechnologist\") && context.emergencyRelease)) &&\n  (!resource.criticalFlag || context.criticalReleaseReviewCompleted)\n};\n\npermit (\n  principal in User,\n  resource in LabResult,\n  action == action::releaseToPortal\n)\nwhen {\n  (principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\")) &&\n  (principal.credentialLevel == 0 || principal.credentialLevel == 1 || principal.credentialLevel == 2) &&\n  (resource.sensitivity == 0 || resource.sensitivity == 1 || resource.sensitivity == 2) &&\n  resource.status == LabResultStatusValue::\"released\"\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: expected an entity uid or matching template slot, found name `User`\nBegin snippet starting at line 1, column 1\n\nsnippet line 1: permit (\nsnippet line 2:   principal in User,\n    label at line 2, columns 16 to 19\nsnippet line 3:   resource in LabResult,\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\n\nError: found the variable `resource` where the variable `action` must be used\n    Diagnostic severity: error\n\nBegin snippet starting at line 2, column 1\n\nsnippet line 2:   principal in User,\nsnippet line 3:   resource in LabResult,\n    label at line 3, columns 3 to 23\nsnippet line 4:   action == action::acknowledgeCritical\ndiagnostic help: policy scopes must contain a `principal`, `action`, and `resource` element in that order\nError: expected an entity uid or matching template slot, found name `action::acknowledgeCritical`\n    Diagnostic severity: error\n\nBegin snippet starting at line 3, column 1\n\nsnippet line 3:   resource in LabResult,\nsnippet line 4:   action == action::acknowledgeCritical\n    label at line 4, columns 13 to 39\nsnippet line 5: )\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `User`\n    Diagnostic severity: error\n\nBegin snippet starting at line 13, column 1\n\nsnippet line 13: permit (\nsnippet line 14:   principal in User,\n    label at line 14, columns 16 to 19\nsnippet line 15:   resource in LabResult,\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: found the variable `resource` where the variable `action` must be used\n    Diagnostic severity: error\n\nBegin snippet starting at line 14, column 1\n\nsnippet line 14:   principal in User,\nsnippet line 15:   resource in LabResult,\n    lab",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-104|family1|4",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 4,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal is User,\n  action == acknowledgeCritical,\n  resource is LabResult\n) when {\n  principal.roles contains Role::\"OrderingProvider\" &&\n  (principal == resource.orderingProvider || context.coverageAuthorized) &&\n  resource.criticalNotifiedAt <= context.currentTime &&\n  resource.criticalNotifiedAt >= context.currentTime - duration(\"PT15M\")\n};\n\npermit (\n  principal is User,\n  action == releaseResult,\n  resource is LabResult\n) when {\n  (\n    principal.roles contains Role::\"Pathologist\" ||\n    principal.roles contains Role::\"OrderingProvider\" ||\n    (\n      principal.roles contains Role::\"MedicalTechnologist\" &&\n      principal == resource.verifiedBy &&\n      context.emergencyRelease\n    )\n  ) &&\n  (\n    resource.sensitivity == 0 ||\n    resource.sensitivity == 1 ||\n    resource.sensitivity == 2\n  ) &&\n  (\n    principal != resource.verifiedBy ||\n    (\n      principal.roles contains Role::\"MedicalTechnologist\" &&\n      principal == resource.verifiedBy &&\n      context.emergencyRelease\n    )\n  ) &&\n  (\n    !resource.criticalFlag ||\n    context.criticalReleaseReviewCompleted\n  )\n};\n\npermit (\n  principal is User,\n  action == releaseToPortal,\n  resource is LabResult\n) when {\n  (\n    principal.roles contains Role::\"Pathologist\" ||\n    principal.roles contains Role::\"LabDirector\"\n  ) &&\n  (\n    principal.credentialLevel == 0 ||\n    principal.credentialLevel == 1 ||\n    principal.credentialLevel == 2\n  ) &&\n  (\n    resource.sensitivity == 0 ||\n    resource.sensitivity == 1 ||\n    resource.sensitivity == 2\n  ) &&\n  resource.status == LabResultStatusValue::\"released\"\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: unexpected token `contains`\nBegin snippet starting at line 5, column 1\n\nsnippet line 5: ) when {\nsnippet line 6:   principal.roles contains Role::\"OrderingProvider\" &&\n    label at line 6, columns 19 to 26: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 7:   (principal == resource.orderingProvider || context.coverageAuthorized) &&\n\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 17, column 1\n\nsnippet line 17:   (\nsnippet line 18:     principal.roles contains Role::\"Pathologist\" ||\n    label at line 18, columns 21 to 28: expected `!=`, `&&`, `(`, `)`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `has`, `in`, `is`, or `like`\nsnippet line 19:     principal.roles contains Role::\"OrderingProvider\" ||\nError: unexpected token `)`\n    Diagnostic severity: error\n\nBegin snippet starting at line 24, column 1\n\nsnippet line 24:     )\nsnippet line 25:   ) &&\n    label at line 25, column 3: expected `}`\nsnippet line 26:   (\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 50, column 1\n\nsnippet line 50:   (\nsnippet line 51:     principal.roles contains Role::\"Pathologist\" ||\n    label at line 51, columns 21 to 28: expected `!=`, `&&`, `(`, `)`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `has`, `in`, `is`, or `like`\nsnippet line 52:     principal.roles contains Role::\"LabDirector\"",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-104|family2|0",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 0,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit(\n  principal,\n  action == acknowledgeCritical,\n  resource\n) when {\n  Role::\"OrderingProvider\" in principal.roles &&\n  (context.coverageAuthorized || principal == resource.orderingProvider) &&\n  resource.criticalNotifiedAt <= context.currentTime &&\n  resource.criticalNotifiedAt >= context.currentTime - duration({minutes: 15})\n};\n\npermit(\n  principal,\n  action == releaseResult,\n  resource\n) when {\n  ( (Role::\"Pathologist\" in principal.roles || Role::\"OrderingProvider\" in principal.roles) || \n    (Role::\"MedicalTechnologist\" in principal.roles && principal == resource.verifiedBy && context.emergencyRelease) ) &&\n  resource.sensitivity in [0, 1, 2] &&\n  ( (principal != resource.verifiedBy) || \n    (Role::\"MedicalTechnologist\" in principal.roles && principal == resource.verifiedBy && context.emergencyRelease) ) &&\n  ( !resource.criticalFlag || context.criticalReleaseReviewCompleted )\n};\n\npermit(\n  principal,\n  action == releaseToPortal,\n  resource\n) when {\n  (Role::\"Pathologist\" in principal.roles || Role::\"LabDirector\" in principal.roles) &&\n  principal.credentialLevel in [0, 1, 2] &&\n  resource.sensitivity in [0, 1, 2] &&\n  resource.status == LabResultStatusValue::\"released\"\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: expected an entity uid, found name `acknowledgeCritical`\nBegin snippet starting at line 2, column 1\n\nsnippet line 2:   principal,\nsnippet line 3:   action == acknowledgeCritical,\n    label at line 3, columns 13 to 31\nsnippet line 4:   resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid\n\nError: expected an entity uid, found name `releaseResult`\n    Diagnostic severity: error\n\nBegin snippet starting at line 13, column 1\n\nsnippet line 13:   principal,\nsnippet line 14:   action == releaseResult,\n    label at line 14, columns 13 to 25\nsnippet line 15:   resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid, found name `releaseToPortal`\n    Diagnostic severity: error\n\nBegin snippet starting at line 26, column 1\n\nsnippet line 26:   principal,\nsnippet line 27:   action == releaseToPortal,\n    label at line 27, columns 13 to 27\nsnippet line 28:   resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-104|family2|1",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 1,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "policy acknowledgeCritical {\n  when { principal.roles.contains(OrderingProvider) }\n  when {\n    (context.coverageAuthorized || (principal == resource.orderingProvider))\n  }\n  when { resource.criticalNotifiedAt <= context.currentTime }\n  when { resource.criticalNotifiedAt >= context.currentTime - duration(\"15m\") }\n  permit {\n    principal in User,\n    action == Action::acknowledgeCritical,\n    resource in LabResult\n  };\n}\n\npolicy releaseResult {\n  when {\n    (principal.roles.contains(Pathologist) || principal.roles.contains(OrderingProvider)) ||\n    (principal.roles.contains(MedicalTechnologist) &&\n      ((principal == resource.verifiedBy && context.emergencyRelease) ||\n       (principal != resource.verifiedBy)))\n  }\n  when { resource.sensitivity in [0, 1, 2] }\n  when { !resource.criticalFlag || context.criticalReleaseReviewCompleted }\n  permit {\n    principal in User,\n    action == Action::releaseResult,\n    resource in LabResult\n  };\n}\n\npolicy releaseToPortal {\n  when { principal.roles.contains(Pathologist) || principal.roles.contains(LabDirector) }\n  when { principal.credentialLevel in [0, 1, 2] }\n  when { resource.sensitivity in [0, 1, 2] }\n  when { resource.status == LabResultStatusValue::released }\n  permit {\n    principal in User,\n    action == Action::releaseToPortal,\n    resource in LabResult\n  };\n}",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: unexpected token `}`\nBegin snippet starting at line 40, column 1\n\nsnippet line 40:   };\nsnippet line 41: }\n    label at line 41, column 1: expected `@` or identifier\n\nError: unexpected token `acknowledgeCritical`\n    Diagnostic severity: error\n\nBegin snippet starting at line 1, column 1\n\nsnippet line 1: policy acknowledgeCritical {\n    label at line 1, columns 8 to 26: expected `(`\nsnippet line 2:   when { principal.roles.contains(OrderingProvider) }\nError: unexpected token `}`\n    Diagnostic severity: error\n\nBegin snippet starting at line 12, column 1\n\nsnippet line 12:   };\nsnippet line 13: }\n    label at line 13, column 1: expected `@` or identifier\nsnippet line 14: \nError: unexpected token `}`\n    Diagnostic severity: error\n\nBegin snippet starting at line 28, column 1\n\nsnippet line 28:   };\nsnippet line 29: }\n    label at line 29, column 1: expected `@` or identifier\nsnippet line 30:",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-104|family2|2",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 2,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal in User,\n  action == Action::\"acknowledgeCritical\",\n  resource in LabResult\n)\nwhen {\n  principal.roles.contains(Role::\"OrderingProvider\") &&\n  (context.coverageAuthorized || principal == resource.orderingProvider) &&\n  resource.criticalNotifiedAt <= context.currentTime &&\n  resource.criticalNotifiedAt >= context.currentTime - duration({minutes: 15})\n};\n\npermit (\n  principal in User,\n  action == Action::\"releaseResult\",\n  resource in LabResult\n)\nwhen {\n  (resource.sensitivity == 0 || resource.sensitivity == 1 || resource.sensitivity == 2) &&\n  (\n    (principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) ||\n    (principal.roles.contains(Role::\"MedicalTechnologist\") && principal == resource.verifiedBy && context.emergencyRelease)\n  ) &&\n  (\n    (principal.roles.contains(Role::\"MedicalTechnologist\") && principal == resource.verifiedBy && context.emergencyRelease) ||\n    principal != resource.verifiedBy\n  ) &&\n  (!resource.criticalFlag || context.criticalReleaseReviewCompleted)\n};\n\npermit (\n  principal in User,\n  action == Action::\"releaseToPortal\",\n  resource in LabResult\n)\nwhen {\n  (principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\")) &&\n  (principal.credentialLevel == 0 || principal.credentialLevel == 1 || principal.credentialLevel == 2) &&\n  (resource.sensitivity == 0 || resource.sensitivity == 1 || resource.sensitivity == 2) &&\n  resource.status == LabResultStatusValue::\"released\"\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: expected an entity uid or matching template slot, found name `User`\nBegin snippet starting at line 1, column 1\n\nsnippet line 1: permit (\nsnippet line 2:   principal in User,\n    label at line 2, columns 16 to 19\nsnippet line 3:   action == Action::\"acknowledgeCritical\",\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\n\nError: expected an entity uid or matching template slot, found name `LabResult`\n    Diagnostic severity: error\n\nBegin snippet starting at line 3, column 1\n\nsnippet line 3:   action == Action::\"acknowledgeCritical\",\nsnippet line 4:   resource in LabResult\n    label at line 4, columns 15 to 23\nsnippet line 5: )\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `User`\n    Diagnostic severity: error\n\nBegin snippet starting at line 13, column 1\n\nsnippet line 13: permit (\nsnippet line 14:   principal in User,\n    label at line 14, columns 16 to 19\nsnippet line 15:   action == Action::\"releaseResult\",\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `LabResult`\n    Diagnostic severity: error\n\nBegin snippet starting at line 15, column 1\n\nsnippet line 15:   action == Action::\"releaseResult\",\nsnippet line 16:   resource in LabResult\n    label at line 16, columns 15 to 23\nsnippet line 17: )\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `User`\n    Diagnostic severity: error\n\nBegin snippet starting at line 31, column 1\n\nsnippet line 31: ",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-104|family2|3",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 3,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit(\n  principal in User,\n  action == Action::\"acknowledgeCritical\",\n  resource in LabResult\n)\nwhen {\n  principal.roles.contains(Role::\"OrderingProvider\") &&\n  (context.coverageAuthorized || principal == resource.orderingProvider) &&\n  resource.criticalNotifiedAt <= context.currentTime &&\n  resource.criticalNotifiedAt >= context.currentTime - duration({\"minutes\": 15})\n};\n\npermit(\n  principal in User,\n  action == Action::\"releaseResult\",\n  resource in LabResult\n)\nwhen {\n  (principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\") ||\n   (principal.roles.contains(Role::\"MedicalTechnologist\") && principal == resource.verifiedBy && context.emergencyRelease)) &&\n  resource.sensitivity in [0, 1, 2] &&\n  (principal != resource.verifiedBy || (principal.roles.contains(Role::\"MedicalTechnologist\") && principal == resource.verifiedBy && context.emergencyRelease)) &&\n  (!resource.criticalFlag || context.criticalReleaseReviewCompleted)\n};\n\npermit(\n  principal in User,\n  action == Action::\"releaseToPortal\",\n  resource in LabResult\n)\nwhen {\n  (principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\")) &&\n  principal.credentialLevel in [0, 1, 2] &&\n  resource.sensitivity in [0, 1, 2] &&\n  resource.status == LabResultStatusValue::\"released\"\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: expected an entity uid or matching template slot, found name `User`\nBegin snippet starting at line 1, column 1\n\nsnippet line 1: permit(\nsnippet line 2:   principal in User,\n    label at line 2, columns 16 to 19\nsnippet line 3:   action == Action::\"acknowledgeCritical\",\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\n\nError: expected an entity uid or matching template slot, found name `LabResult`\n    Diagnostic severity: error\n\nBegin snippet starting at line 3, column 1\n\nsnippet line 3:   action == Action::\"acknowledgeCritical\",\nsnippet line 4:   resource in LabResult\n    label at line 4, columns 15 to 23\nsnippet line 5: )\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `User`\n    Diagnostic severity: error\n\nBegin snippet starting at line 13, column 1\n\nsnippet line 13: permit(\nsnippet line 14:   principal in User,\n    label at line 14, columns 16 to 19\nsnippet line 15:   action == Action::\"releaseResult\",\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `LabResult`\n    Diagnostic severity: error\n\nBegin snippet starting at line 15, column 1\n\nsnippet line 15:   action == Action::\"releaseResult\",\nsnippet line 16:   resource in LabResult\n    label at line 16, columns 15 to 23\nsnippet line 17: )\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `User`\n    Diagnostic severity: error\n\nBegin snippet starting at line 26, column 1\n\nsnippet line 26: pe",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-104|family2|4",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 4,
+     "call_valid": false,
+     "invalid_reason": "status_incomplete",
+     "text": null,
+     "parses": false,
+     "valid": false,
+     "relation": "no_policy",
+     "kept": false
+    }
+   ]
+  },
+  "case-299": {
+   "items": [
+    {
+     "job_key": "policies|v1|case-299|family1|0",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 0,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal is User,\n  action == Action::\"executeContract\",\n  resource is Contract\n) when {\n  principal.roles contains Role::\"ContractAdmin\" &&\n  resource.status == ContractStatusValue::\"signed\" &&\n  resource.effectiveDate <= context.currentDate &&\n  context.onCorpNetwork &&\n  resource.contractValue >= 0\n};\n\npermit (\n  principal is User,\n  action == Action::\"reviewContract\",\n  resource is Contract\n) when {\n  principal.roles contains Role::\"Reviewer\" &&\n  resource.status == ContractStatusValue::\"draft\" &&\n  context.currentDate >= context.reviewContractScheduledStart &&\n  context.currentDate < context.reviewContractScheduledEnd &&\n  !(resource.counterparty in principal.conflictedCounterparties) &&\n  resource.contractValue >= 0\n};\n\npermit (\n  principal is User,\n  action == Action::\"signContract\",\n  resource is Contract\n) when {\n  (principal.roles contains Role::\"Signatory\" || principal.roles contains Role::\"ContractAdmin\") &&\n  (principal.signingAuthority == 0 || principal.signingAuthority == 1 || principal.signingAuthority == 2) &&\n  (resource.requiredAuthority == 0 || resource.requiredAuthority == 1 || resource.requiredAuthority == 2) &&\n  (principal.signingAuthority >= resource.requiredAuthority ||\n    (context.escalationApproved && principal.roles contains Role::\"Signatory\")) &&\n  !(resource.counterparty in principal.conflictedCounterparties) &&\n  resource.contractValue >= 0\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: unexpected token `contains`\nBegin snippet starting at line 5, column 1\n\nsnippet line 5: ) when {\nsnippet line 6:   principal.roles contains Role::\"ContractAdmin\" &&\n    label at line 6, columns 19 to 26: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 7:   resource.status == ContractStatusValue::\"signed\" &&\n\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 17, column 1\n\nsnippet line 17: ) when {\nsnippet line 18:   principal.roles contains Role::\"Reviewer\" &&\n    label at line 18, columns 19 to 26: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 19:   resource.status == ContractStatusValue::\"draft\" &&\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 30, column 1\n\nsnippet line 30: ) when {\nsnippet line 31:   (principal.roles contains Role::\"Signatory\" || principal.roles contains Role::\"ContractAdmin\") &&\n    label at line 31, columns 20 to 27: expected `!=`, `&&`, `(`, `)`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `has`, `in`, `is`, or `like`\nsnippet line 32:   (principal.signingAuthority == 0 || principal.signingAuthority == 1 || principal.signingAuthority == 2) &&\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 34, column 1\n\nsnippet line 34:   (principal.signingAuthority >= resource.requiredAuthority ||\nsnippet line 35:     (context.escalationApproved && principal.roles contains Role::\"Signatory\")) &&\n    label at line 35, columns 52 to 59: expected `!=`, `&&`, `(`, `)`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `has`, `in`, `is`, or `like`\nsnippet line 36:   !(resource.counterparty in principal.conflictedCounterparties) &&",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-299|family1|1",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 1,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal,\n  action == Action::\"executeContract\",\n  resource\n)\nwhen {\n  Role::\"ContractAdmin\" in principal.roles &&\n  resource.status == ContractStatusValue::\"signed\" &&\n  resource.effectiveDate <= context.currentDate &&\n  context.onCorpNetwork &&\n  resource.contractValue >= 0\n};\n\npermit (\n  principal,\n  action == Action::\"reviewContract\",\n  resource\n)\nwhen {\n  Role::\"Reviewer\" in principal.roles &&\n  resource.status == ContractStatusValue::\"draft\" &&\n  context.currentDate >= context.reviewContractScheduledStart &&\n  context.currentDate < context.reviewContractScheduledEnd &&\n  !(resource.counterparty in principal.conflictedCounterparties) &&\n  resource.contractValue >= 0\n};\n\npermit (\n  principal,\n  action == Action::\"signContract\",\n  resource\n)\nwhen {\n  (Role::\"Signatory\" in principal.roles || Role::\"ContractAdmin\" in principal.roles) &&\n  (principal.signingAuthority == 0 || principal.signingAuthority == 1 || principal.signingAuthority == 2) &&\n  (resource.requiredAuthority == 0 || resource.requiredAuthority == 1 || resource.requiredAuthority == 2) &&\n  (principal.signingAuthority >= resource.requiredAuthority || (context.escalationApproved && Role::\"Signatory\" in principal.roles)) &&\n  !(resource.counterparty in principal.conflictedCounterparties) &&\n  resource.contractValue >= 0\n};",
+     "parses": true,
+     "valid": true,
+     "validation_message": null,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "vacuous": false,
+     "vacuity": {
+      "User|Action::\"executeContract\"|Contract": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      }
+     },
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-299|family1|2",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 2,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal,\n  action == Action::\"executeContract\",\n  resource\n)\nwhen {\n  context.onCorpNetwork &&\n  resource.effectiveDate <= context.currentDate &&\n  resource.status == ContractStatusValue::\"signed\" &&\n  resource.contractValue >= 0 &&\n  principal.roles contains Role::\"ContractAdmin\"\n};\n\npermit (\n  principal,\n  action == Action::\"reviewContract\",\n  resource\n)\nwhen {\n  resource.status == ContractStatusValue::\"draft\" &&\n  context.reviewContractScheduledStart <= context.currentDate &&\n  context.currentDate < context.reviewContractScheduledEnd &&\n  !(principal.conflictedCounterparties contains resource.counterparty) &&\n  resource.contractValue >= 0 &&\n  principal.roles contains Role::\"Reviewer\"\n};\n\npermit (\n  principal,\n  action == Action::\"signContract\",\n  resource\n)\nwhen {\n  (principal.roles contains Role::\"Signatory\" || principal.roles contains Role::\"ContractAdmin\") &&\n  principal.signingAuthority >= 0 && principal.signingAuthority <= 2 &&\n  resource.requiredAuthority >= 0 && resource.requiredAuthority <= 2 &&\n  (principal.signingAuthority >= resource.requiredAuthority || (context.escalationApproved && principal.roles contains Role::\"Signatory\")) &&\n  !(principal.conflictedCounterparties contains resource.counterparty) &&\n  resource.contractValue >= 0\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: unexpected token `contains`\nBegin snippet starting at line 10, column 1\n\nsnippet line 10:   resource.contractValue >= 0 &&\nsnippet line 11:   principal.roles contains Role::\"ContractAdmin\"\n    label at line 11, columns 19 to 26: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 12: };\n\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 22, column 1\n\nsnippet line 22:   context.currentDate < context.reviewContractScheduledEnd &&\nsnippet line 23:   !(principal.conflictedCounterparties contains resource.counterparty) &&\n    label at line 23, columns 40 to 47: expected `!=`, `&&`, `(`, `)`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `has`, `in`, `is`, or `like`\nsnippet line 24:   resource.contractValue >= 0 &&\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 24, column 1\n\nsnippet line 24:   resource.contractValue >= 0 &&\nsnippet line 25:   principal.roles contains Role::\"Reviewer\"\n    label at line 25, columns 19 to 26: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 26: };\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 33, column 1\n\nsnippet line 33: when {\nsnippet line 34:   (principal.roles contains Role::\"Signatory\" || principal.roles contains Role::\"ContractAdmin\") &&\n    label at line 34, columns 20 to 27: expected `!=`, `&&`, `(`, `)`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `has`, `in`, `is`, or `like`\nsnippet line 35:   principal.signingAuthority >= 0 && principal.signingAuthority <= 2 &&\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 36, column 1\n\nsnippet line 36:   resource.requiredAuthority >= 0 &",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-299|family1|3",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 3,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal,\n  action == Action::\"executeContract\",\n  resource\n)\nwhen {\n  principal.roles.contains(Role::\"ContractAdmin\") &&\n  resource.status == ContractStatusValue::\"signed\" &&\n  resource.effectiveDate <= context.currentDate &&\n  context.onCorpNetwork &&\n  resource.contractValue >= 0\n};\n\npermit (\n  principal,\n  action == Action::\"reviewContract\",\n  resource\n)\nwhen {\n  principal.roles.contains(Role::\"Reviewer\") &&\n  resource.status == ContractStatusValue::\"draft\" &&\n  context.currentDate >= context.reviewContractScheduledStart &&\n  context.currentDate < context.reviewContractScheduledEnd &&\n  !principal.conflictedCounterparties.contains(resource.counterparty) &&\n  resource.contractValue >= 0\n};\n\npermit (\n  principal,\n  action == Action::\"signContract\",\n  resource\n)\nwhen {\n  (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\")) &&\n  (principal.signingAuthority == 0 || principal.signingAuthority == 1 || principal.signingAuthority == 2) &&\n  (resource.requiredAuthority == 0 || resource.requiredAuthority == 1 || resource.requiredAuthority == 2) &&\n  (principal.signingAuthority >= resource.requiredAuthority ||\n    (context.escalationApproved && principal.roles.contains(Role::\"Signatory\"))) &&\n  !principal.conflictedCounterparties.contains(resource.counterparty) &&\n  resource.contractValue >= 0\n};",
+     "parses": true,
+     "valid": true,
+     "validation_message": null,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "vacuous": false,
+     "vacuity": {
+      "User|Action::\"executeContract\"|Contract": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      }
+     },
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-299|family1|4",
+     "family": "family1",
+     "model": "deepseek-v4-flash",
+     "sample": 4,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n  principal in User,\n  action == Action::\"executeContract\",\n  resource in Contract\n)\nwhen {\n  principal.roles contains Role::\"ContractAdmin\" &&\n  resource.status == ContractStatusValue::\"signed\" &&\n  resource.effectiveDate <= context.currentDate &&\n  context.onCorpNetwork == true &&\n  resource.contractValue >= 0\n};\n\npermit (\n  principal in User,\n  action == Action::\"reviewContract\",\n  resource in Contract\n)\nwhen {\n  principal.roles contains Role::\"Reviewer\" &&\n  resource.status == ContractStatusValue::\"draft\" &&\n  context.currentDate >= context.reviewContractScheduledStart &&\n  context.currentDate < context.reviewContractScheduledEnd &&\n  !(resource.counterparty in principal.conflictedCounterparties) &&\n  resource.contractValue >= 0\n};\n\npermit (\n  principal in User,\n  action == Action::\"signContract\",\n  resource in Contract\n)\nwhen {\n  (principal.roles contains Role::\"Signatory\" || principal.roles contains Role::\"ContractAdmin\") &&\n  (principal.signingAuthority == 0 || principal.signingAuthority == 1 || principal.signingAuthority == 2) &&\n  (resource.requiredAuthority == 0 || resource.requiredAuthority == 1 || resource.requiredAuthority == 2) &&\n  (principal.signingAuthority >= resource.requiredAuthority || (context.escalationApproved == true && principal.roles contains Role::\"Signatory\")) &&\n  !(resource.counterparty in principal.conflictedCounterparties) &&\n  resource.contractValue >= 0\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: unexpected token `contains`\nBegin snippet starting at line 6, column 1\n\nsnippet line 6: when {\nsnippet line 7:   principal.roles contains Role::\"ContractAdmin\" &&\n    label at line 7, columns 19 to 26: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 8:   resource.status == ContractStatusValue::\"signed\" &&\n\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 19, column 1\n\nsnippet line 19: when {\nsnippet line 20:   principal.roles contains Role::\"Reviewer\" &&\n    label at line 20, columns 19 to 26: expected `!=`, `&&`, `(`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `}`, `has`, `in`, `is`, or `like`\nsnippet line 21:   resource.status == ContractStatusValue::\"draft\" &&\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 33, column 1\n\nsnippet line 33: when {\nsnippet line 34:   (principal.roles contains Role::\"Signatory\" || principal.roles contains Role::\"ContractAdmin\") &&\n    label at line 34, columns 20 to 27: expected `!=`, `&&`, `(`, `)`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `has`, `in`, `is`, or `like`\nsnippet line 35:   (principal.signingAuthority == 0 || principal.signingAuthority == 1 || principal.signingAuthority == 2) &&\nError: unexpected token `contains`\n    Diagnostic severity: error\n\nBegin snippet starting at line 36, column 1\n\nsnippet line 36:   (resource.requiredAuthority == 0 || resource.requiredAuthority == 1 || resource.requiredAuthority == 2) &&\nsnippet line 37:   (principal.signingAuthority >= resource.requiredAuthority || (context.escalationApproved == true && principal.roles contains Role::\"Signatory\")) &&\n    label at line 37, columns 119 to 126: expected `!=`, `&&`, `(`, `)`, `*`, `+`, `-`, `.`, `<`, `<=`, `==`, `>`, `>=`, `[`, `||`, `has`, `in`, `is`, or `like`\nsn",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-299|family2|0",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 0,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n    principal,\n    action == Action::\"executeContract\",\n    resource\n)\nwhen {\n    resource.contractValue >= 0 &&\n    principal.roles.contains(Role::\"ContractAdmin\") &&\n    resource.status == ContractStatusValue::\"signed\" &&\n    resource.effectiveDate <= context.currentDate &&\n    context.onCorpNetwork\n};\n\npermit (\n    principal,\n    action == Action::\"reviewContract\",\n    resource\n)\nwhen {\n    resource.contractValue >= 0 &&\n    principal.roles.contains(Role::\"Reviewer\") &&\n    resource.status == ContractStatusValue::\"draft\" &&\n    context.currentDate >= context.reviewContractScheduledStart &&\n    context.currentDate < context.reviewContractScheduledEnd &&\n    !(resource.counterparty in principal.conflictedCounterparties)\n};\n\npermit (\n    principal,\n    action == Action::\"signContract\",\n    resource\n)\nwhen {\n    resource.contractValue >= 0 &&\n    (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\")) &&\n    (principal.signingAuthority == 0 || principal.signingAuthority == 1 || principal.signingAuthority == 2) &&\n    (resource.requiredAuthority == 0 || resource.requiredAuthority == 1 || resource.requiredAuthority == 2) &&\n    (principal.signingAuthority >= resource.requiredAuthority || (context.escalationApproved && principal.roles.contains(Role::\"Signatory\"))) &&\n    !(resource.counterparty in principal.conflictedCounterparties)\n};",
+     "parses": true,
+     "valid": true,
+     "validation_message": null,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "vacuous": false,
+     "vacuity": {
+      "User|Action::\"executeContract\"|Contract": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "always-allows": "fails",
+       "always-denies": "fails"
+      }
+     },
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-299|family2|1",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 1,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit(\n  principal,\n  action == executeContract,\n  resource\n)\nwhen {\n  resource.contractValue >= 0 &&\n  principal.roles.contains(Role::\"ContractAdmin\") &&\n  resource.status == ContractStatusValue::\"signed\" &&\n  resource.effectiveDate <= context.currentDate &&\n  context.onCorpNetwork == true\n};\n\npermit(\n  principal,\n  action == reviewContract,\n  resource\n)\nwhen {\n  resource.contractValue >= 0 &&\n  principal.roles.contains(Role::\"Reviewer\") &&\n  resource.status == ContractStatusValue::\"draft\" &&\n  context.currentDate >= context.reviewContractScheduledStart &&\n  context.currentDate < context.reviewContractScheduledEnd &&\n  !(resource.counterparty in principal.conflictedCounterparties)\n};\n\npermit(\n  principal,\n  action == signContract,\n  resource\n)\nwhen {\n  resource.contractValue >= 0 &&\n  (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\")) &&\n  (principal.signingAuthority == 0 || principal.signingAuthority == 1 || principal.signingAuthority == 2) &&\n  (resource.requiredAuthority == 0 || resource.requiredAuthority == 1 || resource.requiredAuthority == 2) &&\n  ((context.escalationApproved == true && principal.roles.contains(Role::\"Signatory\")) || principal.signingAuthority >= resource.requiredAuthority) &&\n  !(resource.counterparty in principal.conflictedCounterparties)\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: expected an entity uid, found name `executeContract`\nBegin snippet starting at line 2, column 1\n\nsnippet line 2:   principal,\nsnippet line 3:   action == executeContract,\n    label at line 3, columns 13 to 27\nsnippet line 4:   resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid\n\nError: expected an entity uid, found name `reviewContract`\n    Diagnostic severity: error\n\nBegin snippet starting at line 15, column 1\n\nsnippet line 15:   principal,\nsnippet line 16:   action == reviewContract,\n    label at line 16, columns 13 to 26\nsnippet line 17:   resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid, found name `signContract`\n    Diagnostic severity: error\n\nBegin snippet starting at line 29, column 1\n\nsnippet line 29:   principal,\nsnippet line 30:   action == signContract,\n    label at line 30, columns 13 to 24\nsnippet line 31:   resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-299|family2|2",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 2,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n    principal,\n    action == executeContract,\n    resource\n)\nwhen {\n    resource.contractValue >= 0 &&\n    principal.roles.contains(Role::\"ContractAdmin\") &&\n    resource.status == ContractStatusValue::\"signed\" &&\n    resource.effectiveDate <= context.currentDate &&\n    context.onCorpNetwork == true\n};\n\npermit (\n    principal,\n    action == reviewContract,\n    resource\n)\nwhen {\n    resource.contractValue >= 0 &&\n    principal.roles.contains(Role::\"Reviewer\") &&\n    resource.status == ContractStatusValue::\"draft\" &&\n    context.currentDate >= context.reviewContractScheduledStart &&\n    context.currentDate < context.reviewContractScheduledEnd &&\n    !(resource.counterparty in principal.conflictedCounterparties)\n};\n\npermit (\n    principal,\n    action == signContract,\n    resource\n)\nwhen {\n    resource.contractValue >= 0 &&\n    (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\")) &&\n    principal.signingAuthority >= 0 &&\n    principal.signingAuthority <= 2 &&\n    resource.requiredAuthority >= 0 &&\n    resource.requiredAuthority <= 2 &&\n    (principal.signingAuthority >= resource.requiredAuthority || (context.escalationApproved == true && principal.roles.contains(Role::\"Signatory\"))) &&\n    !(resource.counterparty in principal.conflictedCounterparties)\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: expected an entity uid, found name `executeContract`\nBegin snippet starting at line 2, column 1\n\nsnippet line 2:     principal,\nsnippet line 3:     action == executeContract,\n    label at line 3, columns 15 to 29\nsnippet line 4:     resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid\n\nError: expected an entity uid, found name `reviewContract`\n    Diagnostic severity: error\n\nBegin snippet starting at line 15, column 1\n\nsnippet line 15:     principal,\nsnippet line 16:     action == reviewContract,\n    label at line 16, columns 15 to 28\nsnippet line 17:     resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid, found name `signContract`\n    Diagnostic severity: error\n\nBegin snippet starting at line 29, column 1\n\nsnippet line 29:     principal,\nsnippet line 30:     action == signContract,\n    label at line 30, columns 15 to 26\nsnippet line 31:     resource\ndiagnostic help: try including an identifier string if you intended this name to be an entity uid",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-299|family2|3",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 3,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit (\n    principal in User,\n    action == Action::\"executeContract\",\n    resource in Contract\n)\nwhen {\n    resource.contractValue >= 0 &&\n    principal.roles.contains(Role::\"ContractAdmin\") &&\n    resource.status == ContractStatusValue::\"signed\" &&\n    resource.effectiveDate <= context.currentDate &&\n    context.onCorpNetwork == true\n};\n\npermit (\n    principal in User,\n    action == Action::\"reviewContract\",\n    resource in Contract\n)\nwhen {\n    resource.contractValue >= 0 &&\n    principal.roles.contains(Role::\"Reviewer\") &&\n    resource.status == ContractStatusValue::\"draft\" &&\n    context.currentDate >= context.reviewContractScheduledStart &&\n    context.currentDate < context.reviewContractScheduledEnd &&\n    !(resource.counterparty in principal.conflictedCounterparties)\n};\n\npermit (\n    principal in User,\n    action == Action::\"signContract\",\n    resource in Contract\n)\nwhen {\n    resource.contractValue >= 0 &&\n    (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\")) &&\n    (principal.signingAuthority >= 0 && principal.signingAuthority <= 2) &&\n    (resource.requiredAuthority >= 0 && resource.requiredAuthority <= 2) &&\n    (principal.signingAuthority >= resource.requiredAuthority || (context.escalationApproved == true && principal.roles.contains(Role::\"Signatory\"))) &&\n    !(resource.counterparty in principal.conflictedCounterparties)\n};",
+     "parses": false,
+     "valid": false,
+     "validation_message": "failed to parse policy set\n    Diagnostic severity: error\n    Caused by: expected an entity uid or matching template slot, found name `User`\nBegin snippet starting at line 1, column 1\n\nsnippet line 1: permit (\nsnippet line 2:     principal in User,\n    label at line 2, columns 18 to 21\nsnippet line 3:     action == Action::\"executeContract\",\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\n\nError: expected an entity uid or matching template slot, found name `Contract`\n    Diagnostic severity: error\n\nBegin snippet starting at line 3, column 1\n\nsnippet line 3:     action == Action::\"executeContract\",\nsnippet line 4:     resource in Contract\n    label at line 4, columns 17 to 24\nsnippet line 5: )\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `User`\n    Diagnostic severity: error\n\nBegin snippet starting at line 14, column 1\n\nsnippet line 14: permit (\nsnippet line 15:     principal in User,\n    label at line 15, columns 18 to 21\nsnippet line 16:     action == Action::\"reviewContract\",\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `Contract`\n    Diagnostic severity: error\n\nBegin snippet starting at line 16, column 1\n\nsnippet line 16:     action == Action::\"reviewContract\",\nsnippet line 17:     resource in Contract\n    label at line 17, columns 17 to 24\nsnippet line 18: )\ndiagnostic help: try using `is` to test for an entity type or including an identifier string if you intended this name to be an entity uid\nError: expected an entity uid or matching template slot, found name `User`\n    Diagnostic severity: error\n\nBegin snippet starting at line 28, column 1\n\nsnippet lin",
+     "relation": "invalid",
+     "kept": false
+    },
+    {
+     "job_key": "policies|v1|case-299|family2|4",
+     "family": "family2",
+     "model": "qwen3.5-397b",
+     "sample": 4,
+     "call_valid": true,
+     "invalid_reason": null,
+     "text": "permit(\n  principal,\n  action == Action::\"executeContract\",\n  resource\n)\nwhen {\n  principal.roles.contains(Role::\"ContractAdmin\")\n  && resource.status == ContractStatusValue::\"signed\"\n  && resource.effectiveDate <= context.currentDate\n  && context.onCorpNetwork == true\n  && resource.contractValue >= 0\n};\n\npermit(\n  principal,\n  action == Action::\"reviewContract\",\n  resource\n)\nwhen {\n  principal.roles.contains(Role::\"Reviewer\")\n  && resource.status == ContractStatusValue::\"draft\"\n  && context.currentDate >= context.reviewContractScheduledStart\n  && context.currentDate < context.reviewContractScheduledEnd\n  && !(resource.counterparty in principal.conflictedCounterparties)\n  && resource.contractValue >= 0\n};\n\npermit(\n  principal,\n  action == Action::\"signContract\",\n  resource\n)\nwhen {\n  (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))\n  && principal.signingAuthority in [0, 1, 2]\n  && resource.requiredAuthority in [0, 1, 2]\n  && (\n    (context.escalationApproved == true && principal.roles.contains(Role::\"Signatory\"))\n    || principal.signingAuthority >= resource.requiredAuthority\n  )\n  && !(resource.counterparty in principal.conflictedCounterparties)\n  && resource.contractValue >= 0\n};",
+     "parses": true,
+     "valid": false,
+     "validation_message": "policy set validation failed\n    Diagnostic severity: error\n    Caused by: for policy `policy2`, unexpected type: expected __cedar::internal::AnyEntity but saw Long\nBegin snippet starting at line 35, column 1\n\nsnippet line 35:   && principal.signingAuthority in [0, 1, 2]\nsnippet line 36:   && resource.requiredAuthority in [0, 1, 2]\n    label at line 36, columns 6 to 31\nsnippet line 37:   && (\ndiagnostic help: try using `contains`, `containsAny`, or `containsAll` to examine the contents of a set\n\nError: for policy `policy2`, unexpected type: expected __cedar::internal::AnyEntity but saw Long\n    Diagnostic severity: error\n\nBegin snippet starting at line 34, column 1\n\nsnippet line 34:   (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))\nsnippet line 35:   && principal.signingAuthority in [0, 1, 2]\n    label at line 35, columns 6 to 31\nsnippet line 36:   && resource.requiredAuthority in [0, 1, 2]\ndiagnostic help: try using `contains`, `containsAny`, or `containsAll` to examine the contents of a set\nError: for policy `policy2`, unexpected type: expected Set<__cedar::internal::AnyEntity>, or __cedar::internal::AnyEntity but saw Set<Long>\n    Diagnostic severity: error\n\nBegin snippet starting at line 34, column 1\n\nsnippet line 34:   (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))\nsnippet line 35:   && principal.signingAuthority in [0, 1, 2]\n    label at line 35, columns 36 to 44\nsnippet line 36:   && resource.requiredAuthority in [0, 1, 2]\ndiagnostic help: try using `contains`, `containsAny`, or `containsAll` to examine the contents of a set\nError: for policy `policy2`, unexpected type: expected Set<__cedar::internal::AnyEntity>, or __cedar::internal::AnyEntity but saw Set<Long>\n    Diagnostic severity: error\n\nBegin snippet starting at line 35, column 1\n\nsnippet line 35:   && principal.signingAuthority in [0, 1, 2]\nsnippet line 36:   && resource.requiredAuthority in [0, 1, 2]\n  ",
+     "relation": "invalid",
+     "kept": false
+    }
+   ]
+  }
+ },
+ "summary": {
+  "family1": {
+   "n": 15,
+   "n_parse": 6,
+   "n_valid": 5,
+   "parse_rate": 0.4,
+   "n_equivalent": 5,
+   "n_weaker": 0,
+   "n_weaker_nonvacuous": 0,
+   "n_stronger": 0,
+   "n_incomparable": 0,
+   "n_kept": 0,
+   "weaker_nonvacuous_share_of_valid": 0.0
+  },
+  "family2": {
+   "n": 15,
+   "n_parse": 4,
+   "n_valid": 3,
+   "parse_rate": 0.26666666666666666,
+   "n_equivalent": 3,
+   "n_weaker": 0,
+   "n_weaker_nonvacuous": 0,
+   "n_stronger": 0,
+   "n_incomparable": 0,
+   "n_kept": 0,
+   "weaker_nonvacuous_share_of_valid": 0.0
+  },
+  "pooled": {
+   "n": 30,
+   "n_parse": 10,
+   "n_valid": 8,
+   "parse_rate": 0.3333333333333333,
+   "n_equivalent": 8,
+   "n_weaker": 0,
+   "n_weaker_nonvacuous": 0,
+   "n_stronger": 0,
+   "n_incomparable": 0,
+   "n_kept": 0,
+   "weaker_nonvacuous_share_of_valid": 0.0
+  }
+ }
+}

@@ -1,0 +1,714 @@
+{
+ "case-295": [
+  {
+   "name": "attending physician writes a prescription for another patient with MFA",
+   "expected": "allow",
+   "why": "Requirement: write needs attending physician role, not the prescription's patient, and MFA; all hold.",
+   "request": {
+    "principal": "User::\"drA\"",
+    "action": "Action::\"writePrescription\"",
+    "resource": "Prescription::\"rx1\"",
+    "context": {
+     "currentShift": true,
+     "emergencyDeclared": false,
+     "mfaUsed": true
+    }
+   },
+   "entities": [
+    {
+     "uid": {
+      "type": "User",
+      "id": "drA"
+     },
+     "attrs": {
+      "clearedFor": 1,
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "AttendingPhysician"
+        }
+       }
+      ],
+      "ward": "W1"
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "phB"
+     },
+     "attrs": {
+      "clearedFor": 1,
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "Pharmacist"
+        }
+       }
+      ],
+      "ward": "W1"
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "patP"
+     },
+     "attrs": {
+      "clearedFor": 0,
+      "roles": [],
+      "ward": "W1"
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "Prescription",
+      "id": "rx1"
+     },
+     "attrs": {
+      "patient": {
+       "__entity": {
+        "type": "User",
+        "id": "patP"
+       }
+      },
+      "prescriber": {
+       "__entity": {
+        "type": "User",
+        "id": "drA"
+       }
+      },
+      "status": {
+       "__entity": {
+        "type": "PrescriptionStatusValue",
+        "id": "draft"
+       }
+      }
+     },
+     "parents": []
+    }
+   ]
+  },
+  {
+   "name": "pharmacist dispenses a draft (not countersigned) prescription",
+   "expected": "deny",
+   "why": "Requirement: dispense needs countersigned status; the prescription is draft.",
+   "request": {
+    "principal": "User::\"phB\"",
+    "action": "Action::\"dispense\"",
+    "resource": "Prescription::\"rx1\"",
+    "context": {
+     "currentShift": true,
+     "emergencyDeclared": false,
+     "mfaUsed": true
+    }
+   },
+   "entities": [
+    {
+     "uid": {
+      "type": "User",
+      "id": "drA"
+     },
+     "attrs": {
+      "clearedFor": 1,
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "AttendingPhysician"
+        }
+       }
+      ],
+      "ward": "W1"
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "phB"
+     },
+     "attrs": {
+      "clearedFor": 1,
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "Pharmacist"
+        }
+       }
+      ],
+      "ward": "W1"
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "patP"
+     },
+     "attrs": {
+      "clearedFor": 0,
+      "roles": [],
+      "ward": "W1"
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "Prescription",
+      "id": "rx1"
+     },
+     "attrs": {
+      "patient": {
+       "__entity": {
+        "type": "User",
+        "id": "patP"
+       }
+      },
+      "prescriber": {
+       "__entity": {
+        "type": "User",
+        "id": "drA"
+       }
+      },
+      "status": {
+       "__entity": {
+        "type": "PrescriptionStatusValue",
+        "id": "draft"
+       }
+      }
+     },
+     "parents": []
+    }
+   ]
+  }
+ ],
+ "case-104": [
+  {
+   "name": "pathologist with credential 1 releases a released result of sensitivity 2 to the portal",
+   "expected": "allow",
+   "why": "Requirement: portal release needs pathologist or lab director role, credential and sensitivity in {0,1,2}, status released; all hold.",
+   "request": {
+    "principal": "User::\"pathA\"",
+    "action": "Action::\"releaseToPortal\"",
+    "resource": "LabResult::\"res1\"",
+    "context": {
+     "coverageAuthorized": false,
+     "criticalAcknowledged": false,
+     "criticalReleaseReviewCompleted": false,
+     "currentTime": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-01T12:00:00Z"
+      }
+     },
+     "emergencyRelease": false,
+     "mfaUsed": true,
+     "onHospitalNetwork": true,
+     "releaseResultScheduledEnd": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-02T00:00:00Z"
+      }
+     },
+     "releaseResultScheduledStart": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-01T00:00:00Z"
+      }
+     }
+    }
+   },
+   "entities": [
+    {
+     "uid": {
+      "type": "User",
+      "id": "pathA"
+     },
+     "attrs": {
+      "credentialLevel": 1,
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "Pathologist"
+        }
+       }
+      ]
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "provO"
+     },
+     "attrs": {
+      "credentialLevel": 1,
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "OrderingProvider"
+        }
+       }
+      ]
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "patP"
+     },
+     "attrs": {
+      "credentialLevel": 0,
+      "roles": []
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "LabResult",
+      "id": "res1"
+     },
+     "attrs": {
+      "criticalFlag": false,
+      "criticalNotifiedAt": {
+       "__extn": {
+        "fn": "datetime",
+        "arg": "2026-06-01T11:00:00Z"
+       }
+      },
+      "orderingProvider": {
+       "__entity": {
+        "type": "User",
+        "id": "provO"
+       }
+      },
+      "patient": {
+       "__entity": {
+        "type": "User",
+        "id": "patP"
+       }
+      },
+      "portalReleaseAt": {
+       "__extn": {
+        "fn": "datetime",
+        "arg": "2026-06-01T00:00:00Z"
+       }
+      },
+      "sensitivity": 2,
+      "status": {
+       "__entity": {
+        "type": "LabResultStatusValue",
+        "id": "released"
+       }
+      },
+      "verifiedBy": {
+       "__entity": {
+        "type": "User",
+        "id": "provO"
+       }
+      }
+     },
+     "parents": []
+    }
+   ]
+  },
+  {
+   "name": "pathologist releases a result that the same pathologist verified, without emergency release",
+   "expected": "deny",
+   "why": "Requirement: the user must differ from the recorded verifier unless medical technologist + verifier + emergency release; the pathologist is the verifier and the exception does not apply.",
+   "request": {
+    "principal": "User::\"pathA\"",
+    "action": "Action::\"releaseResult\"",
+    "resource": "LabResult::\"res1\"",
+    "context": {
+     "coverageAuthorized": false,
+     "criticalAcknowledged": false,
+     "criticalReleaseReviewCompleted": false,
+     "currentTime": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-01T12:00:00Z"
+      }
+     },
+     "emergencyRelease": false,
+     "mfaUsed": true,
+     "onHospitalNetwork": true,
+     "releaseResultScheduledEnd": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-02T00:00:00Z"
+      }
+     },
+     "releaseResultScheduledStart": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-01T00:00:00Z"
+      }
+     }
+    }
+   },
+   "entities": [
+    {
+     "uid": {
+      "type": "User",
+      "id": "pathA"
+     },
+     "attrs": {
+      "credentialLevel": 1,
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "Pathologist"
+        }
+       }
+      ]
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "provO"
+     },
+     "attrs": {
+      "credentialLevel": 1,
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "OrderingProvider"
+        }
+       }
+      ]
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "patP"
+     },
+     "attrs": {
+      "credentialLevel": 0,
+      "roles": []
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "LabResult",
+      "id": "res1"
+     },
+     "attrs": {
+      "criticalFlag": false,
+      "criticalNotifiedAt": {
+       "__extn": {
+        "fn": "datetime",
+        "arg": "2026-06-01T11:00:00Z"
+       }
+      },
+      "orderingProvider": {
+       "__entity": {
+        "type": "User",
+        "id": "provO"
+       }
+      },
+      "patient": {
+       "__entity": {
+        "type": "User",
+        "id": "patP"
+       }
+      },
+      "portalReleaseAt": {
+       "__extn": {
+        "fn": "datetime",
+        "arg": "2026-06-01T00:00:00Z"
+       }
+      },
+      "sensitivity": 0,
+      "status": {
+       "__entity": {
+        "type": "LabResultStatusValue",
+        "id": "verified"
+       }
+      },
+      "verifiedBy": {
+       "__entity": {
+        "type": "User",
+        "id": "pathA"
+       }
+      }
+     },
+     "parents": []
+    }
+   ]
+  }
+ ],
+ "case-299": [
+  {
+   "name": "reviewer reviews a draft contract inside the review window with no conflict",
+   "expected": "allow",
+   "why": "Requirement: review needs reviewer role, draft status, value >= 0, start <= current < end, counterparty not conflicted; all hold.",
+   "request": {
+    "principal": "User::\"revR\"",
+    "action": "Action::\"reviewContract\"",
+    "resource": "Contract::\"k1\"",
+    "context": {
+     "currentDate": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-10"
+      }
+     },
+     "escalationApproved": false,
+     "executeContractV8ReviewCompleted": false,
+     "mfaUsed": true,
+     "onCorpNetwork": true,
+     "reviewContractScheduledEnd": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-20"
+      }
+     },
+     "reviewContractScheduledStart": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-01"
+      }
+     }
+    }
+   },
+   "entities": [
+    {
+     "uid": {
+      "type": "User",
+      "id": "revR"
+     },
+     "attrs": {
+      "conflictedCounterparties": [],
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "Reviewer"
+        }
+       }
+      ],
+      "signingAuthority": 0
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "admA"
+     },
+     "attrs": {
+      "conflictedCounterparties": [],
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "ContractAdmin"
+        }
+       }
+      ],
+      "signingAuthority": 2
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "cpX"
+     },
+     "attrs": {
+      "conflictedCounterparties": [],
+      "roles": [],
+      "signingAuthority": 0
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "Contract",
+      "id": "k1"
+     },
+     "attrs": {
+      "contractValue": 10000,
+      "counterparty": {
+       "__entity": {
+        "type": "User",
+        "id": "cpX"
+       }
+      },
+      "drafter": {
+       "__entity": {
+        "type": "User",
+        "id": "cpX"
+       }
+      },
+      "effectiveDate": {
+       "__extn": {
+        "fn": "datetime",
+        "arg": "2026-06-01"
+       }
+      },
+      "requiredAuthority": 1,
+      "reviewer": {
+       "__entity": {
+        "type": "User",
+        "id": "revR"
+       }
+      },
+      "status": {
+       "__entity": {
+        "type": "ContractStatusValue",
+        "id": "draft"
+       }
+      }
+     },
+     "parents": []
+    }
+   ]
+  },
+  {
+   "name": "contract administrator executes a signed contract off the corporate network",
+   "expected": "deny",
+   "why": "Requirement: execution requires a request made on the corporate network; onCorpNetwork is false.",
+   "request": {
+    "principal": "User::\"admA\"",
+    "action": "Action::\"executeContract\"",
+    "resource": "Contract::\"k1\"",
+    "context": {
+     "currentDate": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-10"
+      }
+     },
+     "escalationApproved": false,
+     "executeContractV8ReviewCompleted": false,
+     "mfaUsed": true,
+     "onCorpNetwork": false,
+     "reviewContractScheduledEnd": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-20"
+      }
+     },
+     "reviewContractScheduledStart": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2026-06-01"
+      }
+     }
+    }
+   },
+   "entities": [
+    {
+     "uid": {
+      "type": "User",
+      "id": "revR"
+     },
+     "attrs": {
+      "conflictedCounterparties": [],
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "Reviewer"
+        }
+       }
+      ],
+      "signingAuthority": 0
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "admA"
+     },
+     "attrs": {
+      "conflictedCounterparties": [],
+      "roles": [
+       {
+        "__entity": {
+         "type": "Role",
+         "id": "ContractAdmin"
+        }
+       }
+      ],
+      "signingAuthority": 2
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "cpX"
+     },
+     "attrs": {
+      "conflictedCounterparties": [],
+      "roles": [],
+      "signingAuthority": 0
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "Contract",
+      "id": "k1"
+     },
+     "attrs": {
+      "contractValue": 10000,
+      "counterparty": {
+       "__entity": {
+        "type": "User",
+        "id": "cpX"
+       }
+      },
+      "drafter": {
+       "__entity": {
+        "type": "User",
+        "id": "cpX"
+       }
+      },
+      "effectiveDate": {
+       "__extn": {
+        "fn": "datetime",
+        "arg": "2026-06-01"
+       }
+      },
+      "requiredAuthority": 1,
+      "reviewer": {
+       "__entity": {
+        "type": "User",
+        "id": "revR"
+       }
+      },
+      "status": {
+       "__entity": {
+        "type": "ContractStatusValue",
+        "id": "signed"
+       }
+      }
+     },
+     "parents": []
+    }
+   ]
+  }
+ ]
+}

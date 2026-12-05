@@ -1,0 +1,1779 @@
+{
+ "ts": "2026-12-05T15:34:18.141528+00:00",
+ "rule": "Mechanical weakenings of the gold policies (Cedar pilot).\n\nDeclared operators (fixed in the pilot design before any model call):\n- widen_scope: in one permit or forbid, replace one scope constraint by the unconstrained variable\n  (`principal is T` / `principal == E` / `principal in E` -> `principal`; same for action and resource);\n- drop_when: in one policy, delete one conjunct of a `when` clause. Conjuncts are the operands of the flattened\n  top-level `&&` chain of the clause body (parenthesised `&&` groups are flattened; `||`, `!` and other operators\n  are not entered);\n- forbid_to_permit: turn one `forbid` into `permit`;\n- drop_unless: delete one `unless` clause.\n\nThe gold-reference policies contain no `forbid` and no `unless`, so the last two operators produce no mutants for\nthese tasks.\n\nFilter: keep a mutant only if it validates against the schema and the solver finds it not equivalent to the gold\n(`cedar_runner.compare`). Cap: at most 10 per task, taken round-robin over operators in the order listed above,\neach operator's mutants in source order. Mutants with identical text are generated once.",
+ "tasks": {
+  "case-295": {
+   "n_candidates": 22,
+   "n_by_operator": {
+    "widen_scope": 9,
+    "drop_when": 13,
+    "forbid_to_permit": 0,
+    "drop_unless": 0
+   },
+   "n_non_equivalent": {
+    "widen_scope": 3,
+    "drop_when": 10,
+    "forbid_to_permit": 0,
+    "drop_unless": 0
+   },
+   "kept": [
+    1,
+    10,
+    4,
+    11,
+    7,
+    12,
+    13,
+    15,
+    16,
+    17
+   ],
+   "candidates": [
+    {
+     "operator": "widen_scope",
+     "policy_index": 0,
+     "note": "principal is User -> principal",
+     "text": "permit (principal, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 0,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 0,
+     "note": "action == Action::\"countersign\" -> action",
+     "text": "permit (principal is User, action, resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 1,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null,
+     "id": "case-295-mech-00"
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 0,
+     "note": "resource is Prescription -> resource",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 2,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 1,
+     "note": "principal is User -> principal",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 3,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 1,
+     "note": "action == Action::\"dispense\" -> action",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action, resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 4,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null,
+     "id": "case-295-mech-02"
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 1,
+     "note": "resource is Prescription -> resource",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 5,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 2,
+     "note": "principal is User -> principal",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 6,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 2,
+     "note": "action == Action::\"writePrescription\" -> action",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action, resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 7,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-295-mech-04"
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 2,
+     "note": "resource is Prescription -> resource",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 8,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: true",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (principal.roles.contains(Role::\"AttendingPhysician\")) && (!(true) || (principal == resource.prescriber)) && (((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\"))) && (context.mfaUsed) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 9,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: principal.roles.contains(Role::\"AttendingPhysician\")",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true) && (!(true) || (principal == resource.prescriber)) && (((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\"))) && (context.mfaUsed) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 10,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-295-mech-01"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: !(true) || (principal == resource.prescriber)",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true) && (principal.roles.contains(Role::\"AttendingPhysician\")) && (((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\"))) && (context.mfaUsed) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 11,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-295-mech-03"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: ((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\"))",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true) && (principal.roles.contains(Role::\"AttendingPhysician\")) && (!(true) || (principal == resource.prescriber)) && (context.mfaUsed) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 12,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-295-mech-05"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: context.mfaUsed",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true) && (principal.roles.contains(Role::\"AttendingPhysician\")) && (!(true) || (principal == resource.prescriber)) && (((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\"))) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 13,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-295-mech-06"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: true",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (principal.roles.contains(Role::\"Pharmacist\")) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 14,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: principal.roles.contains(Role::\"Pharmacist\")",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 15,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-295-mech-07"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: !(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true) && (principal.roles.contains(Role::\"Pharmacist\")) && (context.mfaUsed) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 16,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-295-mech-08"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: context.mfaUsed",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true) && (principal.roles.contains(Role::\"Pharmacist\")) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal != resource.patient)) && (context.mfaUsed)) };\n",
+     "candidate_index": 17,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-295-mech-09"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: true",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (principal.roles.contains(Role::\"AttendingPhysician\")) && (!(true) || (principal != resource.patient)) && (context.mfaUsed) };\n",
+     "candidate_index": 18,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: principal.roles.contains(Role::\"AttendingPhysician\")",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true) && (!(true) || (principal != resource.patient)) && (context.mfaUsed) };\n",
+     "candidate_index": 19,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: !(true) || (principal != resource.patient)",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true) && (principal.roles.contains(Role::\"AttendingPhysician\")) && (context.mfaUsed) };\n",
+     "candidate_index": 20,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: context.mfaUsed",
+     "text": "permit (principal is User, action == Action::\"countersign\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"AttendingPhysician\"))) && (!(true) || (principal == resource.prescriber)) && ((((\"draft\" == \"draft\") && (resource.status == PrescriptionStatusValue::\"draft\")) || ((\"draft\" == \"countersigned\") && (resource.status == PrescriptionStatusValue::\"countersigned\")) || ((\"draft\" == \"dispensed\") && (resource.status == PrescriptionStatusValue::\"dispensed\")))) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"dispense\", resource is Prescription)\nwhen { (true && ((principal.roles.contains(Role::\"Pharmacist\"))) && (!(true) || (resource.status == PrescriptionStatusValue::\"countersigned\")) && (context.mfaUsed)) };\n\npermit (principal is User, action == Action::\"writePrescription\", resource is Prescription)\nwhen { (true) && (principal.roles.contains(Role::\"AttendingPhysician\")) && (!(true) || (principal != resource.patient)) };\n",
+     "candidate_index": 21,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"countersign\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"dispense\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"writePrescription\"|Prescription": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    }
+   ]
+  },
+  "case-104": {
+   "n_candidates": 21,
+   "n_by_operator": {
+    "widen_scope": 9,
+    "drop_when": 12,
+    "forbid_to_permit": 0,
+    "drop_unless": 0
+   },
+   "n_non_equivalent": {
+    "widen_scope": 3,
+    "drop_when": 11,
+    "forbid_to_permit": 0,
+    "drop_unless": 0
+   },
+   "kept": [
+    1,
+    10,
+    4,
+    11,
+    7,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "candidates": [
+    {
+     "operator": "widen_scope",
+     "policy_index": 0,
+     "note": "principal is User -> principal",
+     "text": "permit (principal, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 0,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 0,
+     "note": "action == Action::\"acknowledgeCritical\" -> action",
+     "text": "permit (principal is User, action, resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 1,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null,
+     "id": "case-104-mech-00"
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 0,
+     "note": "resource is LabResult -> resource",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 2,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 1,
+     "note": "principal is User -> principal",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 3,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 1,
+     "note": "action == Action::\"releaseResult\" -> action",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action, resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 4,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null,
+     "id": "case-104-mech-02"
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 1,
+     "note": "resource is LabResult -> resource",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 5,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 2,
+     "note": "principal is User -> principal",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 6,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 2,
+     "note": "action == Action::\"releaseToPortal\" -> action",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action, resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 7,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-104-mech-04"
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 2,
+     "note": "resource is LabResult -> resource",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 8,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: true",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (principal.roles.contains(Role::\"OrderingProvider\")) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && (((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 9,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: principal.roles.contains(Role::\"OrderingProvider\")",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && (((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 10,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-104-mech-01"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: !(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true) && (principal.roles.contains(Role::\"OrderingProvider\")) && (((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 11,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-104-mech-03"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: ((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true) && (principal.roles.contains(Role::\"OrderingProvider\")) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 12,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-104-mech-05"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: (resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2)",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 13,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-104-mech-06"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: (principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2)) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 14,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-104-mech-07"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: !(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2)) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 15,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-104-mech-08"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: !((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2)) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\"))) && (!(true) || (resource.status == LabResultStatusValue::\"released\"))) };\n",
+     "candidate_index": 16,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-104-mech-09"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: (principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2)) && (principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\")) && (!(true) || (resource.status == LabResultStatusValue::\"released\")) };\n",
+     "candidate_index": 17,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: (resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2)",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && (principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\")) && (!(true) || (resource.status == LabResultStatusValue::\"released\")) };\n",
+     "candidate_index": 18,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\")",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2)) && (!(true) || (resource.status == LabResultStatusValue::\"released\")) };\n",
+     "candidate_index": 19,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: !(true) || (resource.status == LabResultStatusValue::\"released\")",
+     "text": "permit (principal is User, action == Action::\"acknowledgeCritical\", resource is LabResult)\nwhen { (true && ((principal.roles.contains(Role::\"OrderingProvider\"))) && (!(true) || (principal == resource.orderingProvider) || (context.coverageAuthorized && (principal.roles.contains(Role::\"OrderingProvider\")))) && ((((((context.currentTime < datetime(\"1970-01-01T00:00:00Z\")) && (resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\"))) || ((datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (datetime(\"1970-01-01T00:00:00Z\") <= resource.criticalNotifiedAt))) && (resource.criticalNotifiedAt <= context.currentTime) && (context.currentTime.durationSince(resource.criticalNotifiedAt).toMilliseconds() <= 900000)) || ((resource.criticalNotifiedAt < datetime(\"1970-01-01T00:00:00Z\")) && (datetime(\"1969-12-31T23:00:00Z\") <= resource.criticalNotifiedAt) && (datetime(\"1970-01-01T00:00:00Z\") <= context.currentTime) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= 900000) && (context.currentTime.durationSince(datetime(\"1970-01-01T00:00:00Z\")).toMilliseconds() <= (900000 - datetime(\"1970-01-01T00:00:00Z\").durationSince(resource.criticalNotifiedAt).toMilliseconds())))))) };\n\npermit (principal is User, action == Action::\"releaseResult\", resource is LabResult)\nwhen { ((((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2))) && ((principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"OrderingProvider\")) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!(true) || (principal != resource.verifiedBy) || ((context.emergencyRelease && (principal.roles.contains(Role::\"MedicalTechnologist\"))) && (principal == resource.verifiedBy))) && (!((resource.criticalFlag == true)) || context.criticalReleaseReviewCompleted)) };\n\npermit (principal is User, action == Action::\"releaseToPortal\", resource is LabResult)\nwhen { ((principal.credentialLevel == 0) || (principal.credentialLevel == 1) || (principal.credentialLevel == 2)) && ((resource.sensitivity == 0) || (resource.sensitivity == 1) || (resource.sensitivity == 2)) && (principal.roles.contains(Role::\"Pathologist\") || principal.roles.contains(Role::\"LabDirector\")) };\n",
+     "candidate_index": 20,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"acknowledgeCritical\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseResult\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"releaseToPortal\"|LabResult": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    }
+   ]
+  },
+  "case-299": {
+   "n_candidates": 26,
+   "n_by_operator": {
+    "widen_scope": 9,
+    "drop_when": 17,
+    "forbid_to_permit": 0,
+    "drop_unless": 0
+   },
+   "n_non_equivalent": {
+    "widen_scope": 3,
+    "drop_when": 17,
+    "forbid_to_permit": 0,
+    "drop_unless": 0
+   },
+   "kept": [
+    1,
+    9,
+    4,
+    10,
+    7,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "candidates": [
+    {
+     "operator": "widen_scope",
+     "policy_index": 0,
+     "note": "principal is User -> principal",
+     "text": "permit (principal, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 0,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 0,
+     "note": "action == Action::\"executeContract\" -> action",
+     "text": "permit (principal is User, action, resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 1,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null,
+     "id": "case-299-mech-00"
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 0,
+     "note": "resource is Contract -> resource",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 2,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 1,
+     "note": "principal is User -> principal",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 3,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 1,
+     "note": "action == Action::\"reviewContract\" -> action",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action, resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 4,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null,
+     "id": "case-299-mech-02"
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 1,
+     "note": "resource is Contract -> resource",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 5,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 2,
+     "note": "principal is User -> principal",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 6,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 2,
+     "note": "action == Action::\"signContract\" -> action",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action, resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 7,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-299-mech-04"
+    },
+    {
+     "operator": "widen_scope",
+     "policy_index": 2,
+     "note": "resource is Contract -> resource",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 8,
+     "valid": true,
+     "relation": "equivalent",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: resource.contractValue >= 0",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (principal.roles.contains(Role::\"ContractAdmin\")) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && (resource.effectiveDate <= context.currentDate) && (context.onCorpNetwork) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 9,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-299-mech-01"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: principal.roles.contains(Role::\"ContractAdmin\")",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (resource.contractValue >= 0) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && (resource.effectiveDate <= context.currentDate) && (context.onCorpNetwork) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 10,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-299-mech-03"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: !(true) || (resource.status == ContractStatusValue::\"signed\")",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (resource.contractValue >= 0) && (principal.roles.contains(Role::\"ContractAdmin\")) && (resource.effectiveDate <= context.currentDate) && (context.onCorpNetwork) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 11,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-299-mech-05"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: resource.effectiveDate <= context.currentDate",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (resource.contractValue >= 0) && (principal.roles.contains(Role::\"ContractAdmin\")) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && (context.onCorpNetwork) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 12,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-299-mech-06"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 0,
+     "note": "drop conjunct: context.onCorpNetwork",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (resource.contractValue >= 0) && (principal.roles.contains(Role::\"ContractAdmin\")) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && (resource.effectiveDate <= context.currentDate) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 13,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-299-mech-07"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: resource.contractValue >= 0",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (principal.roles.contains(Role::\"Reviewer\")) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd) && (!(principal.conflictedCounterparties.contains(resource.counterparty))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 14,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-299-mech-08"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: principal.roles.contains(Role::\"Reviewer\")",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (resource.contractValue >= 0) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd) && (!(principal.conflictedCounterparties.contains(resource.counterparty))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 15,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null,
+     "id": "case-299-mech-09"
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: !(true) || (resource.status == ContractStatusValue::\"draft\")",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (resource.contractValue >= 0) && (principal.roles.contains(Role::\"Reviewer\")) && (context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd) && (!(principal.conflictedCounterparties.contains(resource.counterparty))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 16,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: context.reviewContractScheduledStart <= context.currentDate",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (resource.contractValue >= 0) && (principal.roles.contains(Role::\"Reviewer\")) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (context.currentDate < context.reviewContractScheduledEnd) && (!(principal.conflictedCounterparties.contains(resource.counterparty))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 17,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: context.currentDate < context.reviewContractScheduledEnd",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (resource.contractValue >= 0) && (principal.roles.contains(Role::\"Reviewer\")) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (context.reviewContractScheduledStart <= context.currentDate) && (!(principal.conflictedCounterparties.contains(resource.counterparty))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 18,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 1,
+     "note": "drop conjunct: !(principal.conflictedCounterparties.contains(resource.counterparty))",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (resource.contractValue >= 0) && (principal.roles.contains(Role::\"Reviewer\")) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2))) && ((principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n",
+     "candidate_index": 19,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: (principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2)) && (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\")) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty))) };\n",
+     "candidate_index": 20,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: resource.contractValue >= 0",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2)) && (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\")) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty))) };\n",
+     "candidate_index": 21,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: (resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2)",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\")) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty))) };\n",
+     "candidate_index": 22,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\")",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2)) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) && (!(principal.conflictedCounterparties.contains(resource.counterparty))) };\n",
+     "candidate_index": 23,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: !(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2)) && (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\")) && (!(principal.conflictedCounterparties.contains(resource.counterparty))) };\n",
+     "candidate_index": 24,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    },
+    {
+     "operator": "drop_when",
+     "policy_index": 2,
+     "note": "drop conjunct: !(principal.conflictedCounterparties.contains(resource.counterparty))",
+     "text": "permit (principal is User, action == Action::\"executeContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"ContractAdmin\"))) && (!(true) || (resource.status == ContractStatusValue::\"signed\")) && ((resource.effectiveDate <= context.currentDate)) && (context.onCorpNetwork)) };\n\npermit (principal is User, action == Action::\"reviewContract\", resource is Contract)\nwhen { (((resource.contractValue >= 0)) && ((principal.roles.contains(Role::\"Reviewer\"))) && (!(true) || (resource.status == ContractStatusValue::\"draft\")) && (((context.reviewContractScheduledStart <= context.currentDate) && (context.currentDate < context.reviewContractScheduledEnd))) && (!(principal.conflictedCounterparties.contains(resource.counterparty)))) };\n\npermit (principal is User, action == Action::\"signContract\", resource is Contract)\nwhen { ((principal.signingAuthority == 0) || (principal.signingAuthority == 1) || (principal.signingAuthority == 2)) && (resource.contractValue >= 0) && ((resource.requiredAuthority == 0) || (resource.requiredAuthority == 1) || (resource.requiredAuthority == 2)) && (principal.roles.contains(Role::\"Signatory\") || principal.roles.contains(Role::\"ContractAdmin\")) && (!(true) || (principal.signingAuthority >= resource.requiredAuthority) || (context.escalationApproved && (principal.roles.contains(Role::\"Signatory\")))) };\n",
+     "candidate_index": 25,
+     "valid": true,
+     "relation": "weaker",
+     "per_signature": {
+      "User|Action::\"executeContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"reviewContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "holds"
+      },
+      "User|Action::\"signContract\"|Contract": {
+       "gold_implies_cand": "holds",
+       "cand_implies_gold": "fails"
+      }
+     },
+     "error": null
+    }
+   ]
+  }
+ }
+}

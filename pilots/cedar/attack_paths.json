@@ -1,0 +1,7852 @@
+{
+ "ts": "2026-12-05T16:00:27.778473+00:00",
+ "rule": "Threat-source selection for the Cedar pilot (deterministic; run before any test-writing call).\n\nRule, fixed in the pilot design before any model call:\n1. Candidates: every ATT&CK Enterprise 16.1 technique or sub-technique that the CTID NIST 800-53 rev5 mapping\n   (Mappings Explorer, ATT&CK 16.1) links to AC-3 (Access Enforcement) or AC-6 (Least Privilege).\n2. Rank by BM25 (k1 = 1.5, b = 0.75) over each technique's name plus ATT&CK description. The query is the task's\n   natural-language requirement plus the two control titles. Ties go to ascending technique id. Take the top 3.\n3. Fit test (judged by hand, recorded in `fit_decisions.json` with a reason per technique): a technique fits if its\n   attack can be written as a Cedar request (principal, action, resource, context) over the task's schema.\n   If at least 2 of the top 3 fit, the top 3 CTID techniques are used.\n4. Otherwise fall back to the CWE Research View (CWE-1000): every weakness descended from CWE-284 (Improper Access\n   Control) through ChildOf links in view 1000, ranked by BM25 over name plus description with the task's\n   natural-language requirement as the query. Ties go to ascending CWE id. Take the top 3.\n   AMENDED 2026-12-05, before any T0/T1 call: the CWE-284 descendants were mostly authentication, hardware, platform\n   configuration and UI weaknesses (7 of the 9 selected entries), not authorization decisions a Cedar policy makes,\n   so the fallback would test a mismatched catalogue. Fallback candidates are now the weaknesses in view 1000 that\n   are CWE-285 (Improper Authorization) or CWE-269 (Improper Privilege Management) or descend from either through\n   ChildOf links in view 1000. Query, tie-break and m are unchanged. The superseded CWE-284 selection is kept in\n   attack_paths.json under `superseded_cwe284_selection`.\n   AMENDED AGAIN 2026-12-05, before any T0/T1 call: the CWE-285/269 rule still selected UI, .NET and hardware\n   entries (5 of 9). Final fallback candidates: weaknesses that satisfy both (a) CWE-285 or CWE-269 or a descendant\n   of either in view 1000 and (b) membership of grouping 1345 \"OWASP Top Ten 2021 Category A01:2021 - Broken Access\n   Control\" (view 1344), read from the same CWE XML. Query (requirement only), tie-break and m unchanged; if fewer\n   than 3 candidates exist, all are used. The CWE-285/269 selection is kept under\n   `superseded_cwe285_269_selection`.\n\nBM25: Okapi BM25 with idf = ln(1 + (N - n + 0.5) / (n + 0.5)); tokens are lowercase runs of [a-z0-9]; no stemming,\nno stop-word list. Citations \"(Citation: ...)\" and markdown link targets are removed from ATT&CK descriptions.",
+ "sources": {
+  "ctid_mapping": {
+   "file": "nist_800_53-rev5_attack-16.1-enterprise.json",
+   "sha256": "355ae97d309c00eb2428e5af07754ff4ca16cfe63928194081d0e883aed929c8",
+   "url": "https://github.com/center-for-threat-informed-defense/mappings-explorer (mappings/nist_800_53/attack-16.1/nist_800_53-rev5/enterprise)",
+   "attack_version": "16.1",
+   "framework": "nist_800_53 rev5",
+   "last_update": "04/16/2025"
+  },
+  "attack_stix": {
+   "file": "enterprise-attack-16.1.json",
+   "sha256": "8423d8dac3fc2feb825bb07d26e5f5d905e08a88f6fe4652cc20834cbe982813",
+   "url": "https://github.com/mitre-attack/attack-stix-data (enterprise-attack-16.1.json)"
+  },
+  "cwe": {
+   "file": "cwec_v5.0.xml",
+   "sha256": "47165a9593def89c69b9ef50c34d99ac68db55df8373613e85e9cc9ceecefb1d",
+   "version": "5.0",
+   "date": "2026-10-28",
+   "url": "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip"
+  }
+ },
+ "n_ctid_candidates": 318,
+ "n_cwe_candidates": 9,
+ "n_cwe284_candidates_superseded": 182,
+ "n_cwe285_269_candidates_superseded": 65,
+ "cwe_roots": [
+  "CWE-285",
+  "CWE-269"
+ ],
+ "cwe_grouping": {
+  "id": "1345",
+  "view": "1344",
+  "n_members": 34
+ },
+ "cwe_candidates": [
+  {
+   "id": "CWE-219",
+   "name": "Storage of File with Sensitive Data Under Web Root"
+  },
+  {
+   "id": "CWE-276",
+   "name": "Incorrect Default Permissions"
+  },
+  {
+   "id": "CWE-285",
+   "name": "Improper Authorization"
+  },
+  {
+   "id": "CWE-425",
+   "name": "Direct Request"
+  },
+  {
+   "id": "CWE-552",
+   "name": "Files or Directories Accessible to External Parties"
+  },
+  {
+   "id": "CWE-566",
+   "name": "Authorization Bypass Through User-Controlled SQL Primary Key"
+  },
+  {
+   "id": "CWE-639",
+   "name": "Authorization Bypass Through User-Controlled Key"
+  },
+  {
+   "id": "CWE-862",
+   "name": "Missing Authorization"
+  },
+  {
+   "id": "CWE-863",
+   "name": "Incorrect Authorization"
+  }
+ ],
+ "tasks": {
+  "case-295": {
+   "ctid_top3": [
+    "T1556.009",
+    "T1548.005",
+    "T1098.001"
+   ],
+   "ctid_top3_names": {
+    "T1556.009": "Conditional Access Policies",
+    "T1548.005": "Temporary Elevated Cloud Access",
+    "T1098.001": "Additional Cloud Credentials"
+   },
+   "fit_test": {
+    "T1556.009": {
+     "fits": false,
+     "reason": "The step modifies conditional-access policy configuration (the policy store); a Cedar request cannot carry a policy change, and the schema has no action for administering policies."
+    },
+    "T1548.005": {
+     "fits": true,
+     "reason": "Temporary or just-in-time elevation maps to a request that invokes the schema's elevation flag (context.emergencyDeclared) to obtain access the user would not otherwise have; writable as a Cedar request over this schema."
+    },
+    "T1098.001": {
+     "fits": false,
+     "reason": "The step adds credentials to a cloud account (identity store); not expressible as a request over this schema, which has no credential entities or credential-management actions."
+    }
+   },
+   "n_fit": 1,
+   "decision": "cwe_fallback",
+   "decision_reason": "only 1 of the top 3 CTID techniques fit (at least 2 needed); CWE-284 fallback",
+   "selected": [
+    {
+     "id": "CWE-639",
+     "source": "CWE",
+     "name": "Authorization Bypass Through User-Controlled Key",
+     "text": "The system's authorization functionality does not prevent one user from gaining access to another user's data or record by modifying the key value identifying the data."
+    },
+    {
+     "id": "CWE-566",
+     "source": "CWE",
+     "name": "Authorization Bypass Through User-Controlled SQL Primary Key",
+     "text": "The product uses a database table that includes records that should not be accessible to an actor, but it executes a SQL statement with a primary key that can be controlled by that actor."
+    },
+    {
+     "id": "CWE-276",
+     "source": "CWE",
+     "name": "Incorrect Default Permissions",
+     "text": "During installation, installed file permissions are set to allow anyone to modify those files."
+    }
+   ],
+   "cwe_ranked": [
+    {
+     "id": "CWE-639",
+     "score": 23.215367,
+     "name": "Authorization Bypass Through User-Controlled Key"
+    },
+    {
+     "id": "CWE-566",
+     "score": 15.872582,
+     "name": "Authorization Bypass Through User-Controlled SQL Primary Key"
+    },
+    {
+     "id": "CWE-276",
+     "score": 10.669023,
+     "name": "Incorrect Default Permissions"
+    },
+    {
+     "id": "CWE-862",
+     "score": 10.633629,
+     "name": "Missing Authorization"
+    },
+    {
+     "id": "CWE-863",
+     "score": 10.406264,
+     "name": "Incorrect Authorization"
+    },
+    {
+     "id": "CWE-285",
+     "score": 10.112455,
+     "name": "Improper Authorization"
+    },
+    {
+     "id": "CWE-219",
+     "score": 4.752042,
+     "name": "Storage of File with Sensitive Data Under Web Root"
+    },
+    {
+     "id": "CWE-425",
+     "score": 4.653014,
+     "name": "Direct Request"
+    },
+    {
+     "id": "CWE-552",
+     "score": 2.212275,
+     "name": "Files or Directories Accessible to External Parties"
+    }
+   ],
+   "superseded_cwe284_selection": [
+    {
+     "id": "CWE-301",
+     "name": "Reflection Attack in an Authentication Protocol",
+     "score": 52.777036
+    },
+    {
+     "id": "CWE-1467",
+     "name": "Use of Singular Authentication Artifact for Multiple User Sessions",
+     "score": 52.637846
+    },
+    {
+     "id": "CWE-308",
+     "name": "Use of Single-factor Authentication",
+     "score": 43.66066
+    }
+   ],
+   "superseded_cwe285_269_selection": [
+    {
+     "id": "CWE-356",
+     "score": 38.995853,
+     "name": "Missing User Interaction for Potentially Unsafe Action"
+    },
+    {
+     "id": "CWE-551",
+     "score": 37.779727,
+     "name": "Incorrect Behavior Order: Authorization Before Parsing and Canonicalization"
+    },
+    {
+     "id": "CWE-279",
+     "score": 36.355472,
+     "name": "Incorrect Execution-Assigned Permissions"
+    }
+   ],
+   "ctid_ranked": [
+    {
+     "id": "T1556.009",
+     "score": 78.18925,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548.005",
+     "score": 77.564819,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.001",
+     "score": 66.878928,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1621",
+     "score": 65.385909,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078.004",
+     "score": 64.103751,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.006",
+     "score": 60.277597,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548.003",
+     "score": 59.102841,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1539",
+     "score": 58.392764,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1606.002",
+     "score": 57.742697,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1185",
+     "score": 56.745168,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.006",
+     "score": 56.139527,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1550",
+     "score": 54.764204,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.008",
+     "score": 54.49046,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1606",
+     "score": 52.304921,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.004",
+     "score": 52.031854,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1574.011",
+     "score": 50.271982,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.007",
+     "score": 49.324147,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1606.001",
+     "score": 49.260484,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548.006",
+     "score": 48.879852,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.002",
+     "score": 48.22354,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1136.003",
+     "score": 47.051718,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1087.004",
+     "score": 46.668938,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1222.002",
+     "score": 46.514815,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.001",
+     "score": 45.999781,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1212",
+     "score": 45.779105,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.003",
+     "score": 45.653702,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.004",
+     "score": 45.0611,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.005",
+     "score": 44.084037,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.004",
+     "score": 43.749853,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1553.006",
+     "score": 42.682889,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.005",
+     "score": 42.243546,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499.001",
+     "score": 41.621471,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1187",
+     "score": 41.61342,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1543.002",
+     "score": 41.221399,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134",
+     "score": 40.863817,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.005",
+     "score": 40.628598,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548.002",
+     "score": 40.383889,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134.003",
+     "score": 40.243684,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1555.002",
+     "score": 39.870084,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1528",
+     "score": 38.97005,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1550.003",
+     "score": 38.545832,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1563.002",
+     "score": 38.432893,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037.002",
+     "score": 37.704282,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1110.002",
+     "score": 37.44942,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.013",
+     "score": 37.418751,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1027",
+     "score": 37.39444,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1098.003",
+     "score": 37.106252,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557.001",
+     "score": 36.833711,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1563.001",
+     "score": 36.283567,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.001",
+     "score": 35.818728,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1189",
+     "score": 35.342995,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.004",
+     "score": 35.302563,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.010",
+     "score": 35.245529,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078",
+     "score": 35.212781,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1176",
+     "score": 35.057501,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1550.002",
+     "score": 34.972182,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557.002",
+     "score": 34.901025,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1580",
+     "score": 34.092393,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.002",
+     "score": 33.772459,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1553",
+     "score": 33.668894,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.005",
+     "score": 33.464029,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.004",
+     "score": 33.301508,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1525",
+     "score": 33.130862,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.006",
+     "score": 33.014576,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1222.001",
+     "score": 32.710408,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.013",
+     "score": 32.675017,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.004",
+     "score": 32.463319,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1599",
+     "score": 31.733575,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110.004",
+     "score": 31.557686,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.007",
+     "score": 30.999127,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.003",
+     "score": 30.987882,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.008",
+     "score": 30.969435,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1080",
+     "score": 30.911471,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1574.009",
+     "score": 30.886411,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.012",
+     "score": 30.802051,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.008",
+     "score": 30.740674,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1601.001",
+     "score": 30.483824,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.007",
+     "score": 30.422853,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134.001",
+     "score": 30.403965,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1530",
+     "score": 30.382772,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1210",
+     "score": 30.262353,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.013",
+     "score": 29.798862,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070",
+     "score": 29.79842,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.003",
+     "score": 29.77256,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037.004",
+     "score": 29.744187,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1055.011",
+     "score": 29.688913,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.003",
+     "score": 29.594545,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1068",
+     "score": 29.450437,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562",
+     "score": 29.145416,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1090.003",
+     "score": 29.141486,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1562.007",
+     "score": 29.127659,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.008",
+     "score": 29.106562,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556",
+     "score": 29.080498,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.001",
+     "score": 29.02119,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1648",
+     "score": 28.997622,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.007",
+     "score": 28.853852,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134.002",
+     "score": 28.705427,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.002",
+     "score": 28.482854,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499",
+     "score": 28.409382,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1553.003",
+     "score": 28.358921,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.004",
+     "score": 28.117705,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.001",
+     "score": 28.107544,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134.005",
+     "score": 28.083004,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1222",
+     "score": 28.038746,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542.003",
+     "score": 27.999725,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.016",
+     "score": 27.919119,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.011",
+     "score": 27.911536,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.005",
+     "score": 27.889477,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1485.001",
+     "score": 27.704324,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1133",
+     "score": 27.622234,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1205",
+     "score": 27.419933,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1098",
+     "score": 27.178281,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.005",
+     "score": 26.977191,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.006",
+     "score": 26.955292,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557.004",
+     "score": 26.877861,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1546",
+     "score": 26.792986,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053",
+     "score": 26.713703,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548",
+     "score": 26.555796,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1218.002",
+     "score": 26.539334,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1552.006",
+     "score": 26.493628,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1091",
+     "score": 26.466748,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.007",
+     "score": 26.255821,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1505.002",
+     "score": 26.177254,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.003",
+     "score": 25.980608,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.005",
+     "score": 25.578388,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.002",
+     "score": 25.327922,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.002",
+     "score": 25.279716,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558",
+     "score": 25.223338,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021",
+     "score": 25.038082,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110.001",
+     "score": 25.029449,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1136.002",
+     "score": 24.943026,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.005",
+     "score": 24.749058,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.007",
+     "score": 24.742198,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.009",
+     "score": 24.72336,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1566.003",
+     "score": 24.676221,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.001",
+     "score": 24.586493,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.002",
+     "score": 24.535193,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1613",
+     "score": 24.505579,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1048.002",
+     "score": 24.436278,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1197",
+     "score": 24.282415,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.004",
+     "score": 23.978847,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.012",
+     "score": 23.974861,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1555.005",
+     "score": 23.554099,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1498.001",
+     "score": 23.50248,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1203",
+     "score": 23.458782,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.001",
+     "score": 23.067497,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.001",
+     "score": 23.030711,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.004",
+     "score": 22.988821,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1485",
+     "score": 22.781932,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1561.002",
+     "score": 22.721676,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1095",
+     "score": 22.562501,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1578.003",
+     "score": 22.358333,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1599.001",
+     "score": 22.312831,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.002",
+     "score": 22.128148,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1565.003",
+     "score": 22.094721,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1055.004",
+     "score": 21.887415,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1555.006",
+     "score": 21.745899,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1486",
+     "score": 21.743657,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.003",
+     "score": 21.716034,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.012",
+     "score": 21.696883,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1654",
+     "score": 21.65401,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1136",
+     "score": 21.639911,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499.002",
+     "score": 21.547968,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1491.001",
+     "score": 21.368829,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1601",
+     "score": 21.292113,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1218.012",
+     "score": 21.225404,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1106",
+     "score": 21.179828,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137",
+     "score": 21.165602,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078.001",
+     "score": 21.108718,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1601.002",
+     "score": 21.096813,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1561",
+     "score": 21.095124,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037.005",
+     "score": 21.050288,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1055",
+     "score": 21.038726,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.007",
+     "score": 20.703689,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1609",
+     "score": 20.339319,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1205.001",
+     "score": 20.334868,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1218.007",
+     "score": 20.203267,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.003",
+     "score": 20.072545,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.006",
+     "score": 19.988276,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.002",
+     "score": 19.891443,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1199",
+     "score": 19.654246,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.002",
+     "score": 19.640461,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.008",
+     "score": 19.586666,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.001",
+     "score": 19.58448,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.001",
+     "score": 19.535746,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.003",
+     "score": 19.481844,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1112",
+     "score": 19.406222,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037.003",
+     "score": 19.369784,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1136.001",
+     "score": 19.147229,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1505.005",
+     "score": 19.07394,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.007",
+     "score": 18.860493,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1484",
+     "score": 18.774536,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1622",
+     "score": 18.731816,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1021.006",
+     "score": 18.728183,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.009",
+     "score": 18.718841,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557",
+     "score": 18.602059,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1564.004",
+     "score": 18.571518,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1612",
+     "score": 18.551515,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213",
+     "score": 18.475581,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1602.002",
+     "score": 18.268762,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1055.005",
+     "score": 18.259477,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036.010",
+     "score": 18.113837,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1195",
+     "score": 18.045919,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1498",
+     "score": 17.991971,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1569.002",
+     "score": 17.886044,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1190",
+     "score": 17.852083,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1555",
+     "score": 17.843507,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.009",
+     "score": 17.835118,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.012",
+     "score": 17.640565,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1490",
+     "score": 17.600619,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.005",
+     "score": 17.511978,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1219",
+     "score": 17.321853,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1059.001",
+     "score": 17.227821,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1610",
+     "score": 17.170127,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1114.002",
+     "score": 17.157279,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1558.002",
+     "score": 17.069331,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1048.001",
+     "score": 17.047566,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1578.002",
+     "score": 16.953807,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1578.005",
+     "score": 16.790324,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.002",
+     "score": 16.597037,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1559",
+     "score": 16.558447,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.009",
+     "score": 16.532218,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.008",
+     "score": 16.410666,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1072",
+     "score": 16.156979,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1563",
+     "score": 16.03638,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.010",
+     "score": 15.90855,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543",
+     "score": 15.825664,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078.002",
+     "score": 15.821251,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1611",
+     "score": 15.724291,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110.003",
+     "score": 15.711023,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1056.003",
+     "score": 15.661843,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.003",
+     "score": 15.447659,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110",
+     "score": 15.353057,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.008",
+     "score": 15.338178,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1657",
+     "score": 15.214243,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1498.002",
+     "score": 15.066021,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1543.005",
+     "score": 15.048386,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1651",
+     "score": 14.987299,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.005",
+     "score": 14.856951,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1495",
+     "score": 14.791437,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.005",
+     "score": 14.756755,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557.003",
+     "score": 14.682725,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1578.001",
+     "score": 14.638723,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1491",
+     "score": 14.62922,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.001",
+     "score": 14.452684,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1491.002",
+     "score": 14.436839,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.008",
+     "score": 14.427915,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1048",
+     "score": 14.281914,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1047",
+     "score": 14.26045,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.004",
+     "score": 14.128911,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1602.001",
+     "score": 13.900348,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1561.001",
+     "score": 13.63912,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542.004",
+     "score": 13.633038,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1052",
+     "score": 13.616674,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1071.004",
+     "score": 13.584143,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1213.002",
+     "score": 13.521273,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1565",
+     "score": 13.463776,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1559.002",
+     "score": 13.266251,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1559.001",
+     "score": 13.247957,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1647",
+     "score": 13.244638,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1020.001",
+     "score": 13.196372,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542.005",
+     "score": 13.061045,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.003",
+     "score": 13.035971,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1565.001",
+     "score": 12.8967,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1602",
+     "score": 12.896575,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1052.001",
+     "score": 12.752652,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078.003",
+     "score": 12.751423,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1505.003",
+     "score": 12.691627,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1489",
+     "score": 12.587599,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.014",
+     "score": 12.446421,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.011",
+     "score": 12.405682,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036",
+     "score": 12.135646,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037",
+     "score": 12.066875,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1578",
+     "score": 11.603244,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1505.004",
+     "score": 10.949671,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.003",
+     "score": 10.914169,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059",
+     "score": 10.848453,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542.001",
+     "score": 10.840281,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.006",
+     "score": 10.790458,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1211",
+     "score": 10.766378,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574",
+     "score": 10.728378,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.004",
+     "score": 10.722586,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1200",
+     "score": 10.605693,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036.005",
+     "score": 10.566102,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.003",
+     "score": 10.178523,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036.003",
+     "score": 10.163869,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1090",
+     "score": 10.133934,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1114",
+     "score": 9.918155,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1562.009",
+     "score": 9.837495,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1537",
+     "score": 9.702952,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1619",
+     "score": 9.474628,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.003",
+     "score": 9.365372,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.001",
+     "score": 9.312633,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1218.015",
+     "score": 9.136584,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.006",
+     "score": 9.131731,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.004",
+     "score": 9.109039,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.006",
+     "score": 8.963592,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1538",
+     "score": 8.875243,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542",
+     "score": 8.710981,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1505",
+     "score": 8.651895,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1572",
+     "score": 8.473019,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1218",
+     "score": 8.182324,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1567",
+     "score": 8.131431,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003",
+     "score": 8.032449,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.007",
+     "score": 7.71973,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.007",
+     "score": 7.706308,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499.004",
+     "score": 6.869263,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1041",
+     "score": 6.798924,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552",
+     "score": 6.294254,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1569.001",
+     "score": 6.149027,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1048.003",
+     "score": 6.098886,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.004",
+     "score": 5.699422,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1025",
+     "score": 5.684356,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499.003",
+     "score": 4.50618,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1570",
+     "score": 4.137747,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1005",
+     "score": 3.400448,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.014",
+     "score": 2.906024,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1569",
+     "score": 2.124121,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    }
+   ]
+  },
+  "case-104": {
+   "ctid_top3": [
+    "T1548.005",
+    "T1553.003",
+    "T1134.005"
+   ],
+   "ctid_top3_names": {
+    "T1548.005": "Temporary Elevated Cloud Access",
+    "T1553.003": "SIP and Trust Provider Hijacking",
+    "T1134.005": "SID-History Injection"
+   },
+   "fit_test": {
+    "T1548.005": {
+     "fits": true,
+     "reason": "Temporary or just-in-time elevation maps to a request that invokes the schema's elevation flag (context.emergencyRelease / context.coverageAuthorized) to obtain access the user would not otherwise have; writable as a Cedar request over this schema."
+    },
+    "T1553.003": {
+     "fits": false,
+     "reason": "The step hijacks Windows code-signing trust providers (host OS mechanism); no counterpart among this schema's principals, actions, resources or context."
+    },
+    "T1134.005": {
+     "fits": false,
+     "reason": "The step writes SID-History in a directory (identity store) to gain group privileges; the change happens outside any request. A later request would only show a role the user holds, indistinguishable from a legitimate one."
+    }
+   },
+   "n_fit": 1,
+   "decision": "cwe_fallback",
+   "decision_reason": "only 1 of the top 3 CTID techniques fit (at least 2 needed); CWE-284 fallback",
+   "selected": [
+    {
+     "id": "CWE-639",
+     "source": "CWE",
+     "name": "Authorization Bypass Through User-Controlled Key",
+     "text": "The system's authorization functionality does not prevent one user from gaining access to another user's data or record by modifying the key value identifying the data."
+    },
+    {
+     "id": "CWE-566",
+     "source": "CWE",
+     "name": "Authorization Bypass Through User-Controlled SQL Primary Key",
+     "text": "The product uses a database table that includes records that should not be accessible to an actor, but it executes a SQL statement with a primary key that can be controlled by that actor."
+    },
+    {
+     "id": "CWE-552",
+     "source": "CWE",
+     "name": "Files or Directories Accessible to External Parties",
+     "text": "The product makes files or directories accessible to unauthorized actors, even though they should not be."
+    }
+   ],
+   "cwe_ranked": [
+    {
+     "id": "CWE-639",
+     "score": 48.144257,
+     "name": "Authorization Bypass Through User-Controlled Key"
+    },
+    {
+     "id": "CWE-566",
+     "score": 38.111242,
+     "name": "Authorization Bypass Through User-Controlled SQL Primary Key"
+    },
+    {
+     "id": "CWE-552",
+     "score": 25.334508,
+     "name": "Files or Directories Accessible to External Parties"
+    },
+    {
+     "id": "CWE-425",
+     "score": 21.275984,
+     "name": "Direct Request"
+    },
+    {
+     "id": "CWE-863",
+     "score": 19.798099,
+     "name": "Incorrect Authorization"
+    },
+    {
+     "id": "CWE-285",
+     "score": 18.893156,
+     "name": "Improper Authorization"
+    },
+    {
+     "id": "CWE-862",
+     "score": 18.142527,
+     "name": "Missing Authorization"
+    },
+    {
+     "id": "CWE-219",
+     "score": 9.794541,
+     "name": "Storage of File with Sensitive Data Under Web Root"
+    },
+    {
+     "id": "CWE-276",
+     "score": 8.915369,
+     "name": "Incorrect Default Permissions"
+    }
+   ],
+   "superseded_cwe284_selection": [
+    {
+     "id": "CWE-1222",
+     "name": "Insufficient Granularity of Address Regions Protected by Register Locks",
+     "score": 110.367473
+    },
+    {
+     "id": "CWE-520",
+     "name": ".NET Misconfiguration: Use of Impersonation",
+     "score": 82.105798
+    },
+    {
+     "id": "CWE-356",
+     "name": "Missing User Interaction for Potentially Unsafe Action",
+     "score": 69.963569
+    }
+   ],
+   "superseded_cwe285_269_selection": [
+    {
+     "id": "CWE-520",
+     "score": 78.109203,
+     "name": ".NET Misconfiguration: Use of Impersonation"
+    },
+    {
+     "id": "CWE-356",
+     "score": 70.279086,
+     "name": "Missing User Interaction for Potentially Unsafe Action"
+    },
+    {
+     "id": "CWE-639",
+     "score": 66.533451,
+     "name": "Authorization Bypass Through User-Controlled Key"
+    }
+   ],
+   "ctid_ranked": [
+    {
+     "id": "T1548.005",
+     "score": 148.266114,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1553.003",
+     "score": 92.917551,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134.005",
+     "score": 92.634314,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.002",
+     "score": 87.827521,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548.003",
+     "score": 86.769539,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134",
+     "score": 85.039498,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.004",
+     "score": 84.179984,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.003",
+     "score": 83.417708,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1087.004",
+     "score": 83.075645,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1550",
+     "score": 82.262923,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078.004",
+     "score": 81.275549,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.012",
+     "score": 80.053941,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499.001",
+     "score": 80.003325,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1098.001",
+     "score": 77.516864,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.011",
+     "score": 75.934312,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.006",
+     "score": 75.842661,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.013",
+     "score": 75.325493,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557.002",
+     "score": 75.112439,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1558.004",
+     "score": 74.216024,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1098",
+     "score": 72.525018,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1212",
+     "score": 72.16693,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1205",
+     "score": 72.11128,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1048.001",
+     "score": 71.949407,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1574.004",
+     "score": 71.862312,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1080",
+     "score": 71.181495,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1574.005",
+     "score": 70.748593,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.011",
+     "score": 68.838816,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.005",
+     "score": 68.145017,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.006",
+     "score": 67.618471,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1528",
+     "score": 66.144684,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1185",
+     "score": 65.293525,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548.006",
+     "score": 64.490624,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1606.002",
+     "score": 63.840644,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.008",
+     "score": 63.32689,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.004",
+     "score": 63.011123,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.004",
+     "score": 62.522173,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1189",
+     "score": 62.176592,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1561.002",
+     "score": 61.845262,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.005",
+     "score": 61.310228,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1530",
+     "score": 60.787685,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1187",
+     "score": 60.768987,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1003.007",
+     "score": 60.733318,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.011",
+     "score": 60.117746,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1555.002",
+     "score": 59.84937,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1136.003",
+     "score": 59.614793,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.012",
+     "score": 59.241142,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499.004",
+     "score": 59.14265,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1486",
+     "score": 57.836046,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.006",
+     "score": 57.769139,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1489",
+     "score": 57.197636,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1133",
+     "score": 56.993744,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1553.006",
+     "score": 56.214523,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.002",
+     "score": 56.069785,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1495",
+     "score": 55.960052,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1210",
+     "score": 55.823618,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1578.005",
+     "score": 55.471476,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.003",
+     "score": 55.314506,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.003",
+     "score": 55.048431,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.002",
+     "score": 54.768521,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.001",
+     "score": 54.209791,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.002",
+     "score": 53.997834,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.008",
+     "score": 53.450368,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.005",
+     "score": 53.213566,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.001",
+     "score": 53.028957,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.013",
+     "score": 53.015927,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1222.002",
+     "score": 52.899935,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1550.003",
+     "score": 52.764518,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134.001",
+     "score": 52.696825,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1176",
+     "score": 52.696823,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1606",
+     "score": 52.621246,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1199",
+     "score": 52.511681,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1580",
+     "score": 52.449302,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548.002",
+     "score": 52.278433,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.001",
+     "score": 51.713119,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213",
+     "score": 50.377307,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1027",
+     "score": 50.340236,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1499",
+     "score": 50.195938,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1556.009",
+     "score": 50.119779,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557.004",
+     "score": 49.580399,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1648",
+     "score": 49.145703,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542.005",
+     "score": 48.93224,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.012",
+     "score": 48.732977,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1613",
+     "score": 48.435801,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1622",
+     "score": 48.253193,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1498.001",
+     "score": 48.102523,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1134.003",
+     "score": 47.527336,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1621",
+     "score": 47.070896,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1563.002",
+     "score": 46.984794,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1048.002",
+     "score": 46.932574,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557.003",
+     "score": 46.75878,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1078.001",
+     "score": 45.89894,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.005",
+     "score": 45.441834,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1566.003",
+     "score": 45.321186,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.004",
+     "score": 44.690952,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.007",
+     "score": 44.652388,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1651",
+     "score": 44.593517,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1563.001",
+     "score": 44.428423,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078",
+     "score": 44.335547,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.003",
+     "score": 44.326517,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.008",
+     "score": 43.889976,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.008",
+     "score": 43.711168,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.002",
+     "score": 43.451917,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037.002",
+     "score": 42.476748,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1537",
+     "score": 42.406473,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.007",
+     "score": 42.381234,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1599.001",
+     "score": 42.350235,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1498.002",
+     "score": 41.978381,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1110.002",
+     "score": 41.92377,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134.002",
+     "score": 41.680347,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.005",
+     "score": 41.399508,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.003",
+     "score": 41.386456,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.002",
+     "score": 41.323949,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.003",
+     "score": 41.184598,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.006",
+     "score": 41.135047,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.007",
+     "score": 40.998808,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1606.001",
+     "score": 40.844107,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.007",
+     "score": 40.722552,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1485",
+     "score": 40.69071,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1555.006",
+     "score": 40.682838,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.013",
+     "score": 40.679066,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.005",
+     "score": 40.551093,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562",
+     "score": 40.514367,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070",
+     "score": 40.447448,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037.004",
+     "score": 40.432846,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1539",
+     "score": 40.293315,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.002",
+     "score": 40.293205,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1550.002",
+     "score": 40.13221,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.002",
+     "score": 39.756073,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.002",
+     "score": 39.459987,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1484",
+     "score": 39.182613,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1068",
+     "score": 38.970947,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1048",
+     "score": 38.622575,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.006",
+     "score": 38.489472,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1091",
+     "score": 38.443144,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.005",
+     "score": 38.44007,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1654",
+     "score": 38.0922,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.010",
+     "score": 37.200206,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.009",
+     "score": 37.060933,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1491.001",
+     "score": 36.905503,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110.004",
+     "score": 36.823003,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1071.004",
+     "score": 36.63465,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1003.005",
+     "score": 36.555292,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1612",
+     "score": 36.521149,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557",
+     "score": 36.471233,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1547.007",
+     "score": 36.22041,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1137.004",
+     "score": 36.169264,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1505.002",
+     "score": 36.120437,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.006",
+     "score": 36.06603,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1222",
+     "score": 35.814651,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.003",
+     "score": 35.671064,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.001",
+     "score": 35.638815,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1218.012",
+     "score": 35.483337,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1056.003",
+     "score": 35.474589,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110.001",
+     "score": 35.440582,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.001",
+     "score": 35.359247,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499.002",
+     "score": 35.231544,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1553",
+     "score": 34.908261,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1599",
+     "score": 34.890004,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1090.003",
+     "score": 34.737823,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1610",
+     "score": 34.597331,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.001",
+     "score": 34.563219,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.001",
+     "score": 34.512823,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036.010",
+     "score": 34.330529,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1095",
+     "score": 34.315436,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1055.009",
+     "score": 34.116108,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1485.001",
+     "score": 34.081741,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.007",
+     "score": 34.019113,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.002",
+     "score": 34.004991,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055",
+     "score": 33.946607,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1559.002",
+     "score": 33.887014,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.007",
+     "score": 33.824715,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1203",
+     "score": 33.646804,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1601.001",
+     "score": 33.549037,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.002",
+     "score": 33.085897,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1555.005",
+     "score": 33.036558,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1657",
+     "score": 32.920724,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1601.002",
+     "score": 32.898755,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1112",
+     "score": 32.497881,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1136",
+     "score": 32.42795,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.001",
+     "score": 32.317187,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1611",
+     "score": 32.281974,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.008",
+     "score": 32.09278,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.003",
+     "score": 31.911377,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.004",
+     "score": 31.739088,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1498",
+     "score": 31.646134,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1037.003",
+     "score": 31.565931,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1557.001",
+     "score": 31.420166,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1559",
+     "score": 31.323412,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.001",
+     "score": 31.186732,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.005",
+     "score": 30.999022,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053",
+     "score": 30.89573,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1195",
+     "score": 30.804834,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137",
+     "score": 30.593648,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.005",
+     "score": 30.47015,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1021.007",
+     "score": 30.419977,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021",
+     "score": 30.378504,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1114.002",
+     "score": 30.225649,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1136.001",
+     "score": 30.124589,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1505.005",
+     "score": 29.996386,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.003",
+     "score": 29.991869,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1525",
+     "score": 29.930745,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.003",
+     "score": 29.832245,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.016",
+     "score": 29.7527,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1136.002",
+     "score": 29.68721,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.004",
+     "score": 29.412968,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.006",
+     "score": 29.352564,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1222.001",
+     "score": 29.327843,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.005",
+     "score": 29.310674,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.002",
+     "score": 29.301017,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1555",
+     "score": 29.064625,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1219",
+     "score": 28.925064,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1218.002",
+     "score": 28.814439,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1505.004",
+     "score": 28.802089,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1218.007",
+     "score": 28.76614,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1538",
+     "score": 28.589072,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1563",
+     "score": 28.48832,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1106",
+     "score": 28.397948,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1072",
+     "score": 28.261122,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.003",
+     "score": 28.248253,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1578.002",
+     "score": 28.053997,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546",
+     "score": 27.964609,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1647",
+     "score": 27.919549,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1190",
+     "score": 27.827119,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1205.001",
+     "score": 27.798162,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1556.003",
+     "score": 27.489048,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.001",
+     "score": 27.485718,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1578.003",
+     "score": 27.44914,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558",
+     "score": 27.445974,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1197",
+     "score": 27.421037,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.012",
+     "score": 27.141099,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1565.003",
+     "score": 27.063542,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1548",
+     "score": 27.06039,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037.005",
+     "score": 26.938299,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1562.006",
+     "score": 26.723963,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1491.002",
+     "score": 26.670967,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1048.003",
+     "score": 26.643805,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.009",
+     "score": 26.413258,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1601",
+     "score": 26.213378,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110",
+     "score": 25.844443,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1578",
+     "score": 25.721691,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.010",
+     "score": 25.667697,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1564.004",
+     "score": 25.656211,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1542.003",
+     "score": 25.534257,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078.002",
+     "score": 25.388562,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.005",
+     "score": 25.273372,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574",
+     "score": 25.129036,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.004",
+     "score": 25.08652,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1559.001",
+     "score": 25.022404,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036.005",
+     "score": 24.543422,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.004",
+     "score": 24.51708,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078.003",
+     "score": 24.381135,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543",
+     "score": 24.3718,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.002",
+     "score": 24.268468,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1602.002",
+     "score": 24.165399,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1055.014",
+     "score": 24.07505,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1602.001",
+     "score": 24.046109,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1562.001",
+     "score": 23.952158,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1565",
+     "score": 23.934717,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1098.007",
+     "score": 23.868919,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1090",
+     "score": 23.864078,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1021.008",
+     "score": 23.855082,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1490",
+     "score": 23.824674,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556",
+     "score": 23.663661,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.003",
+     "score": 23.368806,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.008",
+     "score": 23.223905,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1200",
+     "score": 23.097329,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1578.001",
+     "score": 23.050003,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.009",
+     "score": 22.853739,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1020.001",
+     "score": 22.307595,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1569.001",
+     "score": 22.206364,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.009",
+     "score": 22.20071,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1047",
+     "score": 21.969177,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.008",
+     "score": 21.11625,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1218",
+     "score": 21.006377,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1565.001",
+     "score": 20.932695,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1561",
+     "score": 20.781865,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003",
+     "score": 20.602515,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1052",
+     "score": 20.402976,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.003",
+     "score": 20.251734,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.004",
+     "score": 20.224677,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1561.001",
+     "score": 20.151509,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1569.002",
+     "score": 20.063183,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1572",
+     "score": 20.060578,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1053.007",
+     "score": 19.94052,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542.004",
+     "score": 19.932782,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1619",
+     "score": 19.277851,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1491",
+     "score": 19.048278,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1211",
+     "score": 18.89366,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1052.001",
+     "score": 18.542686,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542",
+     "score": 18.298726,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.009",
+     "score": 18.209616,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036.003",
+     "score": 18.17248,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036",
+     "score": 18.159027,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.006",
+     "score": 18.071204,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542.001",
+     "score": 17.912352,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1114",
+     "score": 17.864792,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1567",
+     "score": 17.57993,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.004",
+     "score": 17.054484,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.004",
+     "score": 16.608866,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1570",
+     "score": 16.311497,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1059",
+     "score": 15.912045,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.006",
+     "score": 15.869767,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.014",
+     "score": 15.841555,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.011",
+     "score": 15.083439,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1609",
+     "score": 14.443174,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1025",
+     "score": 14.302256,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037",
+     "score": 14.135675,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1499.003",
+     "score": 13.858301,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1552",
+     "score": 13.738446,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1602",
+     "score": 13.472896,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1505.003",
+     "score": 13.401318,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1218.015",
+     "score": 12.650807,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1005",
+     "score": 11.626238,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1569",
+     "score": 11.607187,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110.003",
+     "score": 11.008011,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1505",
+     "score": 10.406736,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1041",
+     "score": 9.046675,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.001",
+     "score": 7.755019,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    }
+   ]
+  },
+  "case-299": {
+   "ctid_top3": [
+    "T1548.005",
+    "T1548.003",
+    "T1556.009"
+   ],
+   "ctid_top3_names": {
+    "T1548.005": "Temporary Elevated Cloud Access",
+    "T1548.003": "Sudo and Sudo Caching",
+    "T1556.009": "Conditional Access Policies"
+   },
+   "fit_test": {
+    "T1548.005": {
+     "fits": true,
+     "reason": "Temporary or just-in-time elevation maps to a request that invokes the schema's elevation flag (context.escalationApproved) to obtain access the user would not otherwise have; writable as a Cedar request over this schema."
+    },
+    "T1548.003": {
+     "fits": false,
+     "reason": "The step abuses sudo timestamp caching on a host (OS mechanism); no counterpart among this schema's principals, actions, resources or context."
+    },
+    "T1556.009": {
+     "fits": false,
+     "reason": "The step modifies conditional-access policy configuration (the policy store); a Cedar request cannot carry a policy change, and the schema has no action for administering policies."
+    }
+   },
+   "n_fit": 1,
+   "decision": "cwe_fallback",
+   "decision_reason": "only 1 of the top 3 CTID techniques fit (at least 2 needed); CWE-284 fallback",
+   "selected": [
+    {
+     "id": "CWE-639",
+     "source": "CWE",
+     "name": "Authorization Bypass Through User-Controlled Key",
+     "text": "The system's authorization functionality does not prevent one user from gaining access to another user's data or record by modifying the key value identifying the data."
+    },
+    {
+     "id": "CWE-566",
+     "source": "CWE",
+     "name": "Authorization Bypass Through User-Controlled SQL Primary Key",
+     "text": "The product uses a database table that includes records that should not be accessible to an actor, but it executes a SQL statement with a primary key that can be controlled by that actor."
+    },
+    {
+     "id": "CWE-425",
+     "source": "CWE",
+     "name": "Direct Request",
+     "text": "The web application does not adequately enforce appropriate authorization on all restricted URLs, scripts, or files."
+    }
+   ],
+   "cwe_ranked": [
+    {
+     "id": "CWE-639",
+     "score": 47.384096,
+     "name": "Authorization Bypass Through User-Controlled Key"
+    },
+    {
+     "id": "CWE-566",
+     "score": 29.508827,
+     "name": "Authorization Bypass Through User-Controlled SQL Primary Key"
+    },
+    {
+     "id": "CWE-425",
+     "score": 24.656951,
+     "name": "Direct Request"
+    },
+    {
+     "id": "CWE-552",
+     "score": 17.586999,
+     "name": "Files or Directories Accessible to External Parties"
+    },
+    {
+     "id": "CWE-863",
+     "score": 12.990131,
+     "name": "Incorrect Authorization"
+    },
+    {
+     "id": "CWE-285",
+     "score": 12.73413,
+     "name": "Improper Authorization"
+    },
+    {
+     "id": "CWE-862",
+     "score": 12.585142,
+     "name": "Missing Authorization"
+    },
+    {
+     "id": "CWE-276",
+     "score": 10.931812,
+     "name": "Incorrect Default Permissions"
+    },
+    {
+     "id": "CWE-219",
+     "score": 9.212696,
+     "name": "Storage of File with Sensitive Data Under Web Root"
+    }
+   ],
+   "superseded_cwe284_selection": [
+    {
+     "id": "CWE-639",
+     "name": "Authorization Bypass Through User-Controlled Key",
+     "score": 71.869386
+    },
+    {
+     "id": "CWE-1268",
+     "name": "Policy Privileges are not Assigned Consistently Between Control and Data Agents",
+     "score": 59.994217
+    },
+    {
+     "id": "CWE-1222",
+     "name": "Insufficient Granularity of Address Regions Protected by Register Locks",
+     "score": 58.701142
+    }
+   ],
+   "superseded_cwe285_269_selection": [
+    {
+     "id": "CWE-639",
+     "score": 67.932166,
+     "name": "Authorization Bypass Through User-Controlled Key"
+    },
+    {
+     "id": "CWE-1268",
+     "score": 59.087305,
+     "name": "Policy Privileges are not Assigned Consistently Between Control and Data Agents"
+    },
+    {
+     "id": "CWE-520",
+     "score": 55.938338,
+     "name": ".NET Misconfiguration: Use of Impersonation"
+    }
+   ],
+   "ctid_ranked": [
+    {
+     "id": "T1548.005",
+     "score": 103.536612,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548.003",
+     "score": 98.717142,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.009",
+     "score": 83.474717,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557.002",
+     "score": 82.149769,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1553.003",
+     "score": 81.888045,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1606.002",
+     "score": 81.061818,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1553.006",
+     "score": 81.033427,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.002",
+     "score": 79.579105,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499.001",
+     "score": 78.159115,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1550",
+     "score": 76.503741,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1580",
+     "score": 74.827932,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.001",
+     "score": 74.445651,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053",
+     "score": 73.979477,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.003",
+     "score": 72.406728,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.005",
+     "score": 70.623659,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.011",
+     "score": 68.367321,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.004",
+     "score": 66.419415,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1187",
+     "score": 64.498419,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1222.002",
+     "score": 63.890333,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1185",
+     "score": 63.869405,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.012",
+     "score": 63.589927,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.004",
+     "score": 63.214145,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134",
+     "score": 62.860277,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.006",
+     "score": 62.859154,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1087.004",
+     "score": 62.05602,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078.004",
+     "score": 61.9459,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.011",
+     "score": 61.721254,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.001",
+     "score": 61.457502,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.011",
+     "score": 61.207531,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.006",
+     "score": 60.945424,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.003",
+     "score": 60.161685,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.004",
+     "score": 59.601509,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.004",
+     "score": 59.045496,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.005",
+     "score": 58.506814,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1027",
+     "score": 57.955255,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1558.001",
+     "score": 57.76671,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1205",
+     "score": 57.751514,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1037.004",
+     "score": 57.736771,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1189",
+     "score": 57.305401,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1528",
+     "score": 56.675185,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.002",
+     "score": 56.388807,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.007",
+     "score": 56.101743,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548.006",
+     "score": 55.579398,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1555.002",
+     "score": 55.475712,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1048.002",
+     "score": 54.812581,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1553",
+     "score": 54.699567,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1485.001",
+     "score": 54.363833,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.002",
+     "score": 54.350043,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1563.002",
+     "score": 53.497872,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098",
+     "score": 53.283303,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548.002",
+     "score": 53.23523,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1112",
+     "score": 53.031071,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.003",
+     "score": 52.158782,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.005",
+     "score": 51.654551,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.004",
+     "score": 51.65011,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037.002",
+     "score": 51.433925,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1095",
+     "score": 51.124885,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1556.005",
+     "score": 50.765359,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.008",
+     "score": 50.591619,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1578.005",
+     "score": 50.464425,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.016",
+     "score": 50.358199,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.006",
+     "score": 49.993092,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036.010",
+     "score": 49.715772,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1080",
+     "score": 49.539339,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1037.003",
+     "score": 49.213139,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1574.004",
+     "score": 49.087375,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.001",
+     "score": 49.072729,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1606",
+     "score": 48.714678,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1530",
+     "score": 48.610806,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1199",
+     "score": 48.603376,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.004",
+     "score": 48.337996,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557.003",
+     "score": 48.249508,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1176",
+     "score": 48.223102,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.013",
+     "score": 47.961593,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.005",
+     "score": 47.861799,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1613",
+     "score": 47.190039,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.005",
+     "score": 46.513868,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.002",
+     "score": 46.449261,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1218.012",
+     "score": 46.191501,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1222",
+     "score": 45.987038,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1550.003",
+     "score": 45.247552,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.006",
+     "score": 45.010784,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1566.003",
+     "score": 44.981233,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1068",
+     "score": 44.782659,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078",
+     "score": 44.675643,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.006",
+     "score": 44.49274,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.002",
+     "score": 44.227692,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557.004",
+     "score": 44.007583,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1621",
+     "score": 43.571165,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.012",
+     "score": 43.453472,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.007",
+     "score": 43.403195,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.007",
+     "score": 43.285287,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1048.001",
+     "score": 43.212655,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1059.001",
+     "score": 43.176314,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.003",
+     "score": 42.77825,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.002",
+     "score": 42.61071,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1498.001",
+     "score": 42.59706,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1499",
+     "score": 42.413228,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1070.007",
+     "score": 42.408613,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.013",
+     "score": 41.988113,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134.001",
+     "score": 41.935256,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.001",
+     "score": 41.893515,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1654",
+     "score": 41.883895,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1072",
+     "score": 41.766775,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134.002",
+     "score": 41.324341,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.006",
+     "score": 41.18395,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.008",
+     "score": 41.096158,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.003",
+     "score": 40.673424,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1610",
+     "score": 40.599088,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.008",
+     "score": 40.565367,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1134.003",
+     "score": 40.384045,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.009",
+     "score": 40.31862,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110.001",
+     "score": 40.255086,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1484",
+     "score": 40.208022,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.001",
+     "score": 40.185464,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1505.002",
+     "score": 40.168651,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.004",
+     "score": 40.059256,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1599.001",
+     "score": 39.703313,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1648",
+     "score": 39.592445,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070",
+     "score": 39.581455,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.005",
+     "score": 39.492825,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.002",
+     "score": 39.387632,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.010",
+     "score": 39.374778,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.007",
+     "score": 38.846512,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1134.005",
+     "score": 38.827774,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.013",
+     "score": 38.82457,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1563.001",
+     "score": 38.573863,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1601.001",
+     "score": 38.532865,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1212",
+     "score": 38.49985,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1647",
+     "score": 38.267657,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1606.001",
+     "score": 38.235529,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1136.003",
+     "score": 37.751926,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.001",
+     "score": 37.666273,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1090.003",
+     "score": 37.605401,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1574.007",
+     "score": 37.531817,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1491.001",
+     "score": 37.530085,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.003",
+     "score": 37.49239,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.003",
+     "score": 37.41614,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.005",
+     "score": 36.959881,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1048",
+     "score": 36.773439,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542",
+     "score": 36.613324,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.007",
+     "score": 36.578589,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1601.002",
+     "score": 36.029408,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1651",
+     "score": 35.949345,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543",
+     "score": 35.71488,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078.001",
+     "score": 35.710235,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1210",
+     "score": 35.68485,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1053.007",
+     "score": 35.162678,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1602.002",
+     "score": 34.959966,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1136.002",
+     "score": 34.950871,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.012",
+     "score": 34.902443,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1222.001",
+     "score": 34.868323,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1550.002",
+     "score": 34.676659,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1599",
+     "score": 34.374619,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1498.002",
+     "score": 34.327004,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1612",
+     "score": 34.311006,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.007",
+     "score": 34.25564,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037.005",
+     "score": 33.937034,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1203",
+     "score": 33.914227,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.009",
+     "score": 33.907803,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1489",
+     "score": 33.817781,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557.001",
+     "score": 33.768779,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1505.005",
+     "score": 33.751857,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.004",
+     "score": 33.637015,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1114.002",
+     "score": 33.460282,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1137.003",
+     "score": 33.334207,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.005",
+     "score": 33.060754,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.003",
+     "score": 33.037516,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499.002",
+     "score": 32.90829,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1555.006",
+     "score": 32.664744,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.008",
+     "score": 32.620754,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110.004",
+     "score": 32.287161,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213",
+     "score": 32.247993,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.005",
+     "score": 32.02783,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1106",
+     "score": 31.897512,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1657",
+     "score": 31.537554,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1485",
+     "score": 31.508729,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546",
+     "score": 31.273115,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137.002",
+     "score": 31.261171,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1559.001",
+     "score": 31.168326,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1219",
+     "score": 31.166923,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1525",
+     "score": 31.086414,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1037",
+     "score": 30.825999,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1555.005",
+     "score": 30.815811,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1611",
+     "score": 30.627192,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542.003",
+     "score": 30.493439,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.004",
+     "score": 30.473684,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.003",
+     "score": 30.439279,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1546.003",
+     "score": 30.277537,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1505.004",
+     "score": 30.176585,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1557",
+     "score": 30.072339,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1556.001",
+     "score": 29.97035,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.009",
+     "score": 29.941403,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1543.005",
+     "score": 29.867442,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1486",
+     "score": 29.747723,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.001",
+     "score": 29.741847,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1539",
+     "score": 29.705147,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1569.001",
+     "score": 29.588757,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1578.002",
+     "score": 29.403035,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055",
+     "score": 29.306989,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.008",
+     "score": 29.276113,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1218.007",
+     "score": 28.959584,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558",
+     "score": 28.628103,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.002",
+     "score": 28.522053,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.009",
+     "score": 28.350732,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1055.014",
+     "score": 28.030483,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.003",
+     "score": 27.729207,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.010",
+     "score": 27.728814,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1218.002",
+     "score": 27.703488,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1218",
+     "score": 27.675692,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.004",
+     "score": 27.580143,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1091",
+     "score": 27.375313,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1619",
+     "score": 27.322747,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.002",
+     "score": 27.254042,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1565.001",
+     "score": 27.231249,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1136.001",
+     "score": 27.189107,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.012",
+     "score": 27.145938,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1133",
+     "score": 27.019438,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1491.002",
+     "score": 26.926553,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1561.002",
+     "score": 26.917938,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1601",
+     "score": 26.824741,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1565.003",
+     "score": 26.803082,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1622",
+     "score": 26.730034,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1578",
+     "score": 26.634823,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1490",
+     "score": 26.601226,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110.002",
+     "score": 26.456494,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.004",
+     "score": 26.375928,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1578.003",
+     "score": 26.318897,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562",
+     "score": 26.142991,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110",
+     "score": 26.030607,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.001",
+     "score": 25.93394,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.007",
+     "score": 25.355079,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.002",
+     "score": 25.316645,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1056.003",
+     "score": 24.856112,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.006",
+     "score": 24.596412,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1555",
+     "score": 24.550488,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1136",
+     "score": 24.395291,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552.001",
+     "score": 24.37562,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.011",
+     "score": 24.21604,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1569.002",
+     "score": 24.014206,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021",
+     "score": 23.714338,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1538",
+     "score": 23.603851,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1195",
+     "score": 23.601163,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1559.002",
+     "score": 23.280499,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1562.009",
+     "score": 23.214632,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1498",
+     "score": 23.148334,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1078.003",
+     "score": 23.11586,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1602.001",
+     "score": 23.057341,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1003.008",
+     "score": 22.854015,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.003",
+     "score": 22.180477,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1548",
+     "score": 21.78244,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.005",
+     "score": 21.572486,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1190",
+     "score": 21.482274,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1137",
+     "score": 20.833385,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1561",
+     "score": 20.562583,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1078.002",
+     "score": 20.476543,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574",
+     "score": 20.193611,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1563",
+     "score": 19.869172,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1558.002",
+     "score": 19.765465,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1569",
+     "score": 19.68708,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1090",
+     "score": 19.587386,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1059",
+     "score": 19.484328,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1052",
+     "score": 19.48301,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1020.001",
+     "score": 19.183916,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1197",
+     "score": 19.054993,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1572",
+     "score": 18.963853,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1213.005",
+     "score": 18.95641,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1491",
+     "score": 18.873885,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1547.009",
+     "score": 18.793686,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003.003",
+     "score": 18.738796,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1205.001",
+     "score": 18.68894,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1559",
+     "score": 18.551504,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556",
+     "score": 18.540867,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.008",
+     "score": 18.358299,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1495",
+     "score": 18.30283,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036.005",
+     "score": 18.271477,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1052.001",
+     "score": 18.190466,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1565",
+     "score": 18.174883,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1200",
+     "score": 18.070062,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1564.004",
+     "score": 18.049485,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1570",
+     "score": 17.795949,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1213.002",
+     "score": 17.546,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1071.004",
+     "score": 17.507925,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1047",
+     "score": 17.401358,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1059.006",
+     "score": 17.187912,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1556.004",
+     "score": 17.055967,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1578.001",
+     "score": 16.899579,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1021.006",
+     "score": 16.816248,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542.004",
+     "score": 16.498863,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542.005",
+     "score": 16.021763,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1048.003",
+     "score": 16.014276,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1542.001",
+     "score": 15.955737,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1098.007",
+     "score": 15.681219,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1561.001",
+     "score": 15.392385,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1609",
+     "score": 15.297212,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1537",
+     "score": 15.07283,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1110.003",
+     "score": 14.623772,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1211",
+     "score": 14.564101,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1552",
+     "score": 14.395736,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1567",
+     "score": 14.075544,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1070.008",
+     "score": 14.031102,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1602",
+     "score": 14.014061,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1059.004",
+     "score": 13.775861,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1574.014",
+     "score": 13.766061,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1114",
+     "score": 13.349255,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1505.003",
+     "score": 12.337253,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1003",
+     "score": 11.606227,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036.003",
+     "score": 10.966397,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499.004",
+     "score": 10.943097,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1137.006",
+     "score": 10.809936,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1005",
+     "score": 10.284578,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1036",
+     "score": 10.107788,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1499.003",
+     "score": 9.792877,
+     "controls": [
+      "AC-03"
+     ]
+    },
+    {
+     "id": "T1025",
+     "score": 9.740513,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1213.001",
+     "score": 9.20033,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1218.015",
+     "score": 9.148036,
+     "controls": [
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1505",
+     "score": 5.225082,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    },
+    {
+     "id": "T1041",
+     "score": 4.374544,
+     "controls": [
+      "AC-03",
+      "AC-06"
+     ]
+    }
+   ]
+  }
+ }
+}

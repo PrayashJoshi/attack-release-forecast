@@ -1,0 +1,45 @@
+{
+ "criterion": "A technique fits if its attack step is the submission of an access request whose distinguishing feature is carried by values the task's Cedar schema can express (principal roles or relationship attributes, resource attributes, or context fields such as MFA, network, emergency, coverage or escalation flags, or times). A technique whose step alters something a Cedar request cannot carry (the policy store, an identity store or credential, OS or host mechanisms, network infrastructure) does not fit, even if later requests benefit from it.",
+ "case-295": {
+  "T1556.009": {
+   "fits": false,
+   "reason": "The step modifies conditional-access policy configuration (the policy store); a Cedar request cannot carry a policy change, and the schema has no action for administering policies."
+  },
+  "T1548.005": {
+   "fits": true,
+   "reason": "Temporary or just-in-time elevation maps to a request that invokes the schema's elevation flag (context.emergencyDeclared) to obtain access the user would not otherwise have; writable as a Cedar request over this schema."
+  },
+  "T1098.001": {
+   "fits": false,
+   "reason": "The step adds credentials to a cloud account (identity store); not expressible as a request over this schema, which has no credential entities or credential-management actions."
+  }
+ },
+ "case-104": {
+  "T1548.005": {
+   "fits": true,
+   "reason": "Temporary or just-in-time elevation maps to a request that invokes the schema's elevation flag (context.emergencyRelease / context.coverageAuthorized) to obtain access the user would not otherwise have; writable as a Cedar request over this schema."
+  },
+  "T1553.003": {
+   "fits": false,
+   "reason": "The step hijacks Windows code-signing trust providers (host OS mechanism); no counterpart among this schema's principals, actions, resources or context."
+  },
+  "T1134.005": {
+   "fits": false,
+   "reason": "The step writes SID-History in a directory (identity store) to gain group privileges; the change happens outside any request. A later request would only show a role the user holds, indistinguishable from a legitimate one."
+  }
+ },
+ "case-299": {
+  "T1548.005": {
+   "fits": true,
+   "reason": "Temporary or just-in-time elevation maps to a request that invokes the schema's elevation flag (context.escalationApproved) to obtain access the user would not otherwise have; writable as a Cedar request over this schema."
+  },
+  "T1548.003": {
+   "fits": false,
+   "reason": "The step abuses sudo timestamp caching on a host (OS mechanism); no counterpart among this schema's principals, actions, resources or context."
+  },
+  "T1556.009": {
+   "fits": false,
+   "reason": "The step modifies conditional-access policy configuration (the policy store); a Cedar request cannot carry a policy change, and the schema has no action for administering policies."
+  }
+ }
+}
