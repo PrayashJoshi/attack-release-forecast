@@ -1,0 +1,25 @@
+{
+ "note": "Copies of the raw call logs in results/calls/ (git-ignored) with the opaque response_id field removed; every other field is unchanged. raw_sha256 is the sha256 of each raw file.",
+ "files": {
+  "probe.jsonl": {
+   "raw_sha256": "0ae978deaf1e5c315791442c907cc09b376ad757131dcbb0fd774084ff9cd753",
+   "n_records": 1,
+   "public_sha256": "bc2e6e79746422b4a1e78ace510b7d7e9a086bb9332674ae4f2df89bc1f05292"
+  },
+  "specs.jsonl": {
+   "raw_sha256": "7c0a524c2c94c962efef71dff70cd5662ed1996e7eaa546e510f55ab81975573",
+   "n_records": 30,
+   "public_sha256": "049a1eaf6f9884d52fb1c8375409a0919f716ce61f495eeb963760ccbf2eb4c2"
+  },
+  "tests.jsonl": {
+   "raw_sha256": "7c49df0c47511152c352baeecfeae1ca56c66922300b4d43f368b72902d9965b",
+   "n_records": 39,
+   "public_sha256": "1efa3d4e2604fdf0fca40d47c66692df98b9d10fcaa0f3881029a056feca9681"
+  },
+  "run_log.jsonl": {
+   "raw_sha256": "ada3643f9b677de8e76f783559fd085f5029f4f9583e602f6986d1b730ec417d",
+   "n_records": 1,
+   "public_sha256": "ada3643f9b677de8e76f783559fd085f5029f4f9583e602f6986d1b730ec417d"
+  }
+ }
+}

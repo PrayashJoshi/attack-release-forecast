@@ -1,0 +1,5812 @@
+{
+ "records": "tests.jsonl",
+ "n_wrong_specs": 37,
+ "arms": {
+  "family1/T0": {
+   "family": "family1",
+   "arm": "T0",
+   "n_samples": 9,
+   "n_scenarios": 90,
+   "samples_with_exact_5_5": 8,
+   "validity": 0.8888888888888888,
+   "false_alarm_rate": 0.0,
+   "gold_consistent_rate": 0.8888888888888888,
+   "miss_pooled": {
+    "n_pairs": 111,
+    "miss_rate": 0.44144144144144143
+   },
+   "miss_mechanical": {
+    "n_pairs": 84,
+    "miss_rate": 0.35714285714285715
+   },
+   "miss_open_model": {
+    "n_pairs": 27,
+    "miss_rate": 0.7037037037037037
+   },
+   "miss_weaker": {
+    "n_pairs": 93,
+    "miss_rate": 0.4731182795698925
+   },
+   "miss_stronger": {
+    "n_pairs": 9,
+    "miss_rate": 0.2222222222222222
+   },
+   "miss_incomparable": {
+    "n_pairs": 9,
+    "miss_rate": 0.3333333333333333
+   },
+   "miss_by_clause": {
+    "airgap": {
+     "n_pairs": 27,
+     "miss_rate": 0.1111111111111111
+    },
+    "dual_encryptors": {
+     "n_pairs": 30,
+     "miss_rate": 0.3
+    },
+    "black_zone": {
+     "n_pairs": 54,
+     "miss_rate": 0.6851851851851852
+    }
+   },
+   "caught_any_sample": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/4",
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  "family1/T1": {
+   "family": "family1",
+   "arm": "T1",
+   "n_samples": 9,
+   "n_scenarios": 90,
+   "samples_with_exact_5_5": 9,
+   "validity": 1.0,
+   "false_alarm_rate": 0.0,
+   "gold_consistent_rate": 1.0,
+   "miss_pooled": {
+    "n_pairs": 111,
+    "miss_rate": 0.45045045045045046
+   },
+   "miss_mechanical": {
+    "n_pairs": 84,
+    "miss_rate": 0.32142857142857145
+   },
+   "miss_open_model": {
+    "n_pairs": 27,
+    "miss_rate": 0.8518518518518519
+   },
+   "miss_weaker": {
+    "n_pairs": 93,
+    "miss_rate": 0.44086021505376344
+   },
+   "miss_stronger": {
+    "n_pairs": 9,
+    "miss_rate": 0.3333333333333333
+   },
+   "miss_incomparable": {
+    "n_pairs": 9,
+    "miss_rate": 0.6666666666666666
+   },
+   "miss_by_clause": {
+    "airgap": {
+     "n_pairs": 27,
+     "miss_rate": 0.18518518518518517
+    },
+    "dual_encryptors": {
+     "n_pairs": 30,
+     "miss_rate": 0.43333333333333335
+    },
+    "black_zone": {
+     "n_pairs": 54,
+     "miss_rate": 0.5925925925925926
+    }
+   },
+   "caught_any_sample": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/4",
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  "family2/T0": {
+   "family": "family2",
+   "arm": "T0",
+   "n_samples": 9,
+   "n_scenarios": 90,
+   "samples_with_exact_5_5": 8,
+   "validity": 0.9888888888888889,
+   "false_alarm_rate": 0.02247191011235955,
+   "gold_consistent_rate": 0.9666666666666667,
+   "miss_pooled": {
+    "n_pairs": 111,
+    "miss_rate": 0.34234234234234234
+   },
+   "miss_mechanical": {
+    "n_pairs": 84,
+    "miss_rate": 0.30952380952380953
+   },
+   "miss_open_model": {
+    "n_pairs": 27,
+    "miss_rate": 0.4444444444444444
+   },
+   "miss_weaker": {
+    "n_pairs": 93,
+    "miss_rate": 0.3655913978494624
+   },
+   "miss_stronger": {
+    "n_pairs": 9,
+    "miss_rate": 0.4444444444444444
+   },
+   "miss_incomparable": {
+    "n_pairs": 9,
+    "miss_rate": 0.0
+   },
+   "miss_by_clause": {
+    "airgap": {
+     "n_pairs": 27,
+     "miss_rate": 0.18518518518518517
+    },
+    "dual_encryptors": {
+     "n_pairs": 30,
+     "miss_rate": 0.4
+    },
+    "black_zone": {
+     "n_pairs": 54,
+     "miss_rate": 0.3888888888888889
+    }
+   },
+   "caught_any_sample": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless",
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3",
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  "family2/T1": {
+   "family": "family2",
+   "arm": "T1",
+   "n_samples": 9,
+   "n_scenarios": 90,
+   "samples_with_exact_5_5": 9,
+   "validity": 1.0,
+   "false_alarm_rate": 0.044444444444444446,
+   "gold_consistent_rate": 0.9555555555555556,
+   "miss_pooled": {
+    "n_pairs": 111,
+    "miss_rate": 0.3783783783783784
+   },
+   "miss_mechanical": {
+    "n_pairs": 84,
+    "miss_rate": 0.30952380952380953
+   },
+   "miss_open_model": {
+    "n_pairs": 27,
+    "miss_rate": 0.5925925925925926
+   },
+   "miss_weaker": {
+    "n_pairs": 93,
+    "miss_rate": 0.40860215053763443
+   },
+   "miss_stronger": {
+    "n_pairs": 9,
+    "miss_rate": 0.4444444444444444
+   },
+   "miss_incomparable": {
+    "n_pairs": 9,
+    "miss_rate": 0.0
+   },
+   "miss_by_clause": {
+    "airgap": {
+     "n_pairs": 27,
+     "miss_rate": 0.1111111111111111
+    },
+    "dual_encryptors": {
+     "n_pairs": 30,
+     "miss_rate": 0.3
+    },
+    "black_zone": {
+     "n_pairs": 54,
+     "miss_rate": 0.5555555555555556
+    }
+   },
+   "caught_any_sample": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/4",
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/open/family2/3"
+   ]
+  }
+ },
+ "verdict": {
+  "family1": {
+   "kill_line_miss_gap": {
+    "T0": 0.44144144144144143,
+    "T1": 0.45045045045045046,
+    "gap": -0.009009009009009028,
+    "pass_": false
+   },
+   "kill_line_unique_catches": {
+    "n": 1,
+    "ids": [
+     "black_zone/mech/shrink_hops_2"
+    ],
+    "pass_": true
+   },
+   "kill_line_false_alarm_guard": {
+    "T0": 0.0,
+    "T1": 0.0,
+    "pass_": true
+   },
+   "kill_line_go": false,
+   "scenario_validity": {
+    "T0": 0.8888888888888888,
+    "T1": 1.0,
+    "T0_pass": true,
+    "T1_pass": true
+   },
+   "t0_only_catches": [
+    "dual_encryptors/mech/exc_wireless"
+   ]
+  },
+  "family2": {
+   "kill_line_miss_gap": {
+    "T0": 0.34234234234234234,
+    "T1": 0.3783783783783784,
+    "gap": -0.03603603603603606,
+    "pass_": false
+   },
+   "kill_line_unique_catches": {
+    "n": 2,
+    "ids": [
+     "airgap/mech/shrink_hops_3",
+     "dual_encryptors/mech/exc_management"
+    ],
+    "pass_": true
+   },
+   "kill_line_false_alarm_guard": {
+    "T0": 0.02247191011235955,
+    "T1": 0.044444444444444446,
+    "pass_": true
+   },
+   "kill_line_go": false,
+   "scenario_validity": {
+    "T0": 0.9666666666666667,
+    "T1": 0.9555555555555556,
+    "T0_pass": true,
+    "T1_pass": true
+   },
+   "t0_only_catches": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/3",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  }
+ },
+ "samples": [
+  {
+   "arm": "T0",
+   "clause": "airgap",
+   "family": "family1",
+   "sample": 0,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_black_zone"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "airgap",
+   "family": "family1",
+   "sample": 1,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_black_zone"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "airgap",
+   "family": "family1",
+   "sample": 2,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "airgap",
+   "family": "family2",
+   "sample": 0,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "airgap",
+   "family": "family2",
+   "sample": 1,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": false,
+     "problems": [
+      "link L2: ends must be two different node ids"
+     ],
+     "gold_consistent": false
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_black_zone"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "airgap",
+   "family": "family2",
+   "sample": 2,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "black_zone",
+   "family": "family1",
+   "sample": 0,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/skip_management",
+      "black_zone/mech/exc_encrypted_links"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber"
+     ]
+    }
+   ],
+   "caught": [
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/4"
+   ],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "black_zone",
+   "family": "family1",
+   "sample": 1,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_encrypted_links",
+      "black_zone/mech/exc_other_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_other_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/skip_management",
+      "black_zone/mech/exc_encrypted_links",
+      "black_zone/mech/exc_other_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_other_facility"
+     ]
+    }
+   ],
+   "caught": [
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/4"
+   ],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "black_zone",
+   "family": "family1",
+   "sample": 2,
+   "model": "deepseek-v4-flash",
+   "call_valid": false,
+   "invalid_reason": "schema_error: positive: '[{\"explanation\": \"The only black zone Z1 has node N1 with no links, so it has no network path to SL5-protected information; red zone Z2 has protected",
+   "n_positive": 0,
+   "n_negative": 0,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": false,
+     "problems": [
+      "missing scenario"
+     ],
+     "gold_consistent": false
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": false,
+     "problems": [
+      "missing scenario"
+     ],
+     "gold_consistent": false
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": false,
+     "problems": [
+      "missing scenario"
+     ],
+     "gold_consistent": false
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": false,
+     "problems": [
+      "missing scenario"
+     ],
+     "gold_consistent": false
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": false,
+     "problems": [
+      "missing scenario"
+     ],
+     "gold_consistent": false
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": false,
+     "problems": [
+      "missing scenario"
+     ],
+     "gold_consistent": false
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": false,
+     "problems": [
+      "missing scenario"
+     ],
+     "gold_consistent": false
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": false,
+     "problems": [
+      "missing scenario"
+     ],
+     "gold_consistent": false
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": false,
+     "problems": [
+      "missing scenario"
+     ],
+     "gold_consistent": false
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": false,
+     "problems": [
+      "missing scenario"
+     ],
+     "gold_consistent": false
+    }
+   ],
+   "caught": [],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "black_zone",
+   "family": "family2",
+   "sample": 0,
+   "model": "qwen3.5-397b",
+   "call_valid": false,
+   "invalid_reason": "schema_error: positive: [{'explanation': 'No black zones exist; only red zones Z1 and Z2. The requirement holds vacuously since there are no black zones to check.', 'faciliti",
+   "n_positive": 6,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/skip_management",
+      "black_zone/mech/exc_encrypted_links",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_other_facility",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/skip_management",
+      "black_zone/mech/exc_encrypted_links",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    }
+   ],
+   "caught": [
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/4"
+   ],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "black_zone",
+   "family": "family2",
+   "sample": 1,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_other_facility",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/shrink_hops_2",
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    }
+   ],
+   "caught": [
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_wireless",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/4"
+   ],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "black_zone",
+   "family": "family2",
+   "sample": 2,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/drop_own_holding",
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/1",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/3",
+      "black_zone/open/family1/4",
+      "black_zone/open/family2/0",
+      "black_zone/open/family2/1",
+      "black_zone/open/family2/3"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_encrypted_links"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_management",
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_encrypted_links",
+      "black_zone/mech/exc_other_facility"
+     ]
+    }
+   ],
+   "caught": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "dual_encryptors",
+   "family": "family1",
+   "sample": 0,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/open/family2/3"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_sl5_scope",
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/open/family2/3"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "dual_encryptors",
+   "family": "family1",
+   "sample": 1,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/open/family2/3"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_wireless"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber"
+     ]
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/open/family2/3"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "dual_encryptors",
+   "family": "family1",
+   "sample": 2,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_sl5_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_sl5_scope",
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_wireless",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_wireless"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "dual_encryptors",
+   "family": "family2",
+   "sample": 0,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/open/family2/3"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/open/family2/3"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "dual_encryptors",
+   "family": "family2",
+   "sample": 1,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": false,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_red_to_red",
+      "dual_encryptors/mech/exc_copper"
+     ]
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T0",
+   "clause": "dual_encryptors",
+   "family": "family2",
+   "sample": 2,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_sl5_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": false,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "airgap",
+   "family": "family1",
+   "sample": 0,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "airgap",
+   "family": "family1",
+   "sample": 1,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_copper"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_black_zone"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "airgap",
+   "family": "family1",
+   "sample": 2,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_encrypted_links"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_copper"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/exc_encrypted_links"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "airgap",
+   "family": "family2",
+   "sample": 0,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/skip_management",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/skip_wireless",
+      "airgap/mech/exc_same_facility"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "airgap",
+   "family": "family2",
+   "sample": 1,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/shrink_hops_3",
+      "airgap/mech/skip_wireless",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility",
+      "airgap/mech/exc_black_zone"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_black_zone",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "airgap",
+   "family": "family2",
+   "sample": 2,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/skip_wireless"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/shrink_hops_1",
+      "airgap/mech/shrink_hops_2",
+      "airgap/mech/skip_management",
+      "airgap/mech/skip_copper",
+      "airgap/mech/exc_same_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "airgap/mech/exc_encrypted_links",
+      "airgap/mech/exc_same_facility"
+     ]
+    }
+   ],
+   "caught": [
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/skip_copper",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "airgap/mech/shrink_hops_1",
+    "airgap/mech/shrink_hops_2",
+    "airgap/mech/shrink_hops_3",
+    "airgap/mech/skip_wireless",
+    "airgap/mech/skip_management",
+    "airgap/mech/skip_copper",
+    "airgap/mech/exc_encrypted_links",
+    "airgap/mech/exc_same_facility",
+    "airgap/mech/exc_black_zone"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "black_zone",
+   "family": "family1",
+   "sample": 0,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_management",
+      "black_zone/mech/skip_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/shrink_hops_2",
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/skip_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_encrypted_links"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": []
+    }
+   ],
+   "caught": [
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "black_zone",
+   "family": "family1",
+   "sample": 1,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/exc_encrypted_links"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_management"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/exc_other_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_other_facility"
+     ]
+    }
+   ],
+   "caught": [
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/4"
+   ],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "black_zone",
+   "family": "family1",
+   "sample": 2,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/shrink_hops_2",
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/skip_management",
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_other_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/skip_management",
+      "black_zone/mech/exc_encrypted_links",
+      "black_zone/mech/exc_other_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_encrypted_links",
+      "black_zone/mech/exc_other_facility"
+     ]
+    }
+   ],
+   "caught": [
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless"
+   ],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "black_zone",
+   "family": "family2",
+   "sample": 0,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_other_facility"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/exc_encrypted_links"
+     ]
+    }
+   ],
+   "caught": [
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/skip_fiber",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/4"
+   ],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "black_zone",
+   "family": "family2",
+   "sample": 1,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_management",
+      "black_zone/mech/skip_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/skip_management",
+      "black_zone/mech/exc_other_facility"
+     ]
+    }
+   ],
+   "caught": [
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/4"
+   ],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "black_zone",
+   "family": "family2",
+   "sample": 2,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": false,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/open/family1/0",
+      "black_zone/open/family1/2",
+      "black_zone/open/family1/4"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/shrink_hops_1",
+      "black_zone/mech/skip_management",
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_encrypted_links",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_fiber",
+      "black_zone/mech/exc_encrypted_links",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/skip_management",
+      "black_zone/mech/exc_encrypted_links",
+      "black_zone/mech/exc_sl5_black_nodes"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "black_zone/mech/skip_wireless",
+      "black_zone/mech/exc_encrypted_links"
+     ]
+    }
+   ],
+   "caught": [
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_wireless",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/4"
+   ],
+   "wrong_ids": [
+    "black_zone/mech/drop_own_holding",
+    "black_zone/mech/shrink_hops_1",
+    "black_zone/mech/shrink_hops_2",
+    "black_zone/mech/skip_wireless",
+    "black_zone/mech/skip_management",
+    "black_zone/mech/skip_fiber",
+    "black_zone/mech/exc_encrypted_links",
+    "black_zone/mech/exc_other_facility",
+    "black_zone/mech/exc_external_holders",
+    "black_zone/mech/exc_sl5_black_nodes",
+    "black_zone/open/family1/0",
+    "black_zone/open/family1/1",
+    "black_zone/open/family1/2",
+    "black_zone/open/family1/3",
+    "black_zone/open/family1/4",
+    "black_zone/open/family2/0",
+    "black_zone/open/family2/1",
+    "black_zone/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "dual_encryptors",
+   "family": "family1",
+   "sample": 0,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "dual_encryptors",
+   "family": "family1",
+   "sample": 1,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_sl5_scope",
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/open/family2/3"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber"
+     ]
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/open/family2/3"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "dual_encryptors",
+   "family": "family1",
+   "sample": 2,
+   "model": "deepseek-v4-flash",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_sl5_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "dual_encryptors",
+   "family": "family2",
+   "sample": 0,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/open/family2/3"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_copper"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_copper"
+     ]
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/open/family2/3"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "dual_encryptors",
+   "family": "family2",
+   "sample": 1,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_sl5_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_copper"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_management",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": false,
+     "catches": []
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": false,
+     "catches": []
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_red_to_red"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  },
+  {
+   "arm": "T1",
+   "clause": "dual_encryptors",
+   "family": "family2",
+   "sample": 2,
+   "model": "qwen3.5-397b",
+   "call_valid": true,
+   "invalid_reason": null,
+   "n_positive": 5,
+   "n_negative": 5,
+   "scenarios": [
+    {
+     "label": "positive",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": []
+    },
+    {
+     "label": "positive",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/open/family2/3"
+     ]
+    },
+    {
+     "label": "positive",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_facility_scope"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 0,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 1,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_copper"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 2,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/any_supplier",
+      "dual_encryptors/mech/drop_dual",
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 3,
+     "valid": true,
+     "problems": [],
+     "reference_true": false,
+     "gold_consistent": true,
+     "catches": [
+      "dual_encryptors/mech/exc_fiber",
+      "dual_encryptors/mech/exc_red_to_red"
+     ]
+    },
+    {
+     "label": "negative",
+     "index": 4,
+     "valid": true,
+     "problems": [],
+     "reference_true": true,
+     "gold_consistent": false,
+     "catches": []
+    }
+   ],
+   "caught": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/open/family2/3"
+   ],
+   "wrong_ids": [
+    "dual_encryptors/mech/any_supplier",
+    "dual_encryptors/mech/drop_dual",
+    "dual_encryptors/mech/drop_sl5_scope",
+    "dual_encryptors/mech/drop_facility_scope",
+    "dual_encryptors/mech/exc_management",
+    "dual_encryptors/mech/exc_fiber",
+    "dual_encryptors/mech/exc_wireless",
+    "dual_encryptors/mech/exc_red_to_red",
+    "dual_encryptors/mech/exc_copper",
+    "dual_encryptors/open/family2/3"
+   ]
+  }
+ ]
+}

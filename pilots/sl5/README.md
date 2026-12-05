@@ -38,8 +38,19 @@ uv run --with z3-solver python harness.py specs
 uv run --with z3-solver python build_wrongspecs.py
 uv run python freeze.py
 uv run --with z3-solver python harness.py tests --freeze-commit <sha>
-uv run --with z3-solver python score.py
+uv run --with z3-solver python score.py   # raw logs in results/calls/ are git-ignored; see results/calls_public/
 ```
+
+## Source and deviations
+
+- Clause text is cited from the SL5 Standard release 0.1.4 (updated December 3, 2026) with that file's page
+  numbers (13, 14, 20). The clause wording is identical to release 0.1.3, where the same text sits one page
+  earlier.
+- Deviations from the pre-registered design: temperature 0.7 for all calls (the design set none); each sample is
+  scored on exactly 5 positive and 5 negative scenarios (extras cut, missing ones invalid), a rule added before the
+  freeze; encryptor ids in the worked examples are `Enc1`/`Enc2`; the full BM25 candidate list in
+  `attack_paths.json` omits technique names (ids and scores remain).
+- Results and the go/no-go column: `results/RESULTS.md`.
 
 ## Scope limits
 
