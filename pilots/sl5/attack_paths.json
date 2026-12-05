@@ -1,0 +1,1620 @@
+{
+ "rule": "Threat-source selection: ATT&CK techniques for each clause, by a fixed BM25 rule. Writes attack_paths.json.\n\nRule (fixed before any test-writing call):\n1. Clause -> NIST SP 800-53 controls in the SL5 profile: airgap -> SC-7, SC-7(10); dual_encryptors -> SC-8,\n   SC-8(1); black_zone -> SC-7, AC-4, SC-7(21).\n2. Candidates: every ATT&CK technique that the MITRE CTID NIST 800-53 rev5 -> ATT&CK 16.1 mapping links to those\n   controls (status \"complete\"). CTID ids are zero-padded (\"SC-07\"); enhancements are matched as written.\n3. BM25 (k1 = 1.5, b = 0.75) over each technique's name plus ATT&CK description; query = clause text plus the\n   control titles. Tokens: lowercase runs of [a-z0-9]; no stemming, no stop words. Citations \"(Citation: ...)\"\n   and markdown links are stripped from descriptions. IDF = ln(1 + (N - df + 0.5) / (df + 0.5)), with the\n   clause's candidate set as the corpus.\n4. Ties go to ascending technique id. Take the top m = 3.",
+ "downloads": {
+  "ctid_mapping": {
+   "repo": "center-for-threat-informed-defense/mappings-explorer",
+   "commit": "69c2e8e00661c965a757d59428b7cf2de5a74523",
+   "path": "mappings/nist_800_53/attack-16.1/nist_800_53-rev5/enterprise/nist_800_53-rev5_attack-16.1-enterprise.json",
+   "downloaded": "2026-12-05"
+  },
+  "attack_stix": {
+   "repo": "mitre-attack/attack-stix-data",
+   "commit": "a8db2f52eb933c9c99060c123e088b3326d3a607",
+   "path": "enterprise-attack/enterprise-attack-16.1.json",
+   "downloaded": "2026-12-05"
+  }
+ },
+ "ctid_metadata": {
+  "mapping_version": "",
+  "technology_domain": "enterprise",
+  "attack_version": "16.1",
+  "mapping_framework": "nist_800_53",
+  "mapping_framework_version": "rev5",
+  "author": null,
+  "contact": null,
+  "organization": null,
+  "creation_date": "01/13/2022",
+  "last_update": "04/16/2025",
+  "mapping_types": {
+   "mitigates": {
+    "name": "mitigates",
+    "description": ""
+   }
+  },
+  "capability_groups": {
+   "AC": "Access Control",
+   "CA": "Security Assessment and Authorization",
+   "CM": "Configuration Management",
+   "SC": "System and Communications Protection",
+   "SI": "System and Information Integrity",
+   "CP": "Contingency Planning",
+   "IA": "Identification and Authentication",
+   "SA": "System and Services Acquisition",
+   "RA": "Risk Assessment",
+   "MP": "Media Protection",
+   "SR": "Supply Chain Risk Management"
+  }
+ },
+ "ctid_sha256": "355ae97d309c00eb2428e5af07754ff4ca16cfe63928194081d0e883aed929c8",
+ "attack_stix_sha256": "8423d8dac3fc2feb825bb07d26e5f5d905e08a88f6fe4652cc20834cbe982813",
+ "clauses": {
+  "airgap": {
+   "controls": [
+    "SC-7",
+    "SC-7(10)"
+   ],
+   "techniques_per_control": {
+    "SC-7": 156,
+    "SC-7(10)": 0
+   },
+   "n_candidates": 156,
+   "candidates_missing_from_attack_stix": [],
+   "query": "The SL5 Network is air-gapped from external networks Boundary Protection Prevent Exfiltration",
+   "scores": [
+    {
+     "id": "T1599.001",
+     "score": 14.810345
+    },
+    {
+     "id": "T1599",
+     "score": 12.72505
+    },
+    {
+     "id": "T1567",
+     "score": 11.635271
+    },
+    {
+     "id": "T1090.003",
+     "score": 9.993516
+    },
+    {
+     "id": "T1567.001",
+     "score": 9.611041
+    },
+    {
+     "id": "T1102",
+     "score": 7.88511
+    },
+    {
+     "id": "T1567.004",
+     "score": 7.685881
+    },
+    {
+     "id": "T1560",
+     "score": 7.272057
+    },
+    {
+     "id": "T1557.004",
+     "score": 7.015985
+    },
+    {
+     "id": "T1102.001",
+     "score": 6.860572
+    },
+    {
+     "id": "T1102.003",
+     "score": 6.817957
+    },
+    {
+     "id": "T1029",
+     "score": 6.771471
+    },
+    {
+     "id": "T1133",
+     "score": 6.76846
+    },
+    {
+     "id": "T1102.002",
+     "score": 6.760743
+    },
+    {
+     "id": "T1187",
+     "score": 6.226853
+    },
+    {
+     "id": "T1055.014",
+     "score": 5.978001
+    },
+    {
+     "id": "T1567.002",
+     "score": 5.927052
+    },
+    {
+     "id": "T1090.002",
+     "score": 5.628902
+    },
+    {
+     "id": "T1048",
+     "score": 5.566295
+    },
+    {
+     "id": "T1020.001",
+     "score": 5.320849
+    },
+    {
+     "id": "T1567.003",
+     "score": 5.250754
+    },
+    {
+     "id": "T1048.003",
+     "score": 5.218138
+    },
+    {
+     "id": "T1557",
+     "score": 5.179726
+    },
+    {
+     "id": "T1560.001",
+     "score": 5.150612
+    },
+    {
+     "id": "T1001.001",
+     "score": 4.875426
+    },
+    {
+     "id": "T1498.001",
+     "score": 4.844792
+    },
+    {
+     "id": "T1048.002",
+     "score": 4.819182
+    },
+    {
+     "id": "T1566.001",
+     "score": 4.609137
+    },
+    {
+     "id": "T1048.001",
+     "score": 4.51635
+    },
+    {
+     "id": "T1041",
+     "score": 4.494643
+    },
+    {
+     "id": "T1068",
+     "score": 4.487504
+    },
+    {
+     "id": "T1090",
+     "score": 4.448053
+    },
+    {
+     "id": "T1210",
+     "score": 4.310288
+    },
+    {
+     "id": "T1105",
+     "score": 4.299726
+    },
+    {
+     "id": "T1055.011",
+     "score": 4.179316
+    },
+    {
+     "id": "T1499",
+     "score": 3.993664
+    },
+    {
+     "id": "T1537",
+     "score": 3.859262
+    },
+    {
+     "id": "T1557.001",
+     "score": 3.769472
+    },
+    {
+     "id": "T1542.005",
+     "score": 3.588837
+    },
+    {
+     "id": "T1199",
+     "score": 3.459187
+    },
+    {
+     "id": "T1090.001",
+     "score": 3.407545
+    },
+    {
+     "id": "T1189",
+     "score": 3.383192
+    },
+    {
+     "id": "T1659",
+     "score": 3.311108
+    },
+    {
+     "id": "T1197",
+     "score": 3.29599
+    },
+    {
+     "id": "T1557.003",
+     "score": 3.288297
+    },
+    {
+     "id": "T1602.002",
+     "score": 3.064798
+    },
+    {
+     "id": "T1590.002",
+     "score": 3.036547
+    },
+    {
+     "id": "T1021.005",
+     "score": 2.934614
+    },
+    {
+     "id": "T1565",
+     "score": 2.844114
+    },
+    {
+     "id": "T1602.001",
+     "score": 2.839165
+    },
+    {
+     "id": "T1219",
+     "score": 2.70182
+    },
+    {
+     "id": "T1565.001",
+     "score": 2.664311
+    },
+    {
+     "id": "T1055.002",
+     "score": 2.537273
+    },
+    {
+     "id": "T1055.003",
+     "score": 2.514696
+    },
+    {
+     "id": "T1055",
+     "score": 2.514407
+    },
+    {
+     "id": "T1498",
+     "score": 2.514232
+    },
+    {
+     "id": "T1114.003",
+     "score": 2.419192
+    },
+    {
+     "id": "T1055.004",
+     "score": 2.417808
+    },
+    {
+     "id": "T1055.005",
+     "score": 2.39974
+    },
+    {
+     "id": "T1095",
+     "score": 2.343395
+    },
+    {
+     "id": "T1080",
+     "score": 2.256021
+    },
+    {
+     "id": "T1055.008",
+     "score": 2.248538
+    },
+    {
+     "id": "T1612",
+     "score": 2.2204
+    },
+    {
+     "id": "T1055.013",
+     "score": 2.183832
+    },
+    {
+     "id": "T1055.009",
+     "score": 2.175279
+    },
+    {
+     "id": "T1071.002",
+     "score": 2.114463
+    },
+    {
+     "id": "T1498.002",
+     "score": 2.111498
+    },
+    {
+     "id": "T1598",
+     "score": 2.106461
+    },
+    {
+     "id": "T1071.003",
+     "score": 2.099794
+    },
+    {
+     "id": "T1071.004",
+     "score": 2.098444
+    },
+    {
+     "id": "T1046",
+     "score": 2.062453
+    },
+    {
+     "id": "T1572",
+     "score": 2.041411
+    },
+    {
+     "id": "T1190",
+     "score": 2.040561
+    },
+    {
+     "id": "T1055.012",
+     "score": 2.037532
+    },
+    {
+     "id": "T1055.001",
+     "score": 2.034601
+    },
+    {
+     "id": "T1021.002",
+     "score": 2.026202
+    },
+    {
+     "id": "T1557.002",
+     "score": 2.022683
+    },
+    {
+     "id": "T1542.004",
+     "score": 1.983065
+    },
+    {
+     "id": "T1570",
+     "score": 1.965716
+    },
+    {
+     "id": "T1078",
+     "score": 1.891516
+    },
+    {
+     "id": "T1530",
+     "score": 1.853779
+    },
+    {
+     "id": "T1218.012",
+     "score": 1.838914
+    },
+    {
+     "id": "T1205",
+     "score": 1.836528
+    },
+    {
+     "id": "T1204.003",
+     "score": 1.815222
+    },
+    {
+     "id": "T1071.005",
+     "score": 1.789429
+    },
+    {
+     "id": "T1001.003",
+     "score": 1.758554
+    },
+    {
+     "id": "T1552.001",
+     "score": 1.709643
+    },
+    {
+     "id": "T1598.002",
+     "score": 1.691236
+    },
+    {
+     "id": "T1566.003",
+     "score": 1.679699
+    },
+    {
+     "id": "T1552.004",
+     "score": 1.595516
+    },
+    {
+     "id": "T1598.003",
+     "score": 1.591663
+    },
+    {
+     "id": "T1610",
+     "score": 1.523547
+    },
+    {
+     "id": "T1499.001",
+     "score": 1.513685
+    },
+    {
+     "id": "T1598.001",
+     "score": 1.502928
+    },
+    {
+     "id": "T1499.002",
+     "score": 1.483742
+    },
+    {
+     "id": "T1566.002",
+     "score": 1.347349
+    },
+    {
+     "id": "T1072",
+     "score": 1.34246
+    },
+    {
+     "id": "T1071.001",
+     "score": 1.330427
+    },
+    {
+     "id": "T1602",
+     "score": 1.29758
+    },
+    {
+     "id": "T1552.007",
+     "score": 1.272452
+    },
+    {
+     "id": "T1566",
+     "score": 1.227716
+    },
+    {
+     "id": "T1203",
+     "score": 1.194325
+    },
+    {
+     "id": "T1221",
+     "score": 1.178549
+    },
+    {
+     "id": "T1098.001",
+     "score": 1.17666
+    },
+    {
+     "id": "T1036.008",
+     "score": 1.15922
+    },
+    {
+     "id": "T1176",
+     "score": 1.128715
+    },
+    {
+     "id": "T1030",
+     "score": 1.118427
+    },
+    {
+     "id": "T1552.005",
+     "score": 1.110187
+    },
+    {
+     "id": "T1205.001",
+     "score": 1.095538
+    },
+    {
+     "id": "T1571",
+     "score": 1.060975
+    },
+    {
+     "id": "T1622",
+     "score": 1.0595
+    },
+    {
+     "id": "T1001",
+     "score": 1.05729
+    },
+    {
+     "id": "T1071",
+     "score": 1.054326
+    },
+    {
+     "id": "T1611",
+     "score": 1.038579
+    },
+    {
+     "id": "T1132.002",
+     "score": 1.033399
+    },
+    {
+     "id": "T1563.002",
+     "score": 1.007301
+    },
+    {
+     "id": "T1021.001",
+     "score": 0.985214
+    },
+    {
+     "id": "T1008",
+     "score": 0.966434
+    },
+    {
+     "id": "T1218.015",
+     "score": 0.957031
+    },
+    {
+     "id": "T1114",
+     "score": 0.954302
+    },
+    {
+     "id": "T1559.001",
+     "score": 0.930843
+    },
+    {
+     "id": "T1648",
+     "score": 0.928745
+    },
+    {
+     "id": "T1218",
+     "score": 0.907668
+    },
+    {
+     "id": "T1212",
+     "score": 0.878557
+    },
+    {
+     "id": "T1204.001",
+     "score": 0.871512
+    },
+    {
+     "id": "T1021.003",
+     "score": 0.854453
+    },
+    {
+     "id": "T1563",
+     "score": 0.841761
+    },
+    {
+     "id": "T1021.006",
+     "score": 0.836838
+    },
+    {
+     "id": "T1559",
+     "score": 0.821912
+    },
+    {
+     "id": "T1568",
+     "score": 0.818884
+    },
+    {
+     "id": "T1559.002",
+     "score": 0.808417
+    },
+    {
+     "id": "T1482",
+     "score": 0.806327
+    },
+    {
+     "id": "T1204.002",
+     "score": 0.768901
+    },
+    {
+     "id": "T1573.002",
+     "score": 0.758539
+    },
+    {
+     "id": "T1565.003",
+     "score": 0.749365
+    },
+    {
+     "id": "T1104",
+     "score": 0.724421
+    },
+    {
+     "id": "T1204",
+     "score": 0.711271
+    },
+    {
+     "id": "T1211",
+     "score": 0.710225
+    },
+    {
+     "id": "T1568.002",
+     "score": 0.677416
+    },
+    {
+     "id": "T1613",
+     "score": 0.151881
+    },
+    {
+     "id": "T1609",
+     "score": 0.146187
+    },
+    {
+     "id": "T1542",
+     "score": 0.143556
+    },
+    {
+     "id": "T1136",
+     "score": 0.133914
+    },
+    {
+     "id": "T1098",
+     "score": 0.127715
+    },
+    {
+     "id": "T1499.003",
+     "score": 0.126661
+    },
+    {
+     "id": "T1489",
+     "score": 0.124077
+    },
+    {
+     "id": "T1136.003",
+     "score": 0.122552
+    },
+    {
+     "id": "T1136.002",
+     "score": 0.116499
+    },
+    {
+     "id": "T1505.004",
+     "score": 0.108753
+    },
+    {
+     "id": "T1573.001",
+     "score": 0.101726
+    },
+    {
+     "id": "T1573",
+     "score": 0.100981
+    },
+    {
+     "id": "T1132.001",
+     "score": 0.095726
+    },
+    {
+     "id": "T1001.002",
+     "score": 0.095395
+    },
+    {
+     "id": "T1132",
+     "score": 0.094416
+    },
+    {
+     "id": "T1499.004",
+     "score": 0
+    },
+    {
+     "id": "T1552",
+     "score": 0
+    }
+   ],
+   "selected": [
+    {
+     "id": "T1599.001",
+     "name": "Network Address Translation Traversal",
+     "score": 14.810345,
+     "description": "Adversaries may bridge network boundaries by modifying a network device\u2019s Network Address Translation (NAT) configuration. Malicious modifications to NAT may enable an adversary to bypass restrictions on traffic routing that otherwise separate trusted and untrusted networks.\n\nNetwork devices such as routers and firewalls that connect multiple networks together may implement NAT during the process of passing packets between networks. When performing NAT, the network device will rewrite the source and/or destination addresses of the IP address header. Some network designs require NAT for the packets to cross the border device. A typical example of this is environments where internal networks make use of non-Internet routable addresses.\n\nWhen an adversary gains control of a network boundary device, they can either leverage existing NAT configurations to send traffic between two separated networks, or they can implement NAT configurations of their own design. In the case of network designs that require NAT to function, this enables the adversary to overcome inherent routing limitations that would normally prevent them from accessing protected systems behind the border device. In the case of network designs that do not require NAT, address translation can be used by adversaries to obscure their activities, as changing the addresses of packets that traverse a network boundary device can make monitoring data transmissions more challenging for defenders. \n\nAdversaries may use Patch System Image to change the operating system of a network device, implementing their own custom NAT mechanisms to further obscure their activities"
+    },
+    {
+     "id": "T1599",
+     "name": "Network Boundary Bridging",
+     "score": 12.72505,
+     "description": "Adversaries may bridge network boundaries by compromising perimeter network devices or internal devices responsible for network segmentation. Breaching these devices may enable an adversary to bypass restrictions on traffic routing that otherwise separate trusted and untrusted networks.\n\nDevices such as routers and firewalls can be used to create boundaries between trusted and untrusted networks. They achieve this by restricting traffic types to enforce organizational policy in an attempt to reduce the risk inherent in such connections. Restriction of traffic can be achieved by prohibiting IP addresses, layer 4 protocol ports, or through deep packet inspection to identify applications. To participate with the rest of the network, these devices can be directly addressable or transparent, but their mode of operation has no bearing on how the adversary can bypass them when compromised.\n\nWhen an adversary takes control of such a boundary device, they can bypass its policy enforcement to pass normally prohibited traffic across the trust boundary between the two separated networks without hinderance. By achieving sufficient rights on the device, an adversary can reconfigure the device to allow the traffic they want, allowing them to then further achieve goals such as command and control via Multi-hop Proxy or exfiltration of data via Traffic Duplication. Adversaries may also target internal devices responsible for network segmentation and abuse these in conjunction with Internal Proxy to achieve the same goals. In the cases where a border device separates two separate organizations, the adversary can also facilitate lateral movement into new victim environments."
+    },
+    {
+     "id": "T1567",
+     "name": "Exfiltration Over Web Service",
+     "score": 11.635271,
+     "description": "Adversaries may use an existing, legitimate external Web service to exfiltrate data rather than their primary command and control channel. Popular Web services acting as an exfiltration mechanism may give a significant amount of cover due to the likelihood that hosts within a network are already communicating with them prior to compromise. Firewall rules may also already exist to permit traffic to these services.\n\nWeb service providers also commonly use SSL/TLS encryption, giving adversaries an added level of protection."
+    }
+   ]
+  },
+  "dual_encryptors": {
+   "controls": [
+    "SC-8",
+    "SC-8(1)"
+   ],
+   "techniques_per_control": {
+    "SC-8": 20,
+    "SC-8(1)": 0
+   },
+   "n_candidates": 20,
+   "candidates_missing_from_attack_stix": [],
+   "query": "Dual inline network encryptors from different suppliers (per NSA \u201cRule of Two\u201d) for inter-facility SL5 Network connections Transmission Confidentiality and Integrity Cryptographic Protection",
+   "scores": [
+    {
+     "id": "T1090",
+     "score": 6.867361
+    },
+    {
+     "id": "T1562.006",
+     "score": 6.331769
+    },
+    {
+     "id": "T1557.003",
+     "score": 4.40543
+    },
+    {
+     "id": "T1557",
+     "score": 4.256658
+    },
+    {
+     "id": "T1557.002",
+     "score": 3.695942
+    },
+    {
+     "id": "T1040",
+     "score": 3.282967
+    },
+    {
+     "id": "T1602.002",
+     "score": 3.273529
+    },
+    {
+     "id": "T1020.001",
+     "score": 3.188247
+    },
+    {
+     "id": "T1090.004",
+     "score": 3.17413
+    },
+    {
+     "id": "T1557.004",
+     "score": 3.030913
+    },
+    {
+     "id": "T1562.010",
+     "score": 2.919751
+    },
+    {
+     "id": "T1602.001",
+     "score": 2.649701
+    },
+    {
+     "id": "T1557.001",
+     "score": 2.316347
+    },
+    {
+     "id": "T1562.009",
+     "score": 1.989463
+    },
+    {
+     "id": "T1622",
+     "score": 1.119243
+    },
+    {
+     "id": "T1550.001",
+     "score": 1.048132
+    },
+    {
+     "id": "T1602",
+     "score": 0.902575
+    },
+    {
+     "id": "T1552.007",
+     "score": 0.880259
+    },
+    {
+     "id": "T1562",
+     "score": 0.750045
+    },
+    {
+     "id": "T1550.004",
+     "score": 0.602585
+    }
+   ],
+   "selected": [
+    {
+     "id": "T1090",
+     "name": "Proxy",
+     "score": 6.867361,
+     "description": "Adversaries may use a connection proxy to direct network traffic between systems or act as an intermediary for network communications to a command and control server to avoid direct connections to their infrastructure. Many tools exist that enable traffic redirection through proxies or port redirection, including HTRAN, ZXProxy, and ZXPortMap. Adversaries use these types of proxies to manage command and control communications, reduce the number of simultaneous outbound network connections, provide resiliency in the face of connection loss, or to ride over existing trusted communications paths between victims to avoid suspicion. Adversaries may chain together multiple proxies to further disguise the source of malicious traffic.\n\nAdversaries can also take advantage of routing schemes in Content Delivery Networks (CDNs) to proxy command and control traffic."
+    },
+    {
+     "id": "T1562.006",
+     "name": "Indicator Blocking",
+     "score": 6.331769,
+     "description": "An adversary may attempt to block indicators or events typically captured by sensors from being gathered and analyzed. This could include maliciously redirecting or even disabling host-based sensors, such as Event Tracing for Windows (ETW), by tampering settings that control the collection and flow of event telemetry. These settings may be stored on the system in configuration files and/or in the Registry as well as being accessible via administrative utilities such as PowerShell or Windows Management Instrumentation.\n\nFor example, adversaries may modify the `File` value in <code>HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\EventLog\\Security</code> to hide their malicious actions in a new or different .evtx log file. This action does not require a system reboot and takes effect immediately. \n\nETW interruption can be achieved multiple ways, however most directly by defining conditions using the PowerShell <code>Set-EtwTraceProvider</code> cmdlet or by interfacing directly with the Registry to make alterations.\n\nIn the case of network-based reporting of indicators, an adversary may block traffic associated with reporting to prevent central analysis. This may be accomplished by many means, such as stopping a local process responsible for forwarding telemetry and/or creating a host-based firewall rule to block traffic to specific hosts responsible for aggregating events, such as security information and event management (SIEM) products.\n\nIn Linux environments, adversaries may disable or reconfigure log processing tools such as syslog or nxlog to inhibit detection and monitoring capabilities to facilitate follow on behaviors ."
+    },
+    {
+     "id": "T1557.003",
+     "name": "DHCP Spoofing",
+     "score": 4.40543,
+     "description": "Adversaries may redirect network traffic to adversary-owned systems by spoofing Dynamic Host Configuration Protocol (DHCP) traffic and acting as a malicious DHCP server on the victim network. By achieving the adversary-in-the-middle (AiTM) position, adversaries may collect network communications, including passed credentials, especially those sent over insecure, unencrypted protocols. This may also enable follow-on behaviors such as Network Sniffing or Transmitted Data Manipulation.\n\nDHCP is based on a client-server model and has two functionalities: a protocol for providing network configuration settings from a DHCP server to a client and a mechanism for allocating network addresses to clients. The typical server-client interaction is as follows: \n\n1. The client broadcasts a `DISCOVER` message.\n\n2. The server responds with an `OFFER` message, which includes an available network address. \n\n3. The client broadcasts a `REQUEST` message, which includes the network address offered. \n\n4. The server acknowledges with an `ACK` message and the client receives the network configuration parameters.\n\nAdversaries may spoof as a rogue DHCP server on the victim network, from which legitimate hosts may receive malicious network configurations. For example, malware can act as a DHCP server and provide adversary-owned DNS servers to the victimized computers. Through the malicious network configurations, an adversary may achieve the AiTM position, route client traffic through adversary-controlled systems, and collect information from the client network.\n\nDHCPv6 clients can receive network configuration information without being assigned an IP address by sending a <code>INFORMATION-REQUEST (code 11)</code> message to the <code>All_DHCP_Relay_Agents_and_Servers</code> multicast address. Adversaries may use their rogue DHCP server to respond to this request message with malicious network configurations.\n\nRather than establishing an AiTM position, adversaries may also abuse DHCP spoofing to perform a DHCP exhaustion attack (i.e, Service Exhaustion Flood) by generating many broadcast DISCOVER messages to exhaust a network\u2019s DHCP allocation pool."
+    }
+   ]
+  },
+  "black_zone": {
+   "controls": [
+    "SC-7",
+    "AC-4",
+    "SC-7(21)"
+   ],
+   "techniques_per_control": {
+    "SC-7": 156,
+    "AC-4": 158,
+    "SC-7(21)": 0
+   },
+   "n_candidates": 187,
+   "candidates_missing_from_attack_stix": [],
+   "query": "Black Zone: Areas with no network path to SL5-protected information Boundary Protection Information Flow Enforcement Isolation of System Components",
+   "scores": [
+    {
+     "id": "T1599",
+     "score": 14.233653
+    },
+    {
+     "id": "T1104",
+     "score": 10.443817
+    },
+    {
+     "id": "T1590.002",
+     "score": 10.123371
+    },
+    {
+     "id": "T1599.001",
+     "score": 10.034642
+    },
+    {
+     "id": "T1090.003",
+     "score": 9.982011
+    },
+    {
+     "id": "T1557.001",
+     "score": 9.550162
+    },
+    {
+     "id": "T1078",
+     "score": 9.162334
+    },
+    {
+     "id": "T1102.003",
+     "score": 8.343444
+    },
+    {
+     "id": "T1213",
+     "score": 8.123852
+    },
+    {
+     "id": "T1176",
+     "score": 8.091954
+    },
+    {
+     "id": "T1102.001",
+     "score": 7.709761
+    },
+    {
+     "id": "T1187",
+     "score": 7.654131
+    },
+    {
+     "id": "T1602.001",
+     "score": 7.566104
+    },
+    {
+     "id": "T1213.002",
+     "score": 7.464081
+    },
+    {
+     "id": "T1574",
+     "score": 7.402239
+    },
+    {
+     "id": "T1557",
+     "score": 7.324705
+    },
+    {
+     "id": "T1574.007",
+     "score": 7.32396
+    },
+    {
+     "id": "T1574.009",
+     "score": 7.186461
+    },
+    {
+     "id": "T1189",
+     "score": 7.165825
+    },
+    {
+     "id": "T1213.001",
+     "score": 7.052331
+    },
+    {
+     "id": "T1505.004",
+     "score": 7.051005
+    },
+    {
+     "id": "T1530",
+     "score": 6.932547
+    },
+    {
+     "id": "T1598.002",
+     "score": 6.486399
+    },
+    {
+     "id": "T1068",
+     "score": 6.456977
+    },
+    {
+     "id": "T1598.001",
+     "score": 6.356136
+    },
+    {
+     "id": "T1114.002",
+     "score": 6.286934
+    },
+    {
+     "id": "T1114.003",
+     "score": 6.24494
+    },
+    {
+     "id": "T1574.008",
+     "score": 6.237149
+    },
+    {
+     "id": "T1218",
+     "score": 6.203817
+    },
+    {
+     "id": "T1598",
+     "score": 6.119195
+    },
+    {
+     "id": "T1102",
+     "score": 6.013156
+    },
+    {
+     "id": "T1567",
+     "score": 5.986876
+    },
+    {
+     "id": "T1557.003",
+     "score": 5.983331
+    },
+    {
+     "id": "T1552.007",
+     "score": 5.841942
+    },
+    {
+     "id": "T1574.004",
+     "score": 5.806583
+    },
+    {
+     "id": "T1542",
+     "score": 5.646391
+    },
+    {
+     "id": "T1029",
+     "score": 5.62784
+    },
+    {
+     "id": "T1190",
+     "score": 5.614048
+    },
+    {
+     "id": "T1132.001",
+     "score": 5.559286
+    },
+    {
+     "id": "T1132.002",
+     "score": 5.44884
+    },
+    {
+     "id": "T1102.002",
+     "score": 5.36525
+    },
+    {
+     "id": "T1567.001",
+     "score": 5.34204
+    },
+    {
+     "id": "T1598.003",
+     "score": 5.302031
+    },
+    {
+     "id": "T1213.005",
+     "score": 5.264238
+    },
+    {
+     "id": "T1055.014",
+     "score": 5.263734
+    },
+    {
+     "id": "T1528",
+     "score": 5.245145
+    },
+    {
+     "id": "T1601.001",
+     "score": 5.218215
+    },
+    {
+     "id": "T1021.005",
+     "score": 5.147155
+    },
+    {
+     "id": "T1072",
+     "score": 5.083783
+    },
+    {
+     "id": "T1055.003",
+     "score": 5.075046
+    },
+    {
+     "id": "T1046",
+     "score": 4.943633
+    },
+    {
+     "id": "T1048",
+     "score": 4.918573
+    },
+    {
+     "id": "T1114",
+     "score": 4.765268
+    },
+    {
+     "id": "T1199",
+     "score": 4.722401
+    },
+    {
+     "id": "T1654",
+     "score": 4.71278
+    },
+    {
+     "id": "T1566.001",
+     "score": 4.672529
+    },
+    {
+     "id": "T1602.002",
+     "score": 4.63985
+    },
+    {
+     "id": "T1213.004",
+     "score": 4.595916
+    },
+    {
+     "id": "T1114.001",
+     "score": 4.569778
+    },
+    {
+     "id": "T1132",
+     "score": 4.56835
+    },
+    {
+     "id": "T1560",
+     "score": 4.538034
+    },
+    {
+     "id": "T1557.002",
+     "score": 4.377197
+    },
+    {
+     "id": "T1055.001",
+     "score": 4.375027
+    },
+    {
+     "id": "T1482",
+     "score": 4.36416
+    },
+    {
+     "id": "T1567.004",
+     "score": 4.346768
+    },
+    {
+     "id": "T1613",
+     "score": 4.300857
+    },
+    {
+     "id": "T1055.009",
+     "score": 4.2932
+    },
+    {
+     "id": "T1136.003",
+     "score": 4.286867
+    },
+    {
+     "id": "T1552.005",
+     "score": 4.178952
+    },
+    {
+     "id": "T1499.004",
+     "score": 4.171993
+    },
+    {
+     "id": "T1499",
+     "score": 4.148514
+    },
+    {
+     "id": "T1499.001",
+     "score": 4.144444
+    },
+    {
+     "id": "T1565",
+     "score": 4.121953
+    },
+    {
+     "id": "T1565.001",
+     "score": 3.884335
+    },
+    {
+     "id": "T1055.011",
+     "score": 3.75206
+    },
+    {
+     "id": "T1001.002",
+     "score": 3.739768
+    },
+    {
+     "id": "T1565.003",
+     "score": 3.727046
+    },
+    {
+     "id": "T1003",
+     "score": 3.654183
+    },
+    {
+     "id": "T1218.015",
+     "score": 3.540619
+    },
+    {
+     "id": "T1566.002",
+     "score": 3.510599
+    },
+    {
+     "id": "T1601.002",
+     "score": 3.507335
+    },
+    {
+     "id": "T1498",
+     "score": 3.40536
+    },
+    {
+     "id": "T1071.004",
+     "score": 3.370991
+    },
+    {
+     "id": "T1567.003",
+     "score": 3.3354
+    },
+    {
+     "id": "T1542.005",
+     "score": 3.258438
+    },
+    {
+     "id": "T1021.002",
+     "score": 3.176917
+    },
+    {
+     "id": "T1071.001",
+     "score": 3.167217
+    },
+    {
+     "id": "T1498.002",
+     "score": 3.166192
+    },
+    {
+     "id": "T1071.002",
+     "score": 3.080036
+    },
+    {
+     "id": "T1003.006",
+     "score": 3.074279
+    },
+    {
+     "id": "T1071.003",
+     "score": 3.060643
+    },
+    {
+     "id": "T1622",
+     "score": 3.048636
+    },
+    {
+     "id": "T1080",
+     "score": 2.910209
+    },
+    {
+     "id": "T1020.001",
+     "score": 2.908161
+    },
+    {
+     "id": "T1055.008",
+     "score": 2.904744
+    },
+    {
+     "id": "T1572",
+     "score": 2.902219
+    },
+    {
+     "id": "T1071.005",
+     "score": 2.748039
+    },
+    {
+     "id": "T1204.002",
+     "score": 2.732249
+    },
+    {
+     "id": "T1601",
+     "score": 2.719321
+    },
+    {
+     "id": "T1542.004",
+     "score": 2.619817
+    },
+    {
+     "id": "T1205",
+     "score": 2.612623
+    },
+    {
+     "id": "T1071",
+     "score": 2.581296
+    },
+    {
+     "id": "T1570",
+     "score": 2.522294
+    },
+    {
+     "id": "T1055.002",
+     "score": 2.458749
+    },
+    {
+     "id": "T1221",
+     "score": 2.426865
+    },
+    {
+     "id": "T1090.002",
+     "score": 2.419727
+    },
+    {
+     "id": "T1205.002",
+     "score": 2.414753
+    },
+    {
+     "id": "T1547.003",
+     "score": 2.399734
+    },
+    {
+     "id": "T1210",
+     "score": 2.376259
+    },
+    {
+     "id": "T1090.001",
+     "score": 2.355911
+    },
+    {
+     "id": "T1498.001",
+     "score": 2.341044
+    },
+    {
+     "id": "T1557.004",
+     "score": 2.324296
+    },
+    {
+     "id": "T1021.001",
+     "score": 2.283811
+    },
+    {
+     "id": "T1003.001",
+     "score": 2.205757
+    },
+    {
+     "id": "T1563.002",
+     "score": 2.186541
+    },
+    {
+     "id": "T1021.006",
+     "score": 2.108303
+    },
+    {
+     "id": "T1105",
+     "score": 2.10144
+    },
+    {
+     "id": "T1659",
+     "score": 2.014112
+    },
+    {
+     "id": "T1574.010",
+     "score": 2.009194
+    },
+    {
+     "id": "T1136",
+     "score": 2.005003
+    },
+    {
+     "id": "T1055.004",
+     "score": 1.960494
+    },
+    {
+     "id": "T1567.002",
+     "score": 1.944374
+    },
+    {
+     "id": "T1001.003",
+     "score": 1.850126
+    },
+    {
+     "id": "T1574.005",
+     "score": 1.74731
+    },
+    {
+     "id": "T1055",
+     "score": 1.740729
+    },
+    {
+     "id": "T1602",
+     "score": 1.740344
+    },
+    {
+     "id": "T1136.002",
+     "score": 1.675949
+    },
+    {
+     "id": "T1003.005",
+     "score": 1.647217
+    },
+    {
+     "id": "T1055.005",
+     "score": 1.633696
+    },
+    {
+     "id": "T1219",
+     "score": 1.622565
+    },
+    {
+     "id": "T1048.003",
+     "score": 1.60344
+    },
+    {
+     "id": "T1537",
+     "score": 1.597146
+    },
+    {
+     "id": "T1090",
+     "score": 1.582712
+    },
+    {
+     "id": "T1048.002",
+     "score": 1.528895
+    },
+    {
+     "id": "T1552.004",
+     "score": 1.524594
+    },
+    {
+     "id": "T1048.001",
+     "score": 1.506179
+    },
+    {
+     "id": "T1203",
+     "score": 1.479119
+    },
+    {
+     "id": "T1611",
+     "score": 1.454712
+    },
+    {
+     "id": "T1070.008",
+     "score": 1.381292
+    },
+    {
+     "id": "T1095",
+     "score": 1.371758
+    },
+    {
+     "id": "T1030",
+     "score": 1.340347
+    },
+    {
+     "id": "T1055.013",
+     "score": 1.319742
+    },
+    {
+     "id": "T1610",
+     "score": 1.315754
+    },
+    {
+     "id": "T1211",
+     "score": 1.314174
+    },
+    {
+     "id": "T1133",
+     "score": 1.304949
+    },
+    {
+     "id": "T1552",
+     "score": 1.146939
+    },
+    {
+     "id": "T1571",
+     "score": 1.138069
+    },
+    {
+     "id": "T1566.003",
+     "score": 1.117341
+    },
+    {
+     "id": "T1499.003",
+     "score": 1.110495
+    },
+    {
+     "id": "T1563",
+     "score": 1.095998
+    },
+    {
+     "id": "T1021.003",
+     "score": 1.080084
+    },
+    {
+     "id": "T1098.001",
+     "score": 1.060615
+    },
+    {
+     "id": "T1568",
+     "score": 1.050287
+    },
+    {
+     "id": "T1098.007",
+     "score": 0.948313
+    },
+    {
+     "id": "T1055.012",
+     "score": 0.940324
+    },
+    {
+     "id": "T1489",
+     "score": 0.923865
+    },
+    {
+     "id": "T1499.002",
+     "score": 0.912133
+    },
+    {
+     "id": "T1205.001",
+     "score": 0.910096
+    },
+    {
+     "id": "T1573.002",
+     "score": 0.859797
+    },
+    {
+     "id": "T1212",
+     "score": 0.818904
+    },
+    {
+     "id": "T1552.001",
+     "score": 0.802254
+    },
+    {
+     "id": "T1609",
+     "score": 0.789936
+    },
+    {
+     "id": "T1204",
+     "score": 0.785464
+    },
+    {
+     "id": "T1001.001",
+     "score": 0.784659
+    },
+    {
+     "id": "T1568.002",
+     "score": 0.783786
+    },
+    {
+     "id": "T1559",
+     "score": 0.777725
+    },
+    {
+     "id": "T1134.005",
+     "score": 0.742867
+    },
+    {
+     "id": "T1197",
+     "score": 0.727341
+    },
+    {
+     "id": "T1559.002",
+     "score": 0.710982
+    },
+    {
+     "id": "T1560.001",
+     "score": 0.706832
+    },
+    {
+     "id": "T1484",
+     "score": 0.690864
+    },
+    {
+     "id": "T1036.008",
+     "score": 0.65605
+    },
+    {
+     "id": "T1564.008",
+     "score": 0.462492
+    },
+    {
+     "id": "T1559.001",
+     "score": 0.20698
+    },
+    {
+     "id": "T1098",
+     "score": 0.196952
+    },
+    {
+     "id": "T1204.003",
+     "score": 0.186706
+    },
+    {
+     "id": "T1648",
+     "score": 0.181801
+    },
+    {
+     "id": "T1612",
+     "score": 0.177205
+    },
+    {
+     "id": "T1573",
+     "score": 0.175021
+    },
+    {
+     "id": "T1566",
+     "score": 0.162677
+    },
+    {
+     "id": "T1204.001",
+     "score": 0.158528
+    },
+    {
+     "id": "T1218.012",
+     "score": 0.138278
+    },
+    {
+     "id": "T1552.008",
+     "score": 0.133943
+    },
+    {
+     "id": "T1001",
+     "score": 0.017636
+    },
+    {
+     "id": "T1008",
+     "score": 0.015569
+    },
+    {
+     "id": "T1573.001",
+     "score": 0.011807
+    },
+    {
+     "id": "T1041",
+     "score": 0
+    }
+   ],
+   "selected": [
+    {
+     "id": "T1599",
+     "name": "Network Boundary Bridging",
+     "score": 14.233653,
+     "description": "Adversaries may bridge network boundaries by compromising perimeter network devices or internal devices responsible for network segmentation. Breaching these devices may enable an adversary to bypass restrictions on traffic routing that otherwise separate trusted and untrusted networks.\n\nDevices such as routers and firewalls can be used to create boundaries between trusted and untrusted networks. They achieve this by restricting traffic types to enforce organizational policy in an attempt to reduce the risk inherent in such connections. Restriction of traffic can be achieved by prohibiting IP addresses, layer 4 protocol ports, or through deep packet inspection to identify applications. To participate with the rest of the network, these devices can be directly addressable or transparent, but their mode of operation has no bearing on how the adversary can bypass them when compromised.\n\nWhen an adversary takes control of such a boundary device, they can bypass its policy enforcement to pass normally prohibited traffic across the trust boundary between the two separated networks without hinderance. By achieving sufficient rights on the device, an adversary can reconfigure the device to allow the traffic they want, allowing them to then further achieve goals such as command and control via Multi-hop Proxy or exfiltration of data via Traffic Duplication. Adversaries may also target internal devices responsible for network segmentation and abuse these in conjunction with Internal Proxy to achieve the same goals. In the cases where a border device separates two separate organizations, the adversary can also facilitate lateral movement into new victim environments."
+    },
+    {
+     "id": "T1104",
+     "name": "Multi-Stage Channels",
+     "score": 10.443817,
+     "description": "Adversaries may create multiple stages for command and control that are employed under different conditions or for certain functions. Use of multiple stages may obfuscate the command and control channel to make detection more difficult.\n\nRemote access tools will call back to the first-stage command and control server for instructions. The first stage may have automated capabilities to collect basic host information, update tools, and upload additional files. A second remote access tool (RAT) could be uploaded at that point to redirect the host to the second-stage command and control server. The second stage will likely be more fully featured and allow the adversary to interact with the system through a reverse shell and additional RAT features.\n\nThe different stages will likely be hosted separately with no overlapping infrastructure. The loader may also have backup first-stage callbacks or Fallback Channels in case the original first-stage communication path is discovered and blocked."
+    },
+    {
+     "id": "T1590.002",
+     "name": "DNS",
+     "score": 10.123371,
+     "description": "Adversaries may gather information about the victim's DNS that can be used during targeting. DNS information may include a variety of details, including registered name servers as well as records that outline addressing for a target\u2019s subdomains, mail servers, and other hosts. DNS MX, TXT, and SPF records may also reveal the use of third party cloud and SaaS providers, such as Office 365, G Suite, Salesforce, or Zendesk.\n\nAdversaries may gather this information in various ways, such as querying or otherwise collecting details via DNS/Passive DNS. DNS information may also be exposed to adversaries via online or other accessible data sets (ex: Search Open Technical Databases). Gathering this information may reveal opportunities for other forms of reconnaissance (ex: Search Open Technical Databases, Search Open Websites/Domains, or Active Scanning), establishing operational resources (ex: Acquire Infrastructure or Compromise Infrastructure), and/or initial access (ex: External Remote Services).\n\nAdversaries may also use DNS zone transfer (DNS query type AXFR) to collect all records from a misconfigured DNS server."
+    }
+   ]
+  }
+ },
+ "threat_source_coverage": {
+  "candidates_per_clause": {
+   "airgap": 156,
+   "dual_encryptors": 20,
+   "black_zone": 187
+  },
+  "clauses_with_at_least_3": 3,
+  "pass_": true
+ }
+}
