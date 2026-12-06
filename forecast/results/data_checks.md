@@ -34,3 +34,40 @@ Warm-up transitions only (t = 0..3): share of software entities whose mean Recal
 |---|---|---|---|---|
 | parent | 52 (48) | 85% | 19, 18, 17, 17, 18, 16, 17, 17, 15, 14 | 18, 18, 17, 17, 18, 18, 18, 17, 17, 17 |
 | subtech | 51 (48) | 98% | 19, 18, 17, 18, 17, 14, 15, 13, 12, 12 | 19, 19, 19, 18, 18, 18, 18, 18, 17, 17 |
+
+## 5. H1 sensitivity (added after the freeze; descriptive, no multiple-comparison correction)
+
+RecExp2y - TopTechniques, Recall@20, parent level, t = 4..9, scored from `forecast/bench/`. Brackets: 95% bootstrap interval resampling groups; p: Wilcoxon on per-group means.
+
+All episodes: +0.052 [+0.010, +0.107], p = 0.012 (43 episodes, 30 groups)
+
+| Transition | Episodes | Difference in this transition | All other transitions |
+|---|---|---|---|
+| 14.1->15.1 | 8 | +0.120 | +0.037 [+0.005, +0.074], p = 0.048 (35 episodes, 27 groups) |
+| 15.1->16.1 | 14 | +0.044 | +0.056 [-0.007, +0.140], p = 0.084 (29 episodes, 24 groups) |
+| 16.1->17.1 | 11 | +0.054 | +0.052 [+0.001, +0.124], p = 0.041 (32 episodes, 24 groups) |
+| 17.1->18.1 | 4 | -0.022 | +0.060 [+0.015, +0.117], p = 0.009 (39 episodes, 29 groups) |
+| 18.1->19.2 | 4 | +0.024 | +0.055 [+0.008, +0.116], p = 0.023 (39 episodes, 27 groups) |
+| 19.2->20.0 | 2 | +0.038 | +0.053 [+0.009, +0.110], p = 0.013 (41 episodes, 29 groups) |
+
+Batch links (section 2) removed from the targets: +0.058 [+0.011, +0.112], p = 0.031 (40 episodes, 27 groups)
+
+## 6. Evidence age of new links, t = 4..9 (episode rules)
+
+Time from the newest dated source a relationship cites to the release that adds the link. A parent link uses the sources of all its sub-technique relationships.
+
+| Level | Links with a dated source (without) | Median (years) | Under 1 year | 1 to 3 years | 3 years or more |
+|---|---|---|---|---|---|
+| parent | 365 (17) | 0.8 | 57% | 39% | 4% |
+| subtech | 549 (28) | 0.8 | 57% | 39% | 4% |
+
+## 7. ATT&CK Mobile and ICS under the same episode rules (parent level, counts only)
+
+Releases v10.1 .. v20.0 of each domain. An episode needs an entity present at the earlier release with at least one new link whose technique existed then and whose relationship was created on or after that release. For comparison, Enterprise groups give 35 warm-up and 43 primary episodes.
+
+| Domain / entities | Entities with links, per release | Episodes t = 0..3 | Episodes t = 4..9 | New links of existing entities before the created filter, t = 0..9 |
+|---|---|---|---|---|
+| mobile/groups | 3, 2, 2, 2, 4, 9, 9, 10, 11, 12, 12 | 0 | 2 | 2 |
+| mobile/software | 94, 93, 93, 101, 108, 113, 112, 118, 122, 126, 128 | 2 | 4 | 37 |
+| ics/groups | 9, 8, 7, 7, 7, 7, 7, 7, 7, 7, 8 | 0 | 0 | 1 |
+| ics/software | 19, 19, 20, 21, 21, 21, 22, 23, 23, 23, 24 | 1 | 0 | 7 |

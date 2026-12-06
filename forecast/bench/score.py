@@ -2,8 +2,8 @@
 
 A prediction file has one JSON line per episode:
     {"episode_id": "G0007|14.1->15.1", "ranking": ["T1059", "T1105", ...]}
-The ranking is best first. Only its first 50 entries are read. Known techniques are dropped
-before scoring; duplicates, unknown IDs and missing episodes are errors.
+The ranking is best first. Known techniques are dropped, then the first 50 remaining entries
+are scored. Duplicates, unknown IDs and missing episodes are errors.
 
 Examples (run from the repository root):
     uv run python forecast/bench/score.py --episodes groups_parent --pred my_model.jsonl
@@ -153,17 +153,21 @@ def main(argv=None):
                     choices=["groups_parent", "groups_subtech", "cisa_parent", "cisa_subtech"])
     ap.add_argument("--pred", nargs="*", default=[], help="prediction files; NAME=PATH sets the display name")
     ap.add_argument("--window", default=None, help="warmup, primary, post_cutoff or all (default: primary; all for cisa)")
-    ap.add_argument("--against", nargs="*", default=["RecExp2y", "TopTech"],
-                    help="reference models from baselines/: TopTech RecExp2y TunedBlend TIE_Top TIE_WMF")
+    ap.add_argument("--against", nargs="*", default=None,
+                    help="reference models from baselines/: TopTech RecExp2y TunedBlend TIE_Top TIE_WMF "
+                         "(default: RecExp2y TunedBlend TopTech for groups; TopTech RecExp2y TIE_Top TIE_WMF for cisa)")
     ap.add_argument("--json", help="also write the result as JSON to this path")
     a = ap.parse_args(argv)
-    window = a.window or ("all" if a.episodes.startswith("cisa") else "primary")
+    cisa = a.episodes.startswith("cisa")
+    window = a.window or ("all" if cisa else "primary")
+    against = a.against if a.against is not None else (
+        ["TopTech", "RecExp2y", "TIE_Top", "TIE_WMF"] if cisa else ["RecExp2y", "TunedBlend", "TopTech"])
     subs = {}
     for p in a.pred:
         name, _, path = p.rpartition("=") if "=" in p else (pathlib.Path(p).stem, "", p)
         subs[name] = path
     try:
-        res = evaluate(a.episodes, window, subs, a.against)
+        res = evaluate(a.episodes, window, subs, against)
     except SubmissionError as e:
         sys.exit(f"error: {e}")
     print(report(res))

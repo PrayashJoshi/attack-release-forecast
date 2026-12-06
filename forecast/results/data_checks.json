@@ -167,5 +167,205 @@
     ]
    }
   }
+ },
+ "h1_sensitivity": {
+  "all": {
+   "diff": 0.052465247485295616,
+   "ci95": [
+    0.010483228566104742,
+    0.10746210102158374
+   ],
+   "wilcoxon_p": 0.01245330404618514,
+   "n_episodes": 43,
+   "n_entities": 30
+  },
+  "per_transition": {
+   "14.1->15.1": {
+    "episodes": 8,
+    "diff": 0.1201923076923077,
+    "without_this_transition": {
+     "diff": 0.036984776580835696,
+     "ci95": [
+      0.005319914101059818,
+      0.07449522661446153
+     ],
+     "wilcoxon_p": 0.04798974969495946,
+     "n_episodes": 35,
+     "n_entities": 27
+    }
+   },
+   "15.1->16.1": {
+    "episodes": 14,
+    "diff": 0.04419191919191919,
+    "without_this_transition": {
+     "diff": 0.0564592680407187,
+     "ci95": [
+      -0.007070618215938409,
+      0.14018663460260766
+     ],
+     "wilcoxon_p": 0.08425998885668445,
+     "n_episodes": 29,
+     "n_entities": 24
+    }
+   },
+   "16.1->17.1": {
+    "episodes": 11,
+    "diff": 0.053719008264462825,
+    "without_this_transition": {
+     "diff": 0.05203426721745688,
+     "ci95": [
+      0.0013597680097680099,
+      0.12446664487260095
+     ],
+     "wilcoxon_p": 0.041311226133507586,
+     "n_episodes": 32,
+     "n_entities": 24
+    }
+   },
+   "17.1->18.1": {
+    "episodes": 4,
+    "diff": -0.021565656565656552,
+    "without_this_transition": {
+     "diff": 0.0600581607212907,
+     "ci95": [
+      0.015255062719565761,
+      0.11658348912536101
+     ],
+     "wilcoxon_p": 0.008774633060101174,
+     "n_episodes": 39,
+     "n_entities": 29
+    }
+   },
+   "18.1->19.2": {
+    "episodes": 4,
+    "diff": 0.02362637362637362,
+    "without_this_transition": {
+     "diff": 0.055423080701595295,
+     "ci95": [
+      0.007762543762112728,
+      0.11562414673915933
+     ],
+     "wilcoxon_p": 0.023129802497359468,
+     "n_episodes": 39,
+     "n_entities": 27
+    }
+   },
+   "19.2->20.0": {
+    "episodes": 2,
+    "diff": 0.03831417624521072,
+    "without_this_transition": {
+     "diff": 0.053155543643348534,
+     "ci95": [
+      0.00866609848484849,
+      0.1099132405704052
+     ],
+     "wilcoxon_p": 0.01310361411003846,
+     "n_episodes": 41,
+     "n_entities": 29
+    }
+   }
+  },
+  "without_batch_links": {
+   "diff": 0.057785550571808175,
+   "ci95": [
+    0.010973245123021337,
+    0.1124034872172563
+   ],
+   "wilcoxon_p": 0.030772854846269574,
+   "n_episodes": 40,
+   "n_entities": 27
+  }
+ },
+ "evidence_age": {
+  "parent": {
+   "links_with_dated_source": 365,
+   "links_without": 17,
+   "median_years": 0.7638603696098563,
+   "share_under_1y": 0.5698630136986301,
+   "share_1_to_3y": 0.3863013698630137,
+   "share_3y_or_more": 0.043835616438356165
+  },
+  "subtech": {
+   "links_with_dated_source": 549,
+   "links_without": 28,
+   "median_years": 0.7638603696098563,
+   "share_under_1y": 0.5683060109289617,
+   "share_1_to_3y": 0.39344262295081966,
+   "share_3y_or_more": 0.03825136612021858
+  }
+ },
+ "other_domains": {
+  "mobile/groups": {
+   "entities_with_links": [
+    3,
+    2,
+    2,
+    2,
+    4,
+    9,
+    9,
+    10,
+    11,
+    12,
+    12
+   ],
+   "episodes_warmup": 0,
+   "episodes_primary": 2,
+   "new_links_before_created_filter": 2
+  },
+  "mobile/software": {
+   "entities_with_links": [
+    94,
+    93,
+    93,
+    101,
+    108,
+    113,
+    112,
+    118,
+    122,
+    126,
+    128
+   ],
+   "episodes_warmup": 2,
+   "episodes_primary": 4,
+   "new_links_before_created_filter": 37
+  },
+  "ics/groups": {
+   "entities_with_links": [
+    9,
+    8,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    8
+   ],
+   "episodes_warmup": 0,
+   "episodes_primary": 0,
+   "new_links_before_created_filter": 1
+  },
+  "ics/software": {
+   "entities_with_links": [
+    19,
+    19,
+    20,
+    21,
+    21,
+    21,
+    22,
+    23,
+    23,
+    23,
+    24
+   ],
+   "episodes_warmup": 1,
+   "episodes_primary": 0,
+   "new_links_before_created_filter": 7
+  }
  }
 }

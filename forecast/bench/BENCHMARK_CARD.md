@@ -47,7 +47,7 @@ Then run, from the repository root:
 uv run python forecast/bench/score.py --episodes groups_parent --pred my_model.jsonl --against RecExp2y TunedBlend TopTech
 ```
 
-The scorer reads the first 50 entries and drops known techniques. It rejects a file with a missing episode, a repeated technique or an ID outside the release. It reports Recall@10, @20 and @50 and NDCG@20, averaged over episodes. For each comparison it reports the Recall@20 difference, a 95% bootstrap interval that resamples groups (B = 2000, seed 7), and a two-sided Wilcoxon signed-rank test on per-group mean differences. Groups are the unit because 43 primary parent episodes come from 30 groups. `--json PATH` saves the result. For CISA it reports means only.
+The scorer drops known techniques, then scores the first 50 remaining entries. It rejects a file with a missing episode, a repeated technique or an ID outside the release. It reports Recall@10, @20 and @50 and NDCG@20, averaged over episodes. For each comparison it reports the Recall@20 difference, a 95% bootstrap interval that resamples groups (B = 2000, seed 7), and a two-sided Wilcoxon signed-rank test on per-group mean differences. Groups are the unit because 43 primary parent episodes come from 30 groups. `--json PATH` saves the result. For CISA it reports means only.
 
 ## Reference results (Recall@20)
 
@@ -73,6 +73,7 @@ RecExp2y beats TopTech at parent level, primary window: +0.052 [+0.010, +0.107],
 - **The target is MITRE's publication event.** A new link means MITRE published it in that release, not that the group started using the technique then. In 7% of new parent links (27 of 382), one release adds the same technique to 3 or more groups (`forecast/results/data_checks.md`).
 - **Vocabulary.** 10% of new post-cutoff sub-technique links (35 of 352) point to techniques outside TIE's vocabulary, which caps TIE's possible score.
 - **Groups only.** Software episodes are not included. On the warm-up transitions, RecExp2y and TopTech give the same Recall@20 for 85% of software entities at parent level, so a software set would not separate the reference models.
+- **Enterprise only.** ATT&CK Mobile and ICS give 2 and 0 group episodes in t = 4..9 under the same rules (`forecast/results/data_checks.md`, section 7): those domains add new groups and software rather than techniques to existing groups.
 - **Not for operations.** The benchmark ranks what MITRE will document next. It does not rank which techniques a defender should detect first.
 
 ## Rebuild and check

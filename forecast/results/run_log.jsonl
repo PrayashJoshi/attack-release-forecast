@@ -18,3 +18,7 @@
 {"ts": "2026-12-06T08:23:55.522549+00:00", "script": "forecast/export_bench.py", "event": "end", "git_head": "d64d5c00ffc58f23b7575b415cd487699ba37b7b", "step": "export_bench", "outputs": ["forecast/bench/MANIFEST.json"]}
 {"ts": "2026-12-06T08:23:59.747779+00:00", "script": "forecast/export_bench.py", "event": "start", "git_head": "d64d5c00ffc58f23b7575b415cd487699ba37b7b", "step": "export_bench"}
 {"ts": "2026-12-06T08:24:08.153616+00:00", "script": "forecast/export_bench.py", "event": "end", "git_head": "d64d5c00ffc58f23b7575b415cd487699ba37b7b", "step": "export_bench", "outputs": ["forecast/bench/MANIFEST.json"]}
+{"ts": "2026-12-06T08:35:47.290886+00:00", "script": "forecast/data_checks.py", "event": "start", "git_head": "e72a0aee01336ba6e2f823b34d315381eafaf998", "step": "data_checks"}
+{"ts": "2026-12-06T08:35:53.187120+00:00", "script": "forecast/data_checks.py", "event": "end", "git_head": "e72a0aee01336ba6e2f823b34d315381eafaf998", "step": "data_checks", "outputs": ["forecast/results/data_checks.json", "forecast/results/data_checks.md"]}
+{"ts": "2026-12-06T09:30:03.011739+00:00", "script": "forecast/data_checks.py", "event": "start", "git_head": "e72a0aee01336ba6e2f823b34d315381eafaf998", "step": "data_checks"}
+{"ts": "2026-12-06T09:30:09.457977+00:00", "script": "forecast/data_checks.py", "event": "end", "git_head": "e72a0aee01336ba6e2f823b34d315381eafaf998", "step": "data_checks", "outputs": ["forecast/results/data_checks.json", "forecast/results/data_checks.md"]}

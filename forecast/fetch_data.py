@@ -23,6 +23,10 @@ def targets(manifest):
     for name, sha in manifest["attack_stix"].items():
         yield (RAW / "attack-stix" / name,
                f"https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/{name}", sha)
+    for dom in ("mobile", "ics"):
+        for name, sha in manifest[f"attack_stix_{dom}"].items():
+            yield (RAW / f"attack-stix-{dom}" / name,
+                   f"https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/{dom}-attack/{name}", sha)
     for name, sha in manifest["tie_42542d30"].items():
         yield RAW / "tie-42542d30" / name, f"{TIE_BASE}/{TIE_PATHS[name]}", sha
     for name, sha in manifest["cisa"].items():

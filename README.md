@@ -38,7 +38,10 @@ We also produced two illustrations, which carry no test:
   - 10% of new post-cutoff sub-technique links (35 of 352) point to techniques outside TIE's vocabulary.
   - 7% of new parent links (27 of 382) come from batches, in which one release adds the same technique to 3 or more groups.
   - ATT&CK v20.1 adds no group-technique links, so no later release is left to test on.
+  - H1 holds without batch links (+0.058 [+0.011, +0.112]). Leaving out one transition keeps the interval above zero in five of six cases; without 15.1 -> 16.1 it is +0.056 [-0.007, +0.140]. These checks were added after the freeze.
+  - New links are recent reporting: the newest source a new link cites is a median 0.8 years older than the release that adds it (57% under 1 year).
   - Software entities are not tested. On the warm-up transitions, recency and popularity give the same Recall@20 for 85% of software entities at parent level.
+  - ATT&CK Mobile and ICS are not tested. Under the same rules they give 2 and 0 group episodes in t = 4..9: those domains add new groups and software, not techniques to existing ones.
 
 ## Benchmark
 
@@ -55,7 +58,7 @@ The scorer reports Recall@10/20/50 and NDCG@20, with the same intervals and test
 You need Python 3.11 or later. The dependencies are in `pyproject.toml`; install them with `uv sync`. No script calls a language model.
 
 ```bash
-uv run python forecast/fetch_data.py      # about 670 MB into data/raw/, checked against forecast/data_manifest.json
+uv run python forecast/fetch_data.py      # about 750 MB into data/raw/, checked against forecast/data_manifest.json
 uv run python forecast/holdout.py         # time-ordered holdout and arms B and C (about 4 minutes on 8 cores)
 uv run python forecast/random_split.py    # arm A (about 2 minutes)
 uv run python forecast/analyze.py         # H1-H3 with Holm and the arm A estimate, written to summary.md
@@ -91,7 +94,7 @@ Some files were adapted from the author's repository for the Apart Research AI x
 
 ## Data sources
 
-- MITRE ATT&CK STIX data (`mitre-attack/attack-stix-data`), under MITRE's ATT&CK terms of use.
+- MITRE ATT&CK STIX data (`mitre-attack/attack-stix-data`; Enterprise, plus Mobile and ICS for one count), under MITRE's ATT&CK terms of use.
 - The Technique Inference Engine (`center-for-threat-informed-defense/technique-inference-engine`, commit `42542d30f459ff1b23e15b654539789427e99611`), Apache-2.0.
 - CISA cybersecurity advisories, as published on cisa.gov.
 - ACSE-Eval (pilot only), CC BY-SA 4.0.

@@ -16,6 +16,32 @@
   "enterprise-attack-20.0.json": "2339a3c36353d5ee2c07e98af3fafbf00761e0e3979ede06402657445b7b4278",
   "enterprise-attack-20.1.json": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5"
  },
+ "attack_stix_mobile": {
+  "mobile-attack-10.1.json": "4b2832615133cee3c339319a7a5cf02a402ab17de399264f2b879736eeadf91a",
+  "mobile-attack-11.3.json": "d9a4c07fd7683d6f8b6381fdbd91be14f56744922c65b506eb135a5117446b4a",
+  "mobile-attack-12.1.json": "523df967a16af830d10f10147c65119824028b912d8e9d7df0242278f0ec3869",
+  "mobile-attack-13.1.json": "b5aee04a15cdfcb070a89d06972f94bf059bbe23c028993fe1953388c777b44c",
+  "mobile-attack-14.1.json": "3b861ccf2e884fd69a947d4ba9b4b9ab019fcd29d4b49f25c8e22960cebc71af",
+  "mobile-attack-15.1.json": "96d498a5c913ff679eefda17b1f0d30d0351bd5f68ba41d1b02b66e5146a5738",
+  "mobile-attack-16.1.json": "f84d5bb908c918aadf6cfbdfe0e801fce354e943d999c684b01eefa81da95941",
+  "mobile-attack-17.1.json": "33968697b94a5ff5568016a28bbcc93f7869dc2f2b2653ead833758867ab5bc9",
+  "mobile-attack-18.1.json": "c6dd56996586b2d1484e6555f9f5307f379dff24e7632e6af23097ef25656ea9",
+  "mobile-attack-19.2.json": "acfa5ca2d93484476f79bf38590e2b55bb675fc0ce85e76bffa0af2c82dada64",
+  "mobile-attack-20.0.json": "c7d6c923c1f8462ab1c5db0195d81e2585db9949d574128391c682f229c6695a"
+ },
+ "attack_stix_ics": {
+  "ics-attack-10.1.json": "4717109449fa9bb6fc07d64f983add52c893c6ffff3ae6282ee7bca9a3ffedbc",
+  "ics-attack-11.3.json": "31c0901b94faabc989655457aa4a000007fa6441b2208b10f013b0a2c5ffedec",
+  "ics-attack-12.1.json": "a972bb296cb12c2fdb9f27ebdc3d78e399453aee9c69111cf9e8b4269f2c6d09",
+  "ics-attack-13.1.json": "a38dc91436b620792789a7e3b6774b938ee25512afca30aeae336cb6f6c16c9a",
+  "ics-attack-14.1.json": "580c7d8638fa01cefc155efba96aced80190179b9cdae0eaa0490a57571f186a",
+  "ics-attack-15.1.json": "a995c65a1ae068a4c26d1c37281b298a107d61ff0b84e57c538f07f4c4bf55e8",
+  "ics-attack-16.1.json": "86204d062732edf593d3736fef0b302832b5a8c601f21ff446c76f23779ea2b3",
+  "ics-attack-17.1.json": "cb207f963ca270994d9dabefe52237d46cf25056f154057f4b961f1c0803a8f3",
+  "ics-attack-18.1.json": "a7c0106492843485340710be9e841c1584d8fc6da8950e7097db0e7b5bc9f164",
+  "ics-attack-19.2.json": "08b83d2cea6b6d6752468ef0e62e2ab2a53c9443ef72c439ecccb07ab9e89da9",
+  "ics-attack-20.0.json": "7bffdff9853f04117a607bb5de652140a5724a3a06afc88bdc3faee37103d622"
+ },
  "tie_42542d30": {
   "app.trained.model.zip": "41dbb36dffa033788b9fcc643788e9bd113289b50590991e4d43bac3bf34ae5d",
   "combined_dataset_full_frequency.json": "5f2eb22fef30e18afa6ff2dc282b630c13884418d4bbcbf1c1b6416a6d5892ad",
@@ -24,7 +50,9 @@
  "sources": {
   "attack_stix": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-<v>.json",
   "tie_42542d30": "https://github.com/center-for-threat-informed-defense/technique-inference-engine at commit 42542d30f459ff1b23e15b654539789427e99611 (data/ and src/tie-web-interface/public/)",
-  "cisa": "https://www.cisa.gov/news-events/cybersecurity-advisories/<advisory id, lower case> (pages as saved 2026-12-05)"
+  "cisa": "https://www.cisa.gov/news-events/cybersecurity-advisories/<advisory id, lower case> (pages as saved 2026-12-05)",
+  "attack_stix_mobile": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/mobile-attack/mobile-attack-<v>.json",
+  "attack_stix_ics": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/ics-attack/ics-attack-<v>.json"
  },
  "cisa": {
   "aa24-109a.html": "70f856995b032d93ea66b4d8a6c4d5408640f950376931b402944b25168220e7",
