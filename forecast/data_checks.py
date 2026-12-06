@@ -7,6 +7,11 @@
    often those links sit in the recency model's top 40.
 3. No forward holdout left: how many group-technique links ATT&CK 20.1 adds
    over 20.0.
+4. Software episodes: whether recency and popularity rank software differently.
+   (a) On the warm-up transitions only (t = 0..3), the share of software
+   entities whose mean Recall@20 is the same under RecExp2y and TopTech.
+   (b) Without targets, how many of the 20 top techniques the two models share
+   at each release, for group links and for software links.
 
 Episode rules follow forecast/holdout.py: the group exists at the earlier
 release, the link is new, and (where stated) the technique exists at the
@@ -14,10 +19,13 @@ earlier release and the link's `created` date is on or after that release.
 Zero LLM calls. Writes forecast/results/data_checks.{json,md}.
 """
 import json, math, sys, pathlib
-from collections import Counter
+from collections import Counter, defaultdict
+import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import holdout as H  # noqa: E402
+
+HOLDOUT = [v for v, _ in H.RELEASES]  # v10.1 .. v20.0, transitions t = 0..9
 
 H.RELEASES = sorted(set(H.RELEASES) | {("20.1", "2026-11-05")}, key=lambda x: x[1])
 POST_CUTOFF = ["16.1", "17.1", "18.1", "19.2", "20.0"]  # transitions t = 6..9
@@ -98,14 +106,71 @@ def forward_holdout(snaps):
     return {"new_group_subtechnique_links": len(new_sub), "new_group_parent_links": len(new_par)}
 
 
+def project(d, parent):
+    return parent_links(d) if parent else d
+
+
+def pop_rec(links, date):
+    """TopTech and RecExp2y scores (dicts) from one entity type's links at a release."""
+    top, rec = Counter(), Counter()
+    for (_, t), c in links.items():
+        cd = H.parse_dt(c)
+        age = max(0.0, (date - cd).total_seconds() / (365.25 * 86400)) if cd else 3.0
+        top[t] += 1
+        rec[t] += math.exp(-age / 2.0)
+    return top, rec
+
+
+def software_check(snaps):
+    out = {}
+    for parent in (True, False):
+        level = "parent" if parent else "subtech"
+        per_entity = defaultdict(list)
+        for ti in range(4):  # warm-up transitions only
+            s0, s1 = snaps[HOLDOUT[ti]], snaps[HOLDOUT[ti + 1]]
+            e0, e1 = project(s0["st"], parent), project(s1["st"], parent)
+            techs = sorted({t.split(".")[0] if parent else t for t in s0["techs"]})
+            t2i = {t: i for i, t in enumerate(techs)}
+            top, rec = pop_rec(e0, s0["date"])
+            vt = np.array([top[t] for t in techs], dtype=float)
+            vr = np.array([rec[t] for t in techs], dtype=float)
+            known = defaultdict(set)
+            for e, t in e0:
+                known[e].add(t)
+            _, _, new = new_links(s0, s1, e0, e1, parent)
+            tg = defaultdict(list)
+            for e, t in new:
+                tg[e].append(t2i[t])
+            for e, pidx in tg.items():
+                km = np.zeros(len(techs), dtype=bool)
+                km[[t2i[t] for t in known[e] if t in t2i]] = True
+                per_entity[e].append(H.eval_ranking(vr, km, pidx)[1] - H.eval_ranking(vt, km, pidx)[1])
+        means = [float(np.mean(v)) for v in per_entity.values()]
+        overlap = {}
+        for key in ("gt", "st"):
+            row = []
+            for v in HOLDOUT[:-1]:
+                s0 = snaps[v]
+                top, rec = pop_rec(project(s0[key], parent), s0["date"])
+                ts = sorted(top)
+                first20 = lambda sc: set(sorted(ts, key=lambda t: -sc[t])[:20])
+                row.append(len(first20(top) & first20(rec)))
+            overlap["groups" if key == "gt" else "software"] = row
+        out[level] = {"warmup_episodes": sum(len(v) for v in per_entity.values()), "warmup_entities": len(means),
+                      "share_entities_equal_r20": sum(abs(m) < 1e-12 for m in means) / len(means),
+                      "top20_overlap_by_release": overlap}
+    return out
+
+
 def pct(a, b):
     return f"{a}/{b} ({a / b:.0%})" if b else f"{a}/0"
 
 
 def main():
     H.log_run("start", step="data_checks")
-    snaps = {v: H.load_stix(v) for v in sorted(set(POST_CUTOFF + PRIMARY + ["20.1"]), key=lambda v: [int(x) for x in v.split(".")])}
-    res = {"vocabulary_gap": vocabulary_gap(snaps), "batch_curation": batch_curation(snaps), "forward_holdout": forward_holdout(snaps)}
+    snaps = {v: H.load_stix(v) for v in sorted(set(HOLDOUT + ["20.1"]), key=lambda v: [int(x) for x in v.split(".")])}
+    res = {"vocabulary_gap": vocabulary_gap(snaps), "batch_curation": batch_curation(snaps), "forward_holdout": forward_holdout(snaps),
+           "software": software_check(snaps)}
     (H.OUT_DIR / "data_checks.json").write_text(json.dumps(res, indent=1))
 
     v, bc, fh = res["vocabulary_gap"], res["batch_curation"], res["forward_holdout"]
@@ -126,7 +191,18 @@ def main():
                  f"{pct(r['non_batch_in_recency_top40'], r['new_parent_links'] - r['batch_links'])} |")
     L += ["", "## 3. Forward holdout", "",
           f"ATT&CK 20.1 adds {fh['new_group_subtechnique_links']} group-technique links (sub-technique level) and "
-          f"{fh['new_group_parent_links']} at parent level over 20.0.", ""]
+          f"{fh['new_group_parent_links']} at parent level over 20.0.", "",
+          "## 4. Software: do recency and popularity rank software differently?", "",
+          "Warm-up transitions only (t = 0..3): share of software entities whose mean Recall@20 is the same under "
+          "RecExp2y and TopTechniques. Then, without targets, the number of the 20 top techniques the two models share "
+          "at each release v10.1 .. v19.2 (t = 0..9), counted over group links and over software links.", "",
+          "| Level | Warm-up episodes (entities) | Entities with equal Recall@20 | Top-20 shared, groups | Top-20 shared, software |",
+          "|---|---|---|---|---|"]
+    for lvl, r in res["software"].items():
+        o = r["top20_overlap_by_release"]
+        L.append(f"| {lvl} | {r['warmup_episodes']} ({r['warmup_entities']}) | {r['share_entities_equal_r20']:.0%} | "
+                 f"{', '.join(map(str, o['groups']))} | {', '.join(map(str, o['software']))} |")
+    L.append("")
     (H.OUT_DIR / "data_checks.md").write_text("\n".join(L))
     print("\n".join(L))
     H.log_run("end", step="data_checks", outputs=["forecast/results/data_checks.json", "forecast/results/data_checks.md"])

@@ -6,7 +6,7 @@ This is our submission to the Apart Research x SL5 Threat Intelligence & Threat 
 
 ## Status (2026-12-06)
 
-The analysis plan, `forecast/FREEZE.md`, fixes three hypotheses (H1-H3) and three further analyses (arms A-C). It was committed in `15fd3e9` before arms A-C ran, and their results were committed in `095113d`. An earlier exploratory run of the same analysis had already scored these releases. The test windows are therefore not unseen data, and `FREEZE.md` says so. Changes made after the freeze are listed as dated amendments at the end of that file. The report is being written.
+The analysis plan, `forecast/FREEZE.md`, fixes three hypotheses (H1-H3) and three further analyses (arms A-C). It was committed in `15fd3e9` before arms A-C ran, and their results were committed in `095113d`. An earlier exploratory run of the same analysis had already scored these releases. The test windows are therefore not unseen data, and `FREEZE.md` says so. Changes made after the freeze are listed as dated amendments at the end of that file. The episodes, a scorer and the reference rankings are packaged as a benchmark in `forecast/bench/` (see Benchmark below). The report is being written.
 
 ## Setup
 
@@ -38,6 +38,17 @@ We also produced two illustrations, which carry no test:
   - 10% of new post-cutoff sub-technique links (35 of 352) point to techniques outside TIE's vocabulary.
   - 7% of new parent links (27 of 382) come from batches, in which one release adds the same technique to 3 or more groups.
   - ATT&CK v20.1 adds no group-technique links, so no later release is left to test on.
+  - Software entities are not tested. On the warm-up transitions, recency and popularity give the same Recall@20 for 85% of software entities at parent level.
+
+## Benchmark
+
+`forecast/bench/` lets anyone score a technique ranker on the same episodes without the raw data or our pipeline. It holds the group episodes (parent and sub-technique), the CISA advisories, the top-50 rankings of TopTechniques, RecExp2y, TunedBlend, TIE_Top and TIE_WMF, and rankings from ATT&CK 20.1 written before v21 was published. Write one ranking per episode and run:
+
+```bash
+uv run python forecast/bench/score.py --episodes groups_parent --pred my_model.jsonl --against RecExp2y TunedBlend TopTech
+```
+
+The scorer reports Recall@10/20/50 and NDCG@20, with the same intervals and tests as the results above. `forecast/bench/tests/test_reproduce.py` checks that the shipped files reproduce this README's numbers. `forecast/bench/BENCHMARK_CARD.md` gives the episode rules, the windows, what was seen during exploration, and the limits. The files are derived from MITRE ATT&CK; `forecast/bench/NOTICE` carries MITRE's copyright and licence.
 
 ## Reproduce
 
@@ -50,6 +61,8 @@ uv run python forecast/random_split.py    # arm A (about 2 minutes)
 uv run python forecast/analyze.py         # H1-H3 with Holm and the arm A estimate, written to summary.md
 uv run python forecast/cisa_table.py      # CISA illustration (seconds)
 uv run python forecast/data_checks.py     # data checks (seconds)
+uv run python forecast/bench/export_bench.py         # benchmark files; stops if any episode differs from the results above
+uv run python forecast/bench/tests/test_reproduce.py # checks the benchmark files (no raw data needed)
 ```
 
 Outputs go to `forecast/results/`. Each script appends a start record and an end record to `run_log.jsonl`, with the time and the git commit. `fetch_data.py` downloads only the files that are missing and checks every file against its SHA-256. CISA pages can change when an advisory is revised. If a downloaded page differs from the one we scored, `fetch_data.py` reports a mismatch.
@@ -59,6 +72,7 @@ Outputs go to `forecast/results/`. Each script appends a start record and an end
 | Path | Contents |
 |---|---|
 | `forecast/` | The submission: analysis plan (`FREEZE.md`), data manifest, scripts and results |
+| `forecast/bench/` | Benchmark: episodes, scorer, reference rankings, forward forecast |
 | `pilots/sl5/`, `pilots/cedar/`, `pilots/acse-eval/` | Closed pilots, each with its own README |
 | `src/ftm/` | Logged model-call wrapper used by the pilots |
 | `data/raw/` | Downloads (git-ignored) |

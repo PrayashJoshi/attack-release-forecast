@@ -25,3 +25,12 @@
 ## 3. Forward holdout
 
 ATT&CK 20.1 adds 0 group-technique links (sub-technique level) and 0 at parent level over 20.0.
+
+## 4. Software: do recency and popularity rank software differently?
+
+Warm-up transitions only (t = 0..3): share of software entities whose mean Recall@20 is the same under RecExp2y and TopTechniques. Then, without targets, the number of the 20 top techniques the two models share at each release v10.1 .. v19.2 (t = 0..9), counted over group links and over software links.
+
+| Level | Warm-up episodes (entities) | Entities with equal Recall@20 | Top-20 shared, groups | Top-20 shared, software |
+|---|---|---|---|---|
+| parent | 52 (48) | 85% | 19, 18, 17, 17, 18, 16, 17, 17, 15, 14 | 18, 18, 17, 17, 18, 18, 18, 17, 17, 17 |
+| subtech | 51 (48) | 98% | 19, 18, 17, 18, 17, 14, 15, 13, 12, 12 | 19, 19, 19, 18, 18, 18, 18, 18, 17, 17 |

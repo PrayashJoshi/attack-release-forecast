@@ -103,5 +103,69 @@
  "forward_holdout": {
   "new_group_subtechnique_links": 0,
   "new_group_parent_links": 0
+ },
+ "software": {
+  "parent": {
+   "warmup_episodes": 52,
+   "warmup_entities": 48,
+   "share_entities_equal_r20": 0.8541666666666666,
+   "top20_overlap_by_release": {
+    "groups": [
+     19,
+     18,
+     17,
+     17,
+     18,
+     16,
+     17,
+     17,
+     15,
+     14
+    ],
+    "software": [
+     18,
+     18,
+     17,
+     17,
+     18,
+     18,
+     18,
+     17,
+     17,
+     17
+    ]
+   }
+  },
+  "subtech": {
+   "warmup_episodes": 51,
+   "warmup_entities": 48,
+   "share_entities_equal_r20": 0.9791666666666666,
+   "top20_overlap_by_release": {
+    "groups": [
+     19,
+     18,
+     17,
+     18,
+     17,
+     14,
+     15,
+     13,
+     12,
+     12
+    ],
+    "software": [
+     19,
+     19,
+     19,
+     18,
+     18,
+     18,
+     18,
+     18,
+     17,
+     17
+    ]
+   }
+  }
  }
 }

@@ -1,0 +1,89 @@
+{
+ "top_k": 50,
+ "forecast_v21": {
+  "origin_release": "20.1",
+  "origin_release_date": "2026-11-05",
+  "tuned_blend_choice": {
+   "parent": {
+    "scaling": "zs",
+    "lambda": 0.4
+   },
+   "subtech": {
+    "scaling": "mm",
+    "lambda": 0.6
+   }
+  },
+  "note": "Made before ATT&CK v21 was published. Score with the group episode rules, release_from = 20.1."
+ },
+ "inputs": {
+  "attack_stix": {
+   "enterprise-attack-10.1.json": "0a999035f26f4326ad670ec51727014fd42c21fca4bda4be784ac6ad0510fcb6",
+   "enterprise-attack-11.3.json": "4bb7a2bc26246e029f2cb722e5fc8637571322e33e920b1d2337921b2be8e688",
+   "enterprise-attack-12.1.json": "e84679af4bc46bba2ba92f60182101f146d5b966898e47924de7321e6bffeaa1",
+   "enterprise-attack-13.1.json": "5ec90131dc595ef7f2dd6ae0ee24074fbd5e317ed3261f9465660e04f97d426d",
+   "enterprise-attack-14.1.json": "13af7514ad1bcb59deba6b6b46571168544bbe674eb52f41361916bb1cd9c3d6",
+   "enterprise-attack-15.1.json": "a57988bffe402bb3e19d92dbe80a12143e1970b814e013e080f9df2fa5a3f6bc",
+   "enterprise-attack-16.0.json": "b7c3d0bc3ba895a95bd79a8a441362a74388aebee16a223e4421d72bfb2922d0",
+   "enterprise-attack-16.1.json": "8423d8dac3fc2feb825bb07d26e5f5d905e08a88f6fe4652cc20834cbe982813",
+   "enterprise-attack-17.1.json": "0d1c347a4d584cf7e11ef46556c33b7689341443bf86299188d46c307274323b",
+   "enterprise-attack-18.0.json": "ff94838b09edfe7d59eec1cd7af0a1e229c4bc0ae0bdfa98ad170aeec9c3e272",
+   "enterprise-attack-18.1.json": "f857d8f78f2f0c0b7db321a711a39fba98546c1e3076a657684850c83d0962fb",
+   "enterprise-attack-19.1.json": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+   "enterprise-attack-19.2.json": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
+   "enterprise-attack-20.0.json": "2339a3c36353d5ee2c07e98af3fafbf00761e0e3979ede06402657445b7b4278",
+   "enterprise-attack-20.1.json": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5"
+  },
+  "tie_42542d30": {
+   "app.trained.model.zip": "41dbb36dffa033788b9fcc643788e9bd113289b50590991e4d43bac3bf34ae5d",
+   "combined_dataset_full_frequency.json": "5f2eb22fef30e18afa6ff2dc282b630c13884418d4bbcbf1c1b6416a6d5892ad",
+   "combined_dataset_parent_only.json": "c4d9784d143ae880630cbc8b4e867b39b80d5e3761bb299e0ecfbcc063599722"
+  },
+  "cisa": {
+   "aa24-109a.html": "70f856995b032d93ea66b4d8a6c4d5408640f950376931b402944b25168220e7",
+   "aa24-131a.html": "10f88502075deeffcea05db5d494ddd2ec2758760ab0e358588f2fec5618c364",
+   "aa24-190a.html": "b21e1bac8479316f2f52d807c1a0b8153608a0188c3e1168ab8f449b71682de4",
+   "aa24-207a.html": "3b27f312d13fae83b451f1930feb7ea7aca81280376a604e5c86333cfb38f2c3",
+   "aa24-241a.html": "b44756924ffa0c0674eb0948e3874abae3412ac5ee0911a270c97592570502f4",
+   "aa24-249a.html": "8fad9e1fecc383d8acc5839528fa0433056a12e413a5ce097aa2d5d9015c8bae",
+   "aa25-071a.html": "56bfd1c1d0fdbb512cfee302d26ec9467a32908fdfa98b2b2a66a2e59bfff67f",
+   "aa25-141a.html": "21a9b8e03b30e84ebe2ecddc5e9bf368d250643754a922cb7af9d5b7c3677d1b",
+   "aa25-141b.html": "0bcc24486e66b3917fa4c9f6992af524229ef7a04693c756a050286ddc022a09",
+   "aa25-239a.html": "ed21e0d16db071aca6ea1ffc4832b10a0566ad182ba188c7efc57c9a2c771e7f",
+   "aa26-194a.html": "0aaf2a4d90af34514e2ce86e7629e23a19b3aeff4223101eafeff6ad2b430126"
+  }
+ },
+ "files": {
+  "baselines/RecExp2y_cisa_parent.jsonl": "abdf5b5c2a58417826376d91cfdbac9f27faf8817072eaf573de109597795814",
+  "baselines/RecExp2y_cisa_subtech.jsonl": "739d4906f7162f87725443cdce4715ebadd1a2d5516efefa128f75521f7744fd",
+  "baselines/RecExp2y_groups_parent.jsonl": "c908aa6b1a7ef4bb97dbfebfcd69e394e1c81a8c30e7c94029fcd432ed322a21",
+  "baselines/RecExp2y_groups_subtech.jsonl": "896b7c133dbb0d6f9c912f155879291bc60f21aadae744f5d216416777e61804",
+  "baselines/TIE_Top_cisa_parent.jsonl": "2f390cc472433f426e00b26b45b0c15649b7adc087f6bf7700bf92c73941d0a6",
+  "baselines/TIE_Top_cisa_subtech.jsonl": "73032a7ef6e0fd0bd94172d303bc0b1f6e28210b138b60cb2484a7816e8c6f73",
+  "baselines/TIE_Top_groups_parent.jsonl": "8026f25f134a1f9284ca05a112b4618df7df343e243895fc01d6d0c30234f176",
+  "baselines/TIE_Top_groups_subtech.jsonl": "1bf5a1288b8b6843a389b07ee16f80410d8e91784af0df7dc91337ae816afbd8",
+  "baselines/TIE_WMF_cisa_parent.jsonl": "08f74b741090beae17184dc288c7ae24a84972650fe4ae7d37b77155fa9a973d",
+  "baselines/TIE_WMF_cisa_subtech.jsonl": "7bda67dd1909589881f130d665f6a8bf97e42fb36de6d12907b007e1f78f88bb",
+  "baselines/TIE_WMF_groups_parent.jsonl": "c17ffa03f50b498d79af3e3ffd917d6c6adda80393f63d3a997a5cf3c593f1d9",
+  "baselines/TIE_WMF_groups_subtech.jsonl": "8fed84a9eadb990e8dd51dfcdc2cae1bc3ed1e0ba21458c5fec1ff3d273be46b",
+  "baselines/TopTech_cisa_parent.jsonl": "6a839d5fc1bf52488c1444b6c8cc5278385ab5022e2e9e267dce0f0d8f174b79",
+  "baselines/TopTech_cisa_subtech.jsonl": "b667450190a31451c25b290e7b04e2149227181b5d0e37c7fd460e59d315c64b",
+  "baselines/TopTech_groups_parent.jsonl": "2e896a74d8d1217e02723d4e7df898be54780c548d0c1d12e9e382c6ab69a3b3",
+  "baselines/TopTech_groups_subtech.jsonl": "ff2c6597ebe30bf08183ada793cab854169181e321ff7fd77650323ffa9e385f",
+  "baselines/TunedBlend_groups_parent.jsonl": "446795166045666fe10cee7e5b713fdce8871b7306b0d4a88fabfd00ceacdd92",
+  "baselines/TunedBlend_groups_subtech.jsonl": "c84d648fe5b855145d320e66601c60cd87d3d5db3f9db51c098a68c77529161e",
+  "episodes/cisa_parent.jsonl": "b73ff03ff6656c27040cde8bbc2aa846f91af9e6db4ae047fc26a55bacf7d226",
+  "episodes/cisa_subtech.jsonl": "1caf2efa0c9c979ca1fdc19ee6c121670de3577b4e815e34341ad288d26b8bb9",
+  "episodes/groups_parent.jsonl": "4b5c142f90267b8bfab3de297bb3251bc3c1b190484d72664721d384d3b436e0",
+  "episodes/groups_subtech.jsonl": "9d6f517ab6a37d76643bd034eda281cc91a21da8fff528e9dd10ff3464f3fdb7",
+  "forecast_v21/RecExp2y_parent.jsonl": "f4bbdc9b4c07bc8185917b9afbf5db1d7a6854968214f1342fc36042fc3a86fb",
+  "forecast_v21/RecExp2y_subtech.jsonl": "b3616545538f8097dd1a4543255c8714b09c1642a6375159938b5b8c7ca4b52e",
+  "forecast_v21/TIE_Top_parent.jsonl": "2357878f63f3b9f5c645d1c80ca39ae3b9f288ea931a2a5f8d48f0e32674221a",
+  "forecast_v21/TIE_Top_subtech.jsonl": "ce96dce3654cb3c102e3ac1c19f1ed58159f5bf8a1eff60851aaad74ec5dec8d",
+  "forecast_v21/TIE_WMF_parent.jsonl": "ce871b7f57bd9b9a9779c9485a7b73e4c568d5775e685d5ac72e8a4323aeb92a",
+  "forecast_v21/TIE_WMF_subtech.jsonl": "bccd72dff15f81d0c9e8aabfcc7a502a1d7c4248427ea1ebe89850550faf666e",
+  "forecast_v21/TopTech_parent.jsonl": "6009b531e6304278aa83eb3568dcbe6e14a2f820e021f990a14af6c11827c847",
+  "forecast_v21/TopTech_subtech.jsonl": "3be2758f554ddfb356be6807dda00b8fe0ef650e6d280f66d1f0bfb2afb704ff",
+  "forecast_v21/TunedBlend_parent.jsonl": "5c7d1c3c4864a3c06e5409b877191f88e305875d5f8111ee3de3f9c160c37575",
+  "forecast_v21/TunedBlend_subtech.jsonl": "d6fe3e46e9d1670ba9d2bcf7b36e9ea0b9245c8d89daed546358e8cc1ca52f21"
+ }
+}
