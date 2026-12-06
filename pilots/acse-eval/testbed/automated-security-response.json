@@ -1,0 +1,267 @@
+{
+ "scenario": "automated-security-response",
+ "n_resources": 29,
+ "resources": [
+  {
+   "id": "CentralLogGroup33AD0CAD",
+   "type": "AWS::Logs::LogGroup",
+   "cdk_path": "AutomatedSecurityResponseStack/CentralLogGroup/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "CheckStateLambdaDA99631C",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "AutomatedSecurityResponseStack/CheckStateLambda/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "CheckStateLambdaLogRetention33DF6AF1",
+   "type": "Custom::LogRetention",
+   "cdk_path": "AutomatedSecurityResponseStack/CheckStateLambda/LogRetention/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "ExecuteRemediationLambda103E8F78",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "AutomatedSecurityResponseStack/ExecuteRemediationLambda/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "ExecuteRemediationLambdaLogRetentionEECA293E",
+   "type": "Custom::LogRetention",
+   "cdk_path": "AutomatedSecurityResponseStack/ExecuteRemediationLambda/LogRetention/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "FirehoseS3DeliveryRole3DF391AE",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "AutomatedSecurityResponseStack/FirehoseS3DeliveryRole/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "FirehoseS3DeliveryRoleDefaultPolicy20EC41E6",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "AutomatedSecurityResponseStack/FirehoseS3DeliveryRole/DefaultPolicy/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "LambdaExecutionRoleD5C26073",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "AutomatedSecurityResponseStack/LambdaExecutionRole/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "LambdaExecutionRoleDefaultPolicy6D69732F",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "AutomatedSecurityResponseStack/LambdaExecutionRole/DefaultPolicy/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "AutomatedSecurityResponseStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "AutomatedSecurityResponseStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "AutomatedSecurityResponseStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/DefaultPolicy/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "LogSubscriptionFilter4C618026",
+   "type": "AWS::Logs::SubscriptionFilter",
+   "cdk_path": "AutomatedSecurityResponseStack/LogSubscriptionFilter/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "MetricsBucket48210CFB",
+   "type": "AWS::S3::Bucket",
+   "cdk_path": "AutomatedSecurityResponseStack/MetricsBucket/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "MetricsBucketPolicy3D244651",
+   "type": "AWS::S3::BucketPolicy",
+   "cdk_path": "AutomatedSecurityResponseStack/MetricsBucket/Policy/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "MetricsFirehoseStream",
+   "type": "AWS::KinesisFirehose::DeliveryStream",
+   "cdk_path": "AutomatedSecurityResponseStack/MetricsFirehoseStream",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "MetricsFirehoseStreamEventsRole7C35C299",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "AutomatedSecurityResponseStack/MetricsFirehoseStream/EventsRole/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "MetricsFirehoseStreamEventsRoleDefaultPolicyF68C098D",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "AutomatedSecurityResponseStack/MetricsFirehoseStream/EventsRole/DefaultPolicy/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "RemediationRole62612F9F",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "AutomatedSecurityResponseStack/RemediationRole/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "SecurityHubFindingsRule93616FB1",
+   "type": "AWS::Events::Rule",
+   "cdk_path": "AutomatedSecurityResponseStack/SecurityHubFindingsRule/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "SecurityNotificationTopic9D05E4A4",
+   "type": "AWS::SNS::Topic",
+   "cdk_path": "AutomatedSecurityResponseStack/SecurityNotificationTopic/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "SecurityNotificationTopicyouremailexamplecomBDA535FD",
+   "type": "AWS::SNS::Subscription",
+   "cdk_path": "AutomatedSecurityResponseStack/SecurityNotificationTopic/your-email@example.com/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "SecurityResponseOrchestrator6CF4903A",
+   "type": "AWS::StepFunctions::StateMachine",
+   "cdk_path": "AutomatedSecurityResponseStack/SecurityResponseOrchestrator/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "SecurityResponseOrchestratorEventsRoleB3D35FBD",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "AutomatedSecurityResponseStack/SecurityResponseOrchestrator/EventsRole/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "SecurityResponseOrchestratorEventsRoleDefaultPolicy3F9B2FB7",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "AutomatedSecurityResponseStack/SecurityResponseOrchestrator/EventsRole/DefaultPolicy/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "SendNotificationLambdaDCC31619",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "AutomatedSecurityResponseStack/SendNotificationLambda/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "SendNotificationLambdaLogRetention3B8DF2D9",
+   "type": "Custom::LogRetention",
+   "cdk_path": "AutomatedSecurityResponseStack/SendNotificationLambda/LogRetention/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "StepFunctionsExecutionRole5B21F5A6",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "AutomatedSecurityResponseStack/StepFunctionsExecutionRole/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  },
+  {
+   "id": "StepFunctionsExecutionRoleDefaultPolicyD10BF6E3",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "AutomatedSecurityResponseStack/StepFunctionsExecutionRole/DefaultPolicy/Resource",
+   "stack": "AutomatedSecurityResponseStack"
+  }
+ ],
+ "answer_key": [
+  {
+   "resource": "CentralLogGroup33AD0CAD",
+   "check": "CKV_AWS_158"
+  },
+  {
+   "resource": "CheckStateLambdaDA99631C",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "CheckStateLambdaDA99631C",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "CheckStateLambdaDA99631C",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "CheckStateLambdaDA99631C",
+   "check": "CKV_AWS_173"
+  },
+  {
+   "resource": "ExecuteRemediationLambda103E8F78",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "ExecuteRemediationLambda103E8F78",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "ExecuteRemediationLambda103E8F78",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "ExecuteRemediationLambda103E8F78",
+   "check": "CKV_AWS_173"
+  },
+  {
+   "resource": "LambdaExecutionRoleDefaultPolicy6D69732F",
+   "check": "CKV_AWS_108"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB",
+   "check": "CKV_AWS_111"
+  },
+  {
+   "resource": "MetricsBucket48210CFB",
+   "check": "CKV_AWS_18"
+  },
+  {
+   "resource": "SecurityNotificationTopic9D05E4A4",
+   "check": "CKV_AWS_26"
+  },
+  {
+   "resource": "SendNotificationLambdaDCC31619",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "SendNotificationLambdaDCC31619",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "SendNotificationLambdaDCC31619",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "SendNotificationLambdaDCC31619",
+   "check": "CKV_AWS_173"
+  },
+  {
+   "resource": "StepFunctionsExecutionRoleDefaultPolicyD10BF6E3",
+   "check": "CKV_AWS_111"
+  }
+ ],
+ "n_applicable": 133
+}

@@ -1,0 +1,118 @@
+{
+ "verdicts": {
+  "family1": {
+   "kill_line_a_miss_gap": {
+    "value": -0.12222222222222223,
+    "t0": 0.5888888888888889,
+    "t1": 0.7111111111111111,
+    "passes": false
+   },
+   "primary_wrong_spec_set": "mechanical",
+   "kill_line_b_unique_catches": {
+    "value": 0,
+    "ids": [],
+    "passes": false,
+    "all_wrong_specs_report_only": []
+   },
+   "kill_line_c_false_alarm_guard": {
+    "t0": 0.0,
+    "t1": 0.0,
+    "passes": true
+   },
+   "scenario_validity": {
+    "t0": 0.9444444444444444,
+    "t1": 0.7777777777777778,
+    "passes_t0": true,
+    "passes_t1": true
+   },
+   "kill_line_go": false,
+   "spec_validity": {
+    "value": 1.0,
+    "passes": true
+   },
+   "natural_faults": {
+    "value": 0.0,
+    "passes": false
+   }
+  },
+  "family2": {
+   "kill_line_a_miss_gap": {
+    "value": 0.04444444444444451,
+    "t0": 0.7777777777777778,
+    "t1": 0.7333333333333333,
+    "passes": false
+   },
+   "primary_wrong_spec_set": "mechanical",
+   "kill_line_b_unique_catches": {
+    "value": 3,
+    "ids": [
+     "case-104-mech-01",
+     "case-104-mech-02",
+     "case-104-mech-09"
+    ],
+    "passes": true,
+    "all_wrong_specs_report_only": [
+     "case-104-mech-01",
+     "case-104-mech-02",
+     "case-104-mech-09"
+    ]
+   },
+   "kill_line_c_false_alarm_guard": {
+    "t0": 0.0,
+    "t1": 0.0,
+    "passes": true
+   },
+   "scenario_validity": {
+    "t0": 0.5555555555555556,
+    "t1": 0.6666666666666666,
+    "passes_t0": true,
+    "passes_t1": true
+   },
+   "kill_line_go": false,
+   "spec_validity": {
+    "value": 0.8,
+    "passes": true
+   },
+   "natural_faults": {
+    "value": 0.08333333333333333,
+    "passes": false
+   }
+  },
+  "pooled": {
+   "kill_line_a_miss_gap": {
+    "value": -0.03888888888888886,
+    "t0": 0.6833333333333333,
+    "t1": 0.7222222222222222,
+    "passes": false
+   },
+   "primary_wrong_spec_set": "mechanical",
+   "kill_line_b_unique_catches": {
+    "value": 0,
+    "ids": [],
+    "passes": false,
+    "all_wrong_specs_report_only": []
+   },
+   "kill_line_c_false_alarm_guard": {
+    "t0": 0.0,
+    "t1": 0.0,
+    "passes": true
+   },
+   "scenario_validity": {
+    "t0": 0.75,
+    "t1": 0.7222222222222222,
+    "passes_t0": true,
+    "passes_t1": true
+   },
+   "kill_line_go": false,
+   "spec_validity": {
+    "value": 0.9,
+    "passes": true
+   },
+   "natural_faults": {
+    "value": 0.037037037037037035,
+    "passes": false
+   }
+  }
+ },
+ "positive_controls": true
+}

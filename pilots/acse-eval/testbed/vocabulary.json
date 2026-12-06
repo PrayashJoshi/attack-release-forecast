@@ -1,0 +1,1328 @@
+[
+ {
+  "id": "CKV_AWS_2",
+  "name": "Ensure ALB protocol is HTTPS",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::ElasticLoadBalancingV2::Listener"
+  ]
+ },
+ {
+  "id": "CKV_AWS_3",
+  "name": "Ensure all data stored in the EBS is securely encrypted",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::EC2::Volume"
+  ]
+ },
+ {
+  "id": "CKV_AWS_5",
+  "name": "Ensure all data stored in the Elasticsearch is securely encrypted at rest",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Elasticsearch::Domain"
+  ]
+ },
+ {
+  "id": "CKV_AWS_6",
+  "name": "Ensure all Elasticsearch has node-to-node encryption enabled",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Elasticsearch::Domain"
+  ]
+ },
+ {
+  "id": "CKV_AWS_7",
+  "name": "Ensure rotation for customer created CMKs is enabled",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::KMS::Key"
+  ]
+ },
+ {
+  "id": "CKV_AWS_8",
+  "name": "Ensure all data stored in the Launch configuration EBS is securely encrypted",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::AutoScaling::LaunchConfiguration"
+  ]
+ },
+ {
+  "id": "CKV_AWS_16",
+  "name": "Ensure all data stored in the RDS is securely encrypted at rest",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::RDS::DBInstance"
+  ]
+ },
+ {
+  "id": "CKV_AWS_17",
+  "name": "Ensure all data stored in RDS is not publicly accessible",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::RDS::DBInstance"
+  ]
+ },
+ {
+  "id": "CKV_AWS_18",
+  "name": "Ensure the S3 bucket has access logging enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::S3::Bucket"
+  ]
+ },
+ {
+  "id": "CKV_AWS_19",
+  "name": "Ensure the S3 bucket has server-side-encryption enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::S3::Bucket"
+  ]
+ },
+ {
+  "id": "CKV_AWS_20",
+  "name": "Ensure the S3 bucket does not allow READ permissions to everyone",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::S3::Bucket"
+  ]
+ },
+ {
+  "id": "CKV_AWS_21",
+  "name": "Ensure the S3 bucket has versioning enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::S3::Bucket"
+  ]
+ },
+ {
+  "id": "CKV_AWS_23",
+  "name": "Ensure every security groups rule has a description",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::EC2::SecurityGroup",
+   "AWS::EC2::SecurityGroupEgress",
+   "AWS::EC2::SecurityGroupIngress"
+  ]
+ },
+ {
+  "id": "CKV_AWS_24",
+  "name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::EC2::SecurityGroup",
+   "AWS::EC2::SecurityGroupIngress"
+  ]
+ },
+ {
+  "id": "CKV_AWS_25",
+  "name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::EC2::SecurityGroup",
+   "AWS::EC2::SecurityGroupIngress"
+  ]
+ },
+ {
+  "id": "CKV_AWS_26",
+  "name": "Ensure all data stored in the SNS topic is encrypted",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::SNS::Topic"
+  ]
+ },
+ {
+  "id": "CKV_AWS_27",
+  "name": "Ensure all data stored in the SQS queue is encrypted",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::SQS::Queue"
+  ]
+ },
+ {
+  "id": "CKV_AWS_29",
+  "name": "Ensure all data stored in the ElastiCache Replication Group is securely encrypted at rest",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::ElastiCache::ReplicationGroup"
+  ]
+ },
+ {
+  "id": "CKV_AWS_30",
+  "name": "Ensure all data stored in the ElastiCache Replication Group is securely encrypted at transit",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::ElastiCache::ReplicationGroup"
+  ]
+ },
+ {
+  "id": "CKV_AWS_31",
+  "name": "Ensure all data stored in the ElastiCache Replication Group is securely encrypted at transit and has auth token",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::ElastiCache::ReplicationGroup"
+  ]
+ },
+ {
+  "id": "CKV_AWS_32",
+  "name": "Ensure ECR policy is not set to public",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::ECR::Repository"
+  ]
+ },
+ {
+  "id": "CKV_AWS_33",
+  "name": "Ensure KMS key policy does not contain wildcard (*) principal",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::KMS::Key"
+  ]
+ },
+ {
+  "id": "CKV_AWS_34",
+  "name": "Ensure CloudFront Distribution ViewerProtocolPolicy is set to HTTPS",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::CloudFront::Distribution"
+  ]
+ },
+ {
+  "id": "CKV_AWS_35",
+  "name": "Ensure CloudTrail logs are encrypted at rest using KMS CMKs",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::CloudTrail::Trail"
+  ]
+ },
+ {
+  "id": "CKV_AWS_36",
+  "name": "Ensure CloudTrail log file validation is enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::CloudTrail::Trail"
+  ]
+ },
+ {
+  "id": "CKV_AWS_40",
+  "name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::IAM::Policy"
+  ]
+ },
+ {
+  "id": "CKV_AWS_42",
+  "name": "Ensure EFS is securely encrypted",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::EFS::FileSystem"
+  ]
+ },
+ {
+  "id": "CKV_AWS_43",
+  "name": "Ensure Kinesis Stream is securely encrypted",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Kinesis::Stream"
+  ]
+ },
+ {
+  "id": "CKV_AWS_44",
+  "name": "Ensure Neptune storage is securely encrypted",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Neptune::DBCluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_45",
+  "name": "Ensure no hard-coded secrets exist in Lambda environment",
+  "categories": [
+   "SECRETS"
+  ],
+  "resource_types": [
+   "AWS::Lambda::Function",
+   "AWS::Serverless::Function"
+  ]
+ },
+ {
+  "id": "CKV_AWS_46",
+  "name": "Ensure no hard-coded secrets exist in EC2 user data",
+  "categories": [
+   "SECRETS"
+  ],
+  "resource_types": [
+   "AWS::EC2::Instance"
+  ]
+ },
+ {
+  "id": "CKV_AWS_47",
+  "name": "Ensure DAX is encrypted at rest (default is unencrypted)",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::DAX::Cluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_51",
+  "name": "Ensure ECR Image Tags are immutable",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::ECR::Repository"
+  ]
+ },
+ {
+  "id": "CKV_AWS_53",
+  "name": "Ensure S3 bucket has block public ACLs enabled",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::S3::Bucket"
+  ]
+ },
+ {
+  "id": "CKV_AWS_54",
+  "name": "Ensure S3 bucket has block public policy enabled",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::S3::Bucket"
+  ]
+ },
+ {
+  "id": "CKV_AWS_55",
+  "name": "Ensure S3 bucket has ignore public ACLs enabled",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::S3::Bucket"
+  ]
+ },
+ {
+  "id": "CKV_AWS_56",
+  "name": "Ensure S3 bucket has RestrictPublicBuckets enabled",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::S3::Bucket"
+  ]
+ },
+ {
+  "id": "CKV_AWS_57",
+  "name": "Ensure the S3 bucket does not allow WRITE permissions to everyone",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::S3::Bucket"
+  ]
+ },
+ {
+  "id": "CKV_AWS_58",
+  "name": "Ensure EKS Cluster has Secrets Encryption Enabled",
+  "categories": [
+   "KUBERNETES"
+  ],
+  "resource_types": [
+   "AWS::EKS::Cluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_59",
+  "name": "Ensure there is no open access to back-end resources through API",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::ApiGateway::Method"
+  ]
+ },
+ {
+  "id": "CKV_AWS_60",
+  "name": "Ensure IAM role allows only specific services or principals to assume it",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::IAM::Role"
+  ]
+ },
+ {
+  "id": "CKV_AWS_61",
+  "name": "Ensure AWS IAM policy does not allow assume role permission across all services",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::IAM::Role"
+  ]
+ },
+ {
+  "id": "CKV_AWS_62",
+  "name": "Ensure no IAM policies that allow full \"*-*\" administrative privileges are not created",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::IAM::Group",
+   "AWS::IAM::Policy",
+   "AWS::IAM::Role",
+   "AWS::IAM::User"
+  ]
+ },
+ {
+  "id": "CKV_AWS_63",
+  "name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::IAM::Group",
+   "AWS::IAM::Policy",
+   "AWS::IAM::Role",
+   "AWS::IAM::User"
+  ]
+ },
+ {
+  "id": "CKV_AWS_64",
+  "name": "Ensure all data stored in the Redshift cluster is securely encrypted at rest",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Redshift::Cluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_65",
+  "name": "Ensure container insights are enabled on ECS cluster",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::ECS::Cluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_66",
+  "name": "Ensure that CloudWatch Log Group specifies retention days",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::Logs::LogGroup"
+  ]
+ },
+ {
+  "id": "CKV_AWS_67",
+  "name": "Ensure CloudTrail is enabled in all Regions",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::CloudTrail::Trail"
+  ]
+ },
+ {
+  "id": "CKV_AWS_68",
+  "name": "CloudFront Distribution should have WAF enabled",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::CloudFront::Distribution"
+  ]
+ },
+ {
+  "id": "CKV_AWS_69",
+  "name": "Ensure Amazon MQ Broker should not have public access",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::AmazonMQ::Broker"
+  ]
+ },
+ {
+  "id": "CKV_AWS_71",
+  "name": "Ensure Redshift Cluster logging is enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::Redshift::Cluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_73",
+  "name": "Ensure API Gateway has X-Ray Tracing enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::ApiGateway::Stage",
+   "AWS::Serverless::Api"
+  ]
+ },
+ {
+  "id": "CKV_AWS_74",
+  "name": "Ensure DocumentDB is encrypted at rest (default is unencrypted)",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::DocDB::DBCluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_76",
+  "name": "Ensure API Gateway has Access Logging enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::ApiGateway::Stage",
+   "AWS::Serverless::Api"
+  ]
+ },
+ {
+  "id": "CKV_AWS_78",
+  "name": "Ensure that CodeBuild Project encryption is not disabled",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::CodeBuild::Project"
+  ]
+ },
+ {
+  "id": "CKV_AWS_79",
+  "name": "Ensure Instance Metadata Service Version 1 is not enabled",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::EC2::LaunchTemplate"
+  ]
+ },
+ {
+  "id": "CKV_AWS_80",
+  "name": "Ensure MSK Cluster logging is enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::MSK::Cluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_81",
+  "name": "Ensure MSK Cluster encryption in rest and transit is enabled",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::MSK::Cluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_82",
+  "name": "Ensure Athena Workgroup should enforce configuration to prevent client disabling encryption",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::Athena::WorkGroup"
+  ]
+ },
+ {
+  "id": "CKV_AWS_83",
+  "name": "Ensure Elasticsearch Domain enforces HTTPS",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Elasticsearch::Domain"
+  ]
+ },
+ {
+  "id": "CKV_AWS_84",
+  "name": "Ensure Elasticsearch Domain Logging is enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::Elasticsearch::Domain",
+   "AWS::OpenSearchService::Domain"
+  ]
+ },
+ {
+  "id": "CKV_AWS_85",
+  "name": "Ensure DocumentDB Logging is enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::DocDB::DBCluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_86",
+  "name": "Ensure CloudFront Distribution has Access Logging enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::CloudFront::Distribution"
+  ]
+ },
+ {
+  "id": "CKV_AWS_87",
+  "name": "Redshift cluster should not be publicly accessible",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::Redshift::Cluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_88",
+  "name": "EC2 instance should not have public IP.",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::EC2::Instance",
+   "AWS::EC2::LaunchTemplate"
+  ]
+ },
+ {
+  "id": "CKV_AWS_89",
+  "name": "DMS replication instance should not be publicly accessible",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::DMS::ReplicationInstance"
+  ]
+ },
+ {
+  "id": "CKV_AWS_90",
+  "name": "Ensure DocumentDB TLS is not disabled",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::DocDB::DBClusterParameterGroup"
+  ]
+ },
+ {
+  "id": "CKV_AWS_91",
+  "name": "Ensure the ELBv2 (Application/Network) has access logging enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::ElasticLoadBalancingV2::LoadBalancer"
+  ]
+ },
+ {
+  "id": "CKV_AWS_92",
+  "name": "Ensure the ELB has access logging enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::ElasticLoadBalancing::LoadBalancer"
+  ]
+ },
+ {
+  "id": "CKV_AWS_94",
+  "name": "Ensure Glue Data Catalog Encryption is enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::Glue::DataCatalogEncryptionSettings"
+  ]
+ },
+ {
+  "id": "CKV_AWS_95",
+  "name": "Ensure API Gateway V2 has Access Logging enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::ApiGatewayV2::Stage",
+   "AWS::Serverless::HttpApi"
+  ]
+ },
+ {
+  "id": "CKV_AWS_96",
+  "name": "Ensure all data stored in Aurora is securely encrypted at rest",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::RDS::DBCluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_97",
+  "name": "Ensure Encryption in transit is enabled for EFS volumes in ECS Task definitions",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::ECS::TaskDefinition"
+  ]
+ },
+ {
+  "id": "CKV_AWS_99",
+  "name": "Ensure Glue Security Configuration Encryption is enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::Glue::SecurityConfiguration"
+  ]
+ },
+ {
+  "id": "CKV_AWS_100",
+  "name": "Ensure AWS EKS node group does not have implicit SSH access from 0.0.0.0/0",
+  "categories": [
+   "KUBERNETES"
+  ],
+  "resource_types": [
+   "AWS::EKS::Nodegroup"
+  ]
+ },
+ {
+  "id": "CKV_AWS_101",
+  "name": "Ensure Neptune logging is enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::Neptune::DBCluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_103",
+  "name": "Ensure that Load Balancer Listener is using at least TLS v1.2",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::ElasticLoadBalancingV2::Listener"
+  ]
+ },
+ {
+  "id": "CKV_AWS_104",
+  "name": "Ensure DocumentDB has audit logs enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::DocDB::DBClusterParameterGroup"
+  ]
+ },
+ {
+  "id": "CKV_AWS_105",
+  "name": "Ensure Redshift uses SSL",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Redshift::ClusterParameterGroup"
+  ]
+ },
+ {
+  "id": "CKV_AWS_107",
+  "name": "Ensure IAM policies does not allow credentials exposure",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::IAM::Group",
+   "AWS::IAM::ManagedPolicy",
+   "AWS::IAM::Policy",
+   "AWS::IAM::Role",
+   "AWS::IAM::User"
+  ]
+ },
+ {
+  "id": "CKV_AWS_108",
+  "name": "Ensure IAM policies does not allow data exfiltration",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::IAM::Group",
+   "AWS::IAM::ManagedPolicy",
+   "AWS::IAM::Policy",
+   "AWS::IAM::Role",
+   "AWS::IAM::User"
+  ]
+ },
+ {
+  "id": "CKV_AWS_109",
+  "name": "Ensure IAM policies does not allow permissions management without constraints",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::IAM::Group",
+   "AWS::IAM::ManagedPolicy",
+   "AWS::IAM::Policy",
+   "AWS::IAM::Role",
+   "AWS::IAM::User"
+  ]
+ },
+ {
+  "id": "CKV_AWS_110",
+  "name": "Ensure IAM policies does not allow privilege escalation",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::IAM::Group",
+   "AWS::IAM::ManagedPolicy",
+   "AWS::IAM::Policy",
+   "AWS::IAM::Role",
+   "AWS::IAM::User"
+  ]
+ },
+ {
+  "id": "CKV_AWS_111",
+  "name": "Ensure IAM policies does not allow write access without constraints",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::IAM::Group",
+   "AWS::IAM::ManagedPolicy",
+   "AWS::IAM::Policy",
+   "AWS::IAM::Role",
+   "AWS::IAM::User"
+  ]
+ },
+ {
+  "id": "CKV_AWS_115",
+  "name": "Ensure that AWS Lambda function is configured for function-level concurrent execution limit",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::Lambda::Function",
+   "AWS::Serverless::Function"
+  ]
+ },
+ {
+  "id": "CKV_AWS_116",
+  "name": "Ensure that AWS Lambda function is configured for a Dead Letter Queue(DLQ)",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::Lambda::Function",
+   "AWS::Serverless::Function"
+  ]
+ },
+ {
+  "id": "CKV_AWS_117",
+  "name": "Ensure that AWS Lambda function is configured inside a VPC",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::Lambda::Function",
+   "AWS::Serverless::Function"
+  ]
+ },
+ {
+  "id": "CKV_AWS_118",
+  "name": "Ensure that enhanced monitoring is enabled for Amazon RDS instances",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::RDS::DBInstance"
+  ]
+ },
+ {
+  "id": "CKV_AWS_119",
+  "name": "Ensure DynamoDB Tables are encrypted using a KMS Customer Managed CMK",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::DynamoDB::Table"
+  ]
+ },
+ {
+  "id": "CKV_AWS_123",
+  "name": "Ensure that VPC Endpoint Service is configured for Manual Acceptance",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::EC2::VPCEndpointService"
+  ]
+ },
+ {
+  "id": "CKV_AWS_131",
+  "name": "Ensure that ALB drops HTTP headers",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::ElasticLoadBalancingV2::LoadBalancer"
+  ]
+ },
+ {
+  "id": "CKV_AWS_136",
+  "name": "Ensure that ECR repositories are encrypted using KMS",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::ECR::Repository"
+  ]
+ },
+ {
+  "id": "CKV_AWS_149",
+  "name": "Ensure that Secrets Manager secret is encrypted using KMS CMK",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::SecretsManager::Secret"
+  ]
+ },
+ {
+  "id": "CKV_AWS_154",
+  "name": "Ensure Redshift is not deployed outside of a VPC",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::Redshift::Cluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_155",
+  "name": "Ensure that Workspace user volumes are encrypted",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::WorkSpaces::Workspace"
+  ]
+ },
+ {
+  "id": "CKV_AWS_156",
+  "name": "Ensure that Workspace root volumes are encrypted",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::WorkSpaces::Workspace"
+  ]
+ },
+ {
+  "id": "CKV_AWS_157",
+  "name": "Ensure that RDS instances have Multi-AZ enabled",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::RDS::DBInstance"
+  ]
+ },
+ {
+  "id": "CKV_AWS_158",
+  "name": "Ensure that CloudWatch Log Group is encrypted by KMS",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Logs::LogGroup"
+  ]
+ },
+ {
+  "id": "CKV_AWS_160",
+  "name": "Ensure that Timestream database is encrypted with KMS CMK",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Timestream::Database"
+  ]
+ },
+ {
+  "id": "CKV_AWS_161",
+  "name": "Ensure RDS database has IAM authentication enabled",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::RDS::DBInstance"
+  ]
+ },
+ {
+  "id": "CKV_AWS_162",
+  "name": "Ensure RDS cluster has IAM authentication enabled",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::RDS::DBCluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_163",
+  "name": "Ensure ECR image scanning on push is enabled",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::ECR::Repository"
+  ]
+ },
+ {
+  "id": "CKV_AWS_164",
+  "name": "Ensure Transfer Server is not exposed publicly.",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::Transfer::Server"
+  ]
+ },
+ {
+  "id": "CKV_AWS_166",
+  "name": "Ensure Backup Vault is encrypted at rest using KMS CMK",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::Backup::BackupVault"
+  ]
+ },
+ {
+  "id": "CKV_AWS_170",
+  "name": "Ensure QLDB ledger permissions mode is set to STANDARD",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::QLDB::Ledger"
+  ]
+ },
+ {
+  "id": "CKV_AWS_172",
+  "name": "Ensure QLDB ledger has deletion protection enabled",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::QLDB::Ledger"
+  ]
+ },
+ {
+  "id": "CKV_AWS_173",
+  "name": "Check encryption settings for Lambda environment variable",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Lambda::Function",
+   "AWS::Serverless::Function"
+  ]
+ },
+ {
+  "id": "CKV_AWS_174",
+  "name": "Verify CloudFront Distribution Viewer Certificate is using TLS v1.2 or higher",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::CloudFront::Distribution"
+  ]
+ },
+ {
+  "id": "CKV_AWS_187",
+  "name": "Ensure Sagemaker domain and notebook instance are encrypted by KMS using a customer managed Key (CMK)",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::SageMaker::Domain",
+   "AWS::SageMaker::NotebookInstance"
+  ]
+ },
+ {
+  "id": "CKV_AWS_192",
+  "name": "Ensure WAF prevents message lookup in Log4j2. See CVE-2021-44228 aka log4jshell",
+  "categories": [
+   "APPLICATION_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::WAFv2::WebACL"
+  ]
+ },
+ {
+  "id": "CKV_AWS_193",
+  "name": "Ensure AppSync has Logging enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::AppSync::GraphQLApi"
+  ]
+ },
+ {
+  "id": "CKV_AWS_194",
+  "name": "Ensure AppSync has Field-Level logs enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::AppSync::GraphQLApi"
+  ]
+ },
+ {
+  "id": "CKV_AWS_195",
+  "name": "Ensure Glue component has a security configuration associated",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Glue::Crawler",
+   "AWS::Glue::DevEndpoint",
+   "AWS::Glue::Job"
+  ]
+ },
+ {
+  "id": "CKV_AWS_197",
+  "name": "Ensure MQ Broker Audit logging is enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::AmazonMQ::Broker"
+  ]
+ },
+ {
+  "id": "CKV_AWS_258",
+  "name": "Ensure that Lambda function URLs AuthType is not None",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::Lambda::Url"
+  ]
+ },
+ {
+  "id": "CKV_AWS_260",
+  "name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::EC2::SecurityGroup",
+   "AWS::EC2::SecurityGroupIngress"
+  ]
+ },
+ {
+  "id": "CKV_AWS_291",
+  "name": "Ensure MSK nodes are private",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::MSK::Cluster"
+  ]
+ },
+ {
+  "id": "CKV_AWS_317",
+  "name": "Ensure Elasticsearch Domain Audit Logging is enabled",
+  "categories": [
+   "LOGGING"
+  ],
+  "resource_types": [
+   "AWS::Elasticsearch::Domain",
+   "AWS::OpenSearchService::Domain"
+  ]
+ },
+ {
+  "id": "CKV_AWS_363",
+  "name": "Ensure Lambda Runtime is not deprecated",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::Lambda::Function",
+   "AWS::Serverless::Function"
+  ]
+ },
+ {
+  "id": "CKV_AWS_364",
+  "name": "Ensure that AWS Lambda function permissions delegated to AWS services are limited by SourceArn or SourceAccount",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::Lambda::Permission"
+  ]
+ },
+ {
+  "id": "CKV_AWS_366",
+  "name": "Ensure AWS Cognito identity pool does not allow unauthenticated guest access",
+  "categories": [
+   "IAM"
+  ],
+  "resource_types": [
+   "AWS::Cognito::IdentityPool"
+  ]
+ },
+ {
+  "id": "CKV_AWS_367",
+  "name": "Ensure Amazon Sagemaker Data Quality Job uses KMS to encrypt model artifacts",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::SageMaker::DataQualityJobDefinition"
+  ]
+ },
+ {
+  "id": "CKV_AWS_368",
+  "name": "Ensure Amazon Sagemaker Data Quality Job uses KMS to encrypt data on attached storage volume",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::SageMaker::DataQualityJobDefinition"
+  ]
+ },
+ {
+  "id": "CKV_AWS_369",
+  "name": "Ensure Amazon Sagemaker Data Quality Job encrypts all communications between instances used for monitoring jobs",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::SageMaker::DataQualityJobDefinition"
+  ]
+ },
+ {
+  "id": "CKV_AWS_370",
+  "name": "Ensure Amazon SageMaker model uses network isolation",
+  "categories": [
+   "NETWORKING"
+  ],
+  "resource_types": [
+   "AWS::SageMaker::Model"
+  ]
+ },
+ {
+  "id": "CKV_AWS_371",
+  "name": "Ensure Amazon SageMaker Notebook Instance only allows for IMDSv2",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::SageMaker::NotebookInstance"
+  ]
+ },
+ {
+  "id": "CKV_AWS_373",
+  "name": "Ensure Bedrock Agent is encrypted with a CMK",
+  "categories": [
+   "ENCRYPTION"
+  ],
+  "resource_types": [
+   "AWS::Bedrock::Agent"
+  ]
+ },
+ {
+  "id": "CKV_AWS_384",
+  "name": "Ensure no hard-coded secrets exist in Parameter Store values",
+  "categories": [
+   "GENERAL_SECURITY"
+  ],
+  "resource_types": [
+   "AWS::SSM::Parameter"
+  ]
+ }
+]

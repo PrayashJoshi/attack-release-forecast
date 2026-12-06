@@ -1,0 +1,275 @@
+{
+ "scenario": "aws-vdi-architecture",
+ "n_resources": 41,
+ "resources": [
+  {
+   "id": "DirectoryServiceSg0F1D6FF2",
+   "type": "AWS::EC2::SecurityGroup",
+   "cdk_path": "VdiSolutionStack-prod/DirectoryServiceSg/Resource",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "DirectoryServiceSgfromVdiSolutionStackprodVdiWorkloadSg8F13AF3938946676751",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "VdiSolutionStack-prod/DirectoryServiceSg/from VdiSolutionStackprodVdiWorkloadSg8F13AF39:389",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "DirectoryServiceSgfromVdiSolutionStackprodVdiWorkloadSg8F13AF39445396E790D",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "VdiSolutionStack-prod/DirectoryServiceSg/from VdiSolutionStackprodVdiWorkloadSg8F13AF39:445",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "DirectoryServiceSgfromVdiSolutionStackprodVdiWorkloadSg8F13AF395312C0B894",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "VdiSolutionStack-prod/DirectoryServiceSg/from VdiSolutionStackprodVdiWorkloadSg8F13AF39:53",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "DirectoryServiceSgfromVdiSolutionStackprodVdiWorkloadSg8F13AF39881E881D89",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "VdiSolutionStack-prod/DirectoryServiceSg/from VdiSolutionStackprodVdiWorkloadSg8F13AF39:88",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "DirectoryServiceSgfromVdiSolutionStackprodVdiWorkloadSg8F13AF39UDP38946FF70BA",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "VdiSolutionStack-prod/DirectoryServiceSg/from VdiSolutionStackprodVdiWorkloadSg8F13AF39:UDP 389",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "DirectoryServiceSgfromVdiSolutionStackprodVdiWorkloadSg8F13AF39UDP5358E052DF",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "VdiSolutionStack-prod/DirectoryServiceSg/from VdiSolutionStackprodVdiWorkloadSg8F13AF39:UDP 53",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "DirectoryServiceSgfromVdiSolutionStackprodVdiWorkloadSg8F13AF39UDP8887D6C4A2",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "VdiSolutionStack-prod/DirectoryServiceSg/from VdiSolutionStackprodVdiWorkloadSg8F13AF39:UDP 88",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "ExampleWorkspace",
+   "type": "AWS::WorkSpaces::Workspace",
+   "cdk_path": "VdiSolutionStack-prod/ExampleWorkspace",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "FSxWindows",
+   "type": "AWS::FSx::FileSystem",
+   "cdk_path": "VdiSolutionStack-prod/FSxWindows",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "FsxSecurityGroup94E8AC1C",
+   "type": "AWS::EC2::SecurityGroup",
+   "cdk_path": "VdiSolutionStack-prod/FsxSecurityGroup/Resource",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "FsxSecurityGroupfromVdiSolutionStackprodVdiWorkloadSg8F13AF39445DCA2229A",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "VdiSolutionStack-prod/FsxSecurityGroup/from VdiSolutionStackprodVdiWorkloadSg8F13AF39:445",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "ManagedAD",
+   "type": "AWS::DirectoryService::MicrosoftAD",
+   "cdk_path": "VdiSolutionStack-prod/ManagedAD",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpc28F423EF",
+   "type": "AWS::EC2::VPC",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/Resource",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcIGW8410E602",
+   "type": "AWS::EC2::InternetGateway",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/IGW",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateDirectorySubnet1RouteTableAssociation2EFA8D41",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateDirectorySubnet1/RouteTableAssociation",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateDirectorySubnet1RouteTableBC47F336",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateDirectorySubnet1/RouteTable",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateDirectorySubnet1Subnet09B264D0",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateDirectorySubnet1/Subnet",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateDirectorySubnet2RouteTableAssociation1E92037F",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateDirectorySubnet2/RouteTableAssociation",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateDirectorySubnet2RouteTableBB66FF26",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateDirectorySubnet2/RouteTable",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateDirectorySubnet2Subnet8EBE49D6",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateDirectorySubnet2/Subnet",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateWorkloadSubnet1DefaultRoute3A95B7EF",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateWorkloadSubnet1/DefaultRoute",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateWorkloadSubnet1RouteTableAC7DEA3A",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateWorkloadSubnet1/RouteTable",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateWorkloadSubnet1RouteTableAssociation211C3F00",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateWorkloadSubnet1/RouteTableAssociation",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateWorkloadSubnet1Subnet5CDBF1E5",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateWorkloadSubnet1/Subnet",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateWorkloadSubnet2DefaultRoute7EB3F917",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateWorkloadSubnet2/DefaultRoute",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateWorkloadSubnet2RouteTable70DAE19D",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateWorkloadSubnet2/RouteTable",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateWorkloadSubnet2RouteTableAssociationD378C4E4",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateWorkloadSubnet2/RouteTableAssociation",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPrivateWorkloadSubnet2Subnet4FCEB8D1",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PrivateWorkloadSubnet2/Subnet",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPublicSubnet1DefaultRouteB2382859",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PublicSubnet1/DefaultRoute",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPublicSubnet1EIP69E312CB",
+   "type": "AWS::EC2::EIP",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PublicSubnet1/EIP",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPublicSubnet1NATGateway479DFE88",
+   "type": "AWS::EC2::NatGateway",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PublicSubnet1/NATGateway",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPublicSubnet1RouteTableAssociationD81B3AE2",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PublicSubnet1/RouteTableAssociation",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPublicSubnet1RouteTableDA6F53BA",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PublicSubnet1/RouteTable",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPublicSubnet1SubnetC23B60EA",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PublicSubnet1/Subnet",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPublicSubnet2DefaultRoute2C2D1507",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PublicSubnet2/DefaultRoute",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPublicSubnet2RouteTableAssociationBCC89774",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PublicSubnet2/RouteTableAssociation",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPublicSubnet2RouteTableD7C4D977",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PublicSubnet2/RouteTable",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcPublicSubnet2SubnetD0D768D5",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/PublicSubnet2/Subnet",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiVpcVPCGW7D8176A4",
+   "type": "AWS::EC2::VPCGatewayAttachment",
+   "cdk_path": "VdiSolutionStack-prod/VdiVpc/VPCGW",
+   "stack": "VdiSolutionStack-prod"
+  },
+  {
+   "id": "VdiWorkloadSg6B060178",
+   "type": "AWS::EC2::SecurityGroup",
+   "cdk_path": "VdiSolutionStack-prod/VdiWorkloadSg/Resource",
+   "stack": "VdiSolutionStack-prod"
+  }
+ ],
+ "answer_key": [
+  {
+   "resource": "ExampleWorkspace",
+   "check": "CKV_AWS_155"
+  },
+  {
+   "resource": "ExampleWorkspace",
+   "check": "CKV_AWS_156"
+  },
+  {
+   "resource": "VdiWorkloadSg6B060178",
+   "check": "CKV_AWS_24"
+  },
+  {
+   "resource": "VdiWorkloadSg6B060178",
+   "check": "CKV_AWS_25"
+  },
+  {
+   "resource": "VdiWorkloadSg6B060178",
+   "check": "CKV_AWS_260"
+  }
+ ],
+ "n_applicable": 46
+}

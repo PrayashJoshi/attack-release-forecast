@@ -1,0 +1,23 @@
+{
+ "scenario": "automated-security-response",
+ "patches": [
+  {
+   "file": "cdk.json",
+   "old": "\"adminAccountId\": \"YOUR_ADMIN_ACCOUNT_ID\"",
+   "new": "\"adminAccountId\": \"123456789012\"",
+   "reason": "placeholder context value"
+  },
+  {
+   "file": "cdk.json",
+   "old": "\"memberAccountId\": \"YOUR_MEMBER_ACCOUNT_ID_OR_PATTERN\"",
+   "new": "\"memberAccountId\": \"210987654321\"",
+   "reason": "placeholder context value"
+  },
+  {
+   "file": "cdk.json",
+   "old": "\"primaryRegion\": \"YOUR_PRIMARY_REGION\"",
+   "new": "\"primaryRegion\": \"us-east-1\"",
+   "reason": "placeholder context value"
+  }
+ ]
+}

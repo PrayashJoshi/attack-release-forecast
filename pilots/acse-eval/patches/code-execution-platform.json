@@ -1,0 +1,35 @@
+{
+ "scenario": "code-execution-platform",
+ "patches": [
+  {
+   "file": "cdk.json",
+   "old": "\"codeBucketName\": \"code-execution-platform-code-bucket-${AWS::AccountId}-${AWS::Region}\"",
+   "new": "\"codeBucketName\": \"code-execution-platform-code-bucket-123456789012-us-east-1\"",
+   "reason": "CloudFormation pseudo-parameter written as a literal bucket name"
+  },
+  {
+   "file": "cdk.json",
+   "old": "\"resultsBucketName\": \"code-execution-platform-results-bucket-${AWS::AccountId}-${AWS::Region}\"",
+   "new": "\"resultsBucketName\": \"code-execution-platform-results-bucket-123456789012-us-east-1\"",
+   "reason": "CloudFormation pseudo-parameter written as a literal bucket name"
+  },
+  {
+   "file": "cdk.ts",
+   "old": "this.node.tryGetContext('tags')['Project']",
+   "new": "(this.node.tryGetContext('tags') || {})['Project']",
+   "reason": "tags block sits outside cdk.json's context; tags only"
+  },
+  {
+   "file": "cdk.ts",
+   "old": "this.node.tryGetContext('tags')['Environment']",
+   "new": "(this.node.tryGetContext('tags') || {})['Environment']",
+   "reason": "tags block sits outside cdk.json's context; tags only"
+  },
+  {
+   "file": "cdk.ts",
+   "old": "this.node.tryGetContext('tags')['CostCenter']",
+   "new": "(this.node.tryGetContext('tags') || {})['CostCenter']",
+   "reason": "tags block sits outside cdk.json's context; tags only"
+  }
+ ]
+}

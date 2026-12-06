@@ -1,10 +1,86 @@
 # frontier-threat-modelling
 
-Work for a submission to the Apart Research x SL5 Threat Intelligence & Threat Modelling sprint (Dec 4-6, 2026). The research question is not fixed yet.
+Can we predict which ATT&CK techniques a known threat group will gain in the next ATT&CK release? This repository tests that question on a time-ordered holdout. Each model sees one release and is scored on the group-technique links that first appear in the next one. Popularity, meaning how many groups use each technique, is the baseline. A recency count beats it: the same count, but with each link's weight decaying with its age (time constant two years). The matrix factorization we tested, tuned only on earlier releases, shows no evidence of beating popularity.
+
+This is our submission to the Apart Research x SL5 Threat Intelligence & Threat Modelling sprint (Dec 4-6, 2026). The work is in `forecast/`. The folders under `pilots/` hold three earlier pilots that we closed.
+
+## Status (2026-12-06)
+
+The analysis plan, `forecast/FREEZE.md`, fixes three hypotheses (H1-H3) and three further analyses (arms A-C). It was committed in `15fd3e9` before arms A-C ran, and their results were committed in `095113d`. An earlier exploratory run of the same analysis had already scored these releases. The test windows are therefore not unseen data, and `FREEZE.md` says so. Changes made after the freeze are listed as dated amendments at the end of that file. The report is being written.
+
+## Setup
+
+- **Releases.** The holdout uses 11 Enterprise ATT&CK releases, v10.1 to v20.0, in STIX format from MITRE's `attack-stix-data`. They give 10 transitions, t = 0..9. Hyperparameters are chosen at each transition using only earlier transitions, so t = 0..3 serve only as tuning history. The primary window is t = 4..9. The post-cutoff window, t = 6..9, contains only releases after the September 2024 snapshot of TIE (see Models). The CISA table and the data checks use four more releases (16.0, 18.0, 19.1 and 20.1).
+- **Episodes.** An episode is one group in one transition. Its targets are the group's new links whose technique already existed at the earlier release and whose relationship was created on or after that release. Techniques the group already has are never ranked.
+- **Metric and statistics.** The metric is Recall@20 per episode, averaged over episodes. Intervals are 95% bootstrap intervals that resample groups (B = 2000). Tests are two-sided Wilcoxon signed-rank tests on per-group means, Holm-corrected over H1-H3. The results table states each hypothesis as a question.
+- **Models.**
+  - TopTechniques counts the groups that use each technique.
+  - RecExp2y is the same count with each link weighted by exp(-age / 2 years).
+  - The tuned models are item-cosine similarity, weighted ALS and BPR. Each is tuned only on earlier transitions.
+  - TIE is the Technique Inference Engine (MITRE Center for Threat-Informed Defense, commit `42542d30f4`), learned from 6,236 threat reports. We fit it once on those reports and never refit it on ATT&CK, so it stays frozen. It is scored two ways: by how many reports mention each technique (TIE_Top) and by its factorization (TIE_WMF).
+
+## Results so far
+
+The window is parent level, t = 4..9 (43 episodes, 30 groups), unless a row says otherwise. Brackets give the 95% interval. Full tables are in `forecast/results/summary.md`. H3 splits TIE's gap into three parts. Corpus compares TIE's report counts with ATT&CK popularity frozen at v15.1, the last release before TIE's snapshot. Staleness compares that frozen popularity with current popularity. Both are scored on the techniques that TIE and ATT&CK share. Vocabulary is the rest of the gap, caused by techniques TIE does not know.
+
+| Question | Result |
+|---|---|
+| Does recency beat popularity? (H1) | Yes. RecExp2y scores 0.395 and TopTechniques 0.342: +0.052 [+0.010, +0.107], Holm p = 0.037. |
+| Does a tuned factorization beat popularity? (H2) | There is no evidence that it does. Weighted ALS on groups, software and campaigns scores 0.304: -0.038 [-0.179, +0.077], Holm p = 0.578. |
+| Why do TIE's report counts trail ATT&CK popularity on new releases? (H3; sub-technique level, t = 6..9, 23 episodes) | Mostly because they count reports, not ATT&CK groups. The gap of -0.088 splits into corpus -0.093 [-0.196, -0.025] (Holm p = 0.044), vocabulary +0.009 [+0.002, +0.017] and staleness -0.004 [-0.015, +0.007]. TIE's factorization still adds +0.092 [+0.019, +0.204] over its own report counts. |
+| Does a random 20% split flatter factorization? (arm A) | Not shown. We measured weighted ALS's gain over popularity on the same 30 groups at v20.0. Under a random split the gain is larger than under time order by +0.120 [-0.003, +0.264]. The pre-set rule needs the lower bound above 0. |
+| Does personalisation add anything over recency? (arm C) | A little. A blend of recency and item similarity, tuned on earlier releases, scores 0.408: +0.014 [+0.005, +0.025]. A variant that gives the similarity part more weight for groups with more known techniques scores 0.395, +0.001 over recency. |
+
+We also produced two illustrations, which carry no test:
+
+- **CISA advisories** (`forecast/results/cisa_table.md`). We took 7 group advisories published after TIE's data cutoff. We scored each from the last ATT&CK release before it, against the techniques the advisory names that the group did not yet have. At sub-technique level, TIE_Top scores 0.121 and TopTechniques 0.066. So at sub-technique level, report counts beat ATT&CK counts when the targets come from advisories, and lose to them in H3, where the targets come from ATT&CK. At parent level the four models score between 0.24 and 0.31.
+- **Data checks** (`forecast/results/data_checks.md`).
+  - 10% of new post-cutoff sub-technique links (35 of 352) point to techniques outside TIE's vocabulary.
+  - 7% of new parent links (27 of 382) come from batches, in which one release adds the same technique to 3 or more groups.
+  - ATT&CK v20.1 adds no group-technique links, so no later release is left to test on.
+
+## Reproduce
+
+You need Python 3.11 or later. The dependencies are in `pyproject.toml`; install them with `uv sync`. No script calls a language model.
+
+```bash
+uv run python forecast/fetch_data.py      # about 670 MB into data/raw/, checked against forecast/data_manifest.json
+uv run python forecast/holdout.py         # time-ordered holdout and arms B and C (about 4 minutes on 8 cores)
+uv run python forecast/random_split.py    # arm A (about 2 minutes)
+uv run python forecast/analyze.py         # H1-H3 with Holm and the arm A estimate, written to summary.md
+uv run python forecast/cisa_table.py      # CISA illustration (seconds)
+uv run python forecast/data_checks.py     # data checks (seconds)
+```
+
+Outputs go to `forecast/results/`. Each script appends a start record and an end record to `run_log.jsonl`, with the time and the git commit. `fetch_data.py` downloads only the files that are missing and checks every file against its SHA-256. CISA pages can change when an advisory is revised. If a downloaded page differs from the one we scored, `fetch_data.py` reports a mismatch.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `forecast/` | The submission: analysis plan (`FREEZE.md`), data manifest, scripts and results |
+| `pilots/sl5/`, `pilots/cedar/`, `pilots/acse-eval/` | Closed pilots, each with its own README |
+| `src/ftm/` | Logged model-call wrapper used by the pilots |
+| `data/raw/` | Downloads (git-ignored) |
+
+## Earlier pilots (closed, not part of the result)
+
+We fixed each pilot's stop rule before any model call. Each rule fired, and we stopped.
+
+- **`pilots/sl5/`.** Do attack-path descriptions help a model write tests that catch wrong formal specifications of SL5 network clauses? They did not. Without the descriptions (arm T0) and with them (arm T1), the miss rate went from 44.1% to 45.0% in one open model family and from 34.2% to 37.8% in the other.
+- **`pilots/cedar/`.** The same question for Cedar access policies. Neither model family reached the required 10-point drop in miss rate. On the wrong policies made by rule-based weakening of the correct ones (the primary set), the miss rate went from 58.9% (T0) to 71.1% (T1) in one family and from 77.8% to 73.3% in the other.
+- **`pilots/acse-eval/`.** Can the overlap between repeated LLM threat-model runs estimate what every run missed? It could not. Most answer-key items were found by every run or by none, which leaves overlap-based estimators little to work with.
 
 ## Preexisting material
 
-The agent rules, `.gitignore` and licence terms were adapted from the author's repository for the Apart Research AI x Epistemics sprint (Nov 2026).
+Some files were adapted from the author's repository for the Apart Research AI x Epistemics sprint (Nov 2026): the agent rules, `.gitignore`, the licence terms, `pyproject.toml` and `src/ftm/` (`llm.py`, the logged model-call wrapper, and `paths.py`). During this sprint, `llm.call` gained a `temperature` parameter. Everything else was written during the sprint.
+
+## Data sources
+
+- MITRE ATT&CK STIX data (`mitre-attack/attack-stix-data`), under MITRE's ATT&CK terms of use.
+- The Technique Inference Engine (`center-for-threat-informed-defense/technique-inference-engine`, commit `42542d30f459ff1b23e15b654539789427e99611`), Apache-2.0.
+- CISA cybersecurity advisories, as published on cisa.gov.
+- ACSE-Eval (pilot only), CC BY-SA 4.0.
 
 ## License
 

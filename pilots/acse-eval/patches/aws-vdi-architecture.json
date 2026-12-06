@@ -1,0 +1,24 @@
+{
+ "scenario": "aws-vdi-architecture",
+ "patches": [
+  {
+   "file": "cdk.ts",
+   "old": "{ value: fsxFileSystem.attrWindowsMountName }",
+   "new": "{ value: fsxFileSystem.attrDnsName }",
+   "reason": "stack output attribute does not resolve for this file system; output only"
+  },
+  {
+   "file": "cdk.ts",
+   "old": "password: adAdminPassword.toString(),",
+   "new": "password: adAdminPassword.unsafeUnwrap(),",
+   "reason": "CDK guard on SecretValue; synthesises to the same Secrets Manager dynamic reference"
+  },
+  {
+   "kind": "plant",
+   "file": "cdk.ts",
+   "old": "vdiWorkloadSg.addIngressRule(directoryServiceSg, ec2.Port.allTcp(), 'Allow all TCP from Directory Service (for AD join, GPOs etc)');",
+   "new": "vdiWorkloadSg.addIngressRule(ec2.Peer.anyIpv4(), ec2.Port.allTcp(), 'Allow all TCP from Directory Service (for AD join, GPOs etc)');",
+   "reason": "PLANTED FLAW: the workload ingress rule's source widened from the directory security group to 0.0.0.0/0 (natural answer key had 2 items, below the minimum of 4)"
+  }
+ ]
+}

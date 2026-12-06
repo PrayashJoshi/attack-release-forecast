@@ -13,7 +13,8 @@
   "enterprise-attack-18.1.json": "f857d8f78f2f0c0b7db321a711a39fba98546c1e3076a657684850c83d0962fb",
   "enterprise-attack-19.1.json": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
   "enterprise-attack-19.2.json": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
-  "enterprise-attack-20.0.json": "2339a3c36353d5ee2c07e98af3fafbf00761e0e3979ede06402657445b7b4278"
+  "enterprise-attack-20.0.json": "2339a3c36353d5ee2c07e98af3fafbf00761e0e3979ede06402657445b7b4278",
+  "enterprise-attack-20.1.json": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5"
  },
  "tie_42542d30": {
   "app.trained.model.zip": "41dbb36dffa033788b9fcc643788e9bd113289b50590991e4d43bac3bf34ae5d",

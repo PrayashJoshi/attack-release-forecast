@@ -6,3 +6,7 @@ __pycache__/
 .env
 data/raw/
 third_party/
+node_modules/
+cdk.out/
+pilots/acse-eval/data/interim/
+pilots/acse-eval/cdk-synth/apps/

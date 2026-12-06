@@ -1,0 +1,17 @@
+{
+ "scenario": "crm-system",
+ "patches": [
+  {
+   "file": "cdk.ts",
+   "old": "bucketName: `${envConfig.appName}-static-content-",
+   "new": "bucketName: `${envConfig.appName.toLowerCase()}-static-content-",
+   "reason": "S3 bucket names must be lower case"
+  },
+  {
+   "file": "cdk.ts",
+   "old": "domainName: `${envConfig.appName}-search-",
+   "new": "domainName: `${envConfig.appName.toLowerCase()}-search-",
+   "reason": "OpenSearch domain names must be lower case"
+  }
+ ]
+}

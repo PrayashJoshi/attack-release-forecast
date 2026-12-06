@@ -1,0 +1,40 @@
+{
+ "n_calls": 1,
+ "schema_valid_rate": 1.0,
+ "scenarios": {
+  "aws-vdi-architecture": {
+   "key_size": 5,
+   "smoke": {
+    "n_runs": 1,
+    "recall_per_run": [
+     1.0
+    ],
+    "median_recall": 1.0,
+    "union_recall": 1.0,
+    "match_share": 0.625,
+    "chao2_matched": {
+     "s_obs": 5,
+     "estimate": 5.0,
+     "rel_error": 0.0
+    },
+    "chao2_all": {
+     "s_obs": 8,
+     "estimate": 8.0,
+     "rel_error": 0.6
+    },
+    "jaccard_all": null,
+    "jaccard_matched": null
+   }
+  }
+ },
+ "kill": {
+  "a_key_built": "1/5 scenarios with scored runs",
+  "b_median_recall": 1.0,
+  "b_fires": true,
+  "c_chao2_within_10pct": 0,
+  "c_fires": false,
+  "d_median_jaccard_lens_minus_repeat": null,
+  "d_fires": false,
+  "f_schema_valid_below_0_8": false
+ }
+}

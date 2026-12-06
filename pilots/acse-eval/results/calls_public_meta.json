@@ -1,0 +1,28 @@
+{
+ "ts": "2026-12-06T07:32:18.862962+00:00",
+ "removed_fields": [
+  "response_id"
+ ],
+ "files": {
+  "calls.jsonl": {
+   "raw_sha256": "c7a7084166cf518e12e661e98eccf8cbb5c9037a87921bd61ad881c07c277bc3",
+   "n_records": 47,
+   "n_filtered_substrings": 0
+  },
+  "calls-v2.jsonl": {
+   "raw_sha256": "9d32094cf9b8eef9469c7f81090ffdd50bbfcd6446e09bc1c6320ea35d6fb585",
+   "n_records": 67,
+   "n_filtered_substrings": 0
+  },
+  "smoke.jsonl": {
+   "raw_sha256": "07e5934d8b91b2366413513db52f47b164d5cd8d53d2a99db5476168f4f56c54",
+   "n_records": 2,
+   "n_filtered_substrings": 0
+  },
+  "stream-test.jsonl": {
+   "raw_sha256": "62b0cffb90fc6ff3e611769ecd9ff3ef4fe16c0ea6d9e2b1fe024fe7c374f75b",
+   "n_records": 3,
+   "n_filtered_substrings": 0
+  }
+ }
+}

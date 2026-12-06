@@ -1,0 +1,13 @@
+{
+  "name": "cdk-synth",
+  "private": true,
+  "description": "Pinned toolchain to synthesise ACSE-Eval CDK apps to CloudFormation (no deployment). Versions pinned to May 2025, when the dataset was published.",
+  "dependencies": {
+    "aws-cdk": "2.1014.0",
+    "aws-cdk-lib": "2.195.0",
+    "constructs": "10.4.2",
+    "ts-node": "10.9.2",
+    "typescript": "5.6.3",
+    "@types/node": "22.10.0"
+  }
+}

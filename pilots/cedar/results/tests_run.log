@@ -1,0 +1,39 @@
+2026-12-05T16:02:10Z
+36 calls to make
+tests T0 case-295 family2 0 valid 48.135 s 4656 tok
+tests T0 case-295 family1 2 valid 53.466 s 7129 tok
+tests T0 case-295 family1 0 valid 54.442 s 7277 tok
+tests T0 case-295 family1 1 valid 63.775 s 8681 tok
+tests T0 case-295 family2 2 valid 98.948 s 8124 tok
+tests T1 case-295 family1 1 schema_error: negative: '[{"explanation": "alice holds the AttendingPhysician role, used MFA, and rx1 is in draft status, but alice is not rx1\'s recorded prescriber (bob is) 50.255 s 7318 tok
+tests T1 case-295 family1 2 valid 61.817 s 9095 tok
+tests T0 case-295 family2 1 valid 120.183 s 8949 tok
+tests T1 case-295 family2 0 valid 78.278 s 5333 tok
+tests T1 case-295 family1 0 valid 116.666 s 7550 tok
+tests T1 case-295 family2 2 valid 77.839 s 4980 tok
+tests T1 case-295 family2 1 valid 107.005 s 6564 tok
+tests T0 case-104 family1 0 valid 111.277 s 15249 tok
+tests T0 case-104 family1 1 valid 123.723 s 17040 tok
+tests T0 case-104 family1 2 valid 108.091 s 14879 tok
+tests T0 case-104 family2 0 valid 133.466 s 9063 tok
+tests T1 case-104 family1 0 valid 99.598 s 14837 tok
+tests T1 case-104 family1 2 schema_error: negative: '[{"explanation": "frank holds the OrderingProvider role and acts in time, but he is not the recorded ordering provider and coverageAuthorized is fals 91.213 s 13662 tok
+tests T0 case-104 family2 1 schema_error: positive: '[{"explanation": "dr_lee holds OrderingProvider role and is the recorded ordering provider; criticalNotifiedAt is 10 minutes before currentTime, with 167.992 s 11369 tok
+tests T1 case-104 family1 1 valid 133.159 s 19618 tok
+tests T0 case-104 family2 2 schema_error: positive: '[{"explanation": "alice holds OrderingProvider role and is the recorded ordering provider for result1; criticalNotifiedAt is 10 minutes before curren 209.253 s 14609 tok
+tests T1 case-104 family2 1 valid 104.336 s 8588 tok
+tests T1 case-104 family2 0 valid 145.791 s 11366 tok
+tests T0 case-299 family1 0 valid 120.485 s 17585 tok
+tests T0 case-299 family1 1 valid 120.457 s 17562 tok
+tests T0 case-299 family1 2 schema_error: positive: '[{"explanation": "alice holds the ContractAdmin role, c1 is signed, its effective date is before the current date, the request is on the corporate ne 127.903 s 19071 tok
+tests T0 case-299 family2 1 valid 144.053 s 10172 tok
+tests T1 case-104 family2 2 valid 256.522 s 17801 tok
+tests T0 case-299 family2 0 valid 167.821 s 11659 tok
+tests T1 case-299 family1 0 valid 116.174 s 17279 tok
+tests T0 case-299 family2 2 valid 149.732 s 9234 tok
+tests T1 case-299 family1 1 schema_error: positive: '[\n  {\n    "explanation": "alice holds the ContractAdmin role, so she may execute cSigned: its status is signed, its effective date 2026-01-01 is no 100.441 s 14822 tok
+tests T1 case-299 family1 2 valid 90.2 s 13208 tok
+tests T1 case-299 family2 2 valid 90.189 s 6939 tok
+tests T1 case-299 family2 1 valid 184.167 s 10381 tok
+tests T1 case-299 family2 0 valid 232.184 s 12540 tok
+2026-12-05T16:16:01Z

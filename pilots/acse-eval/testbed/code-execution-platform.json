@@ -1,0 +1,591 @@
+{
+ "scenario": "code-execution-platform",
+ "n_resources": 75,
+ "resources": [
+  {
+   "id": "ApiHandlerLambdaB8B72F13",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CodeExecutionPlatformStack/ApiHandlerLambda/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ApiHandlerLambdaLogRetentionA2D3538A",
+   "type": "Custom::LogRetention",
+   "cdk_path": "CodeExecutionPlatformStack/ApiHandlerLambda/LogRetention/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ApiHandlerLambdaRoleDefaultPolicyCA9DF4C5",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CodeExecutionPlatformStack/ApiHandlerLambdaRole/DefaultPolicy/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ApiHandlerLambdaRoleE4BBBCD8",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CodeExecutionPlatformStack/ApiHandlerLambdaRole/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "BucketNotificationsHandler050a0587b7544547bf325f094a3db8347ECC3691",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CodeExecutionPlatformStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "BucketNotificationsHandler050a0587b7544547bf325f094a3db834RoleB6FB88EC",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CodeExecutionPlatformStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Role/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "BucketNotificationsHandler050a0587b7544547bf325f094a3db834RoleDefaultPolicy2CF63D36",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CodeExecutionPlatformStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Role/DefaultPolicy/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApi5FC7A223",
+   "type": "AWS::ApiGateway::RestApi",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApiAccountA23BB65F",
+   "type": "AWS::ApiGateway::Account",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Account",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApiCloudWatchRoleFCE41417",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/CloudWatchRole/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApiDeploymentCB9B425Fc1751640333a902e4f98dce2b36322f8",
+   "type": "AWS::ApiGateway::Deployment",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Deployment/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApiDeploymentStageprod833B3589",
+   "type": "AWS::ApiGateway::Stage",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/DeploymentStage.prod/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApiresultsA8D38494",
+   "type": "AWS::ApiGateway::Resource",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Default/results/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApiresultsexecutionId82D29A4B",
+   "type": "AWS::ApiGateway::Resource",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Default/results/{executionId}/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApiresultsexecutionIdGET46847BE4",
+   "type": "AWS::ApiGateway::Method",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Default/results/{executionId}/GET/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApiresultsexecutionIdGETApiPermissionCodeExecutionPlatformStackCodeExecutionApiF5C42E67GETresultsexecutionIdE0226753",
+   "type": "AWS::Lambda::Permission",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Default/results/{executionId}/GET/ApiPermission.CodeExecutionPlatformStackCodeExecutionApiF5C42E67.GET..results.{executionId}",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApiresultsexecutionIdGETApiPermissionTestCodeExecutionPlatformStackCodeExecutionApiF5C42E67GETresultsexecutionId2FF6F204",
+   "type": "AWS::Lambda::Permission",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Default/results/{executionId}/GET/ApiPermission.Test.CodeExecutionPlatformStackCodeExecutionApiF5C42E67.GET..results.{executionId}",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApisubmit2FFC447A",
+   "type": "AWS::ApiGateway::Resource",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Default/submit/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApisubmitPOST034E0E16",
+   "type": "AWS::ApiGateway::Method",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Default/submit/POST/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApisubmitPOSTApiPermissionCodeExecutionPlatformStackCodeExecutionApiF5C42E67POSTsubmit4E5B5FEE",
+   "type": "AWS::Lambda::Permission",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Default/submit/POST/ApiPermission.CodeExecutionPlatformStackCodeExecutionApiF5C42E67.POST..submit",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionApisubmitPOSTApiPermissionTestCodeExecutionPlatformStackCodeExecutionApiF5C42E67POSTsubmit44DBF16D",
+   "type": "AWS::Lambda::Permission",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionApi/Default/submit/POST/ApiPermission.Test.CodeExecutionPlatformStackCodeExecutionApiF5C42E67.POST..submit",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCF8DC3045",
+   "type": "AWS::EC2::VPC",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCIGW8F6045E0",
+   "type": "AWS::EC2::InternetGateway",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/IGW",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPrivateSubnetSubnet1DefaultRoute89F3244A",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PrivateSubnetSubnet1/DefaultRoute",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPrivateSubnetSubnet1RouteTable88B2229F",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PrivateSubnetSubnet1/RouteTable",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPrivateSubnetSubnet1RouteTableAssociationD00CD096",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PrivateSubnetSubnet1/RouteTableAssociation",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPrivateSubnetSubnet1Subnet3F3CEF4B",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PrivateSubnetSubnet1/Subnet",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPrivateSubnetSubnet2DefaultRouteBC44DE02",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PrivateSubnetSubnet2/DefaultRoute",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPrivateSubnetSubnet2RouteTableAssociationA0000141",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PrivateSubnetSubnet2/RouteTableAssociation",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPrivateSubnetSubnet2RouteTableE75B002D",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PrivateSubnetSubnet2/RouteTable",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPrivateSubnetSubnet2SubnetBE8841D6",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PrivateSubnetSubnet2/Subnet",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPublicSubnetSubnet1DefaultRoute7A7063A4",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PublicSubnetSubnet1/DefaultRoute",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPublicSubnetSubnet1EIP1693397B",
+   "type": "AWS::EC2::EIP",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PublicSubnetSubnet1/EIP",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPublicSubnetSubnet1NATGatewayB640F9A1",
+   "type": "AWS::EC2::NatGateway",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PublicSubnetSubnet1/NATGateway",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPublicSubnetSubnet1RouteTable6245E5BD",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PublicSubnetSubnet1/RouteTable",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPublicSubnetSubnet1RouteTableAssociationEBCD2E45",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PublicSubnetSubnet1/RouteTableAssociation",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPublicSubnetSubnet1SubnetAFE4DBA5",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PublicSubnetSubnet1/Subnet",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPublicSubnetSubnet2DefaultRoute82881F49",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PublicSubnetSubnet2/DefaultRoute",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPublicSubnetSubnet2RouteTableAssociationF274C6A6",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PublicSubnetSubnet2/RouteTableAssociation",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPublicSubnetSubnet2RouteTableEC3DE83F",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PublicSubnetSubnet2/RouteTable",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCPublicSubnetSubnet2Subnet97E6EA5C",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/PublicSubnetSubnet2/Subnet",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeExecutionVPCVPCGWA536C72E",
+   "type": "AWS::EC2::VPCGatewayAttachment",
+   "cdk_path": "CodeExecutionPlatformStack/CodeExecutionVPC/VPCGW",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeStorageBucket0A5B18B7",
+   "type": "AWS::S3::Bucket",
+   "cdk_path": "CodeExecutionPlatformStack/CodeStorageBucket/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "CodeStorageBucketPolicyB444F7DF",
+   "type": "AWS::S3::BucketPolicy",
+   "cdk_path": "CodeExecutionPlatformStack/CodeStorageBucket/Policy/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ExecutionCluster43B0AAB2",
+   "type": "AWS::ECS::Cluster",
+   "cdk_path": "CodeExecutionPlatformStack/ExecutionCluster/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ExecutionOrchestratorLambdaB66A24C1",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CodeExecutionPlatformStack/ExecutionOrchestratorLambda/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ExecutionOrchestratorLambdaLogRetention279ECE12",
+   "type": "Custom::LogRetention",
+   "cdk_path": "CodeExecutionPlatformStack/ExecutionOrchestratorLambda/LogRetention/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ExecutionOrchestratorLambdaSecurityGroup25E98E7B",
+   "type": "AWS::EC2::SecurityGroup",
+   "cdk_path": "CodeExecutionPlatformStack/ExecutionOrchestratorLambda/SecurityGroup/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ExecutionOrchestratorRoleB1F96994",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CodeExecutionPlatformStack/ExecutionOrchestratorRole/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ExecutionOrchestratorRoleDefaultPolicyD8862B68",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CodeExecutionPlatformStack/ExecutionOrchestratorRole/DefaultPolicy/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ExecutionTaskDef499EF9A7",
+   "type": "AWS::ECS::TaskDefinition",
+   "cdk_path": "CodeExecutionPlatformStack/ExecutionTaskDef/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ExecutionTaskDefTaskRole4CA684D1",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CodeExecutionPlatformStack/ExecutionTaskDef/TaskRole/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ExecutionTaskDefTaskRoleDefaultPolicy0A72CD26",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CodeExecutionPlatformStack/ExecutionTaskDef/TaskRole/DefaultPolicy/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CodeExecutionPlatformStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CodeExecutionPlatformStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CodeExecutionPlatformStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/DefaultPolicy/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "RequestValidatorLambdaB67CBA6B",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CodeExecutionPlatformStack/RequestValidatorLambda/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "RequestValidatorLambdaLogRetention9E3607BB",
+   "type": "Custom::LogRetention",
+   "cdk_path": "CodeExecutionPlatformStack/RequestValidatorLambda/LogRetention/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "RequestValidatorLambdaRole1C122CF2",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CodeExecutionPlatformStack/RequestValidatorLambdaRole/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "RequestValidatorLambdaRoleDefaultPolicy14B6218C",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CodeExecutionPlatformStack/RequestValidatorLambdaRole/DefaultPolicy/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResponseHandlerLambda9A621604",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CodeExecutionPlatformStack/ResponseHandlerLambda/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResponseHandlerLambdaLogRetention120D1D3C",
+   "type": "Custom::LogRetention",
+   "cdk_path": "CodeExecutionPlatformStack/ResponseHandlerLambda/LogRetention/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResponseHandlerLambdaRole0B4F5FF1",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CodeExecutionPlatformStack/ResponseHandlerLambdaRole/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResponseHandlerLambdaRoleDefaultPolicy2C66DDFD",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CodeExecutionPlatformStack/ResponseHandlerLambdaRole/DefaultPolicy/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResultProcessorLambdaB6ED6587",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CodeExecutionPlatformStack/ResultProcessorLambda/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResultProcessorLambdaLogRetention52432CB6",
+   "type": "Custom::LogRetention",
+   "cdk_path": "CodeExecutionPlatformStack/ResultProcessorLambda/LogRetention/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResultProcessorLambdaRole16BB756C",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CodeExecutionPlatformStack/ResultProcessorLambdaRole/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResultProcessorLambdaRoleDefaultPolicy66ED5F14",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CodeExecutionPlatformStack/ResultProcessorLambdaRole/DefaultPolicy/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResultsDB53D9FAAE",
+   "type": "AWS::DynamoDB::Table",
+   "cdk_path": "CodeExecutionPlatformStack/ResultsDB/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResultsStorageBucket645AB737",
+   "type": "AWS::S3::Bucket",
+   "cdk_path": "CodeExecutionPlatformStack/ResultsStorageBucket/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResultsStorageBucketAllowBucketNotificationsToCodeExecutionPlatformStackResultProcessorLambda7FCCBC6CA8E4B46B",
+   "type": "AWS::Lambda::Permission",
+   "cdk_path": "CodeExecutionPlatformStack/ResultsStorageBucket/AllowBucketNotificationsToCodeExecutionPlatformStackResultProcessorLambda7FCCBC6C",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResultsStorageBucketNotifications9F6737F6",
+   "type": "Custom::S3BucketNotifications",
+   "cdk_path": "CodeExecutionPlatformStack/ResultsStorageBucket/Notifications/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "ResultsStorageBucketPolicy8C54FF19",
+   "type": "AWS::S3::BucketPolicy",
+   "cdk_path": "CodeExecutionPlatformStack/ResultsStorageBucket/Policy/Resource",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "WebACL",
+   "type": "AWS::WAFv2::WebACL",
+   "cdk_path": "CodeExecutionPlatformStack/WebACL",
+   "stack": "CodeExecutionPlatformStack"
+  },
+  {
+   "id": "WebACLAssociation",
+   "type": "AWS::WAFv2::WebACLAssociation",
+   "cdk_path": "CodeExecutionPlatformStack/WebACLAssociation",
+   "stack": "CodeExecutionPlatformStack"
+  }
+ ],
+ "answer_key": [
+  {
+   "resource": "ApiHandlerLambdaB8B72F13",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "ApiHandlerLambdaB8B72F13",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "ApiHandlerLambdaB8B72F13",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "ApiHandlerLambdaB8B72F13",
+   "check": "CKV_AWS_173"
+  },
+  {
+   "resource": "BucketNotificationsHandler050a0587b7544547bf325f094a3db8347ECC3691",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "BucketNotificationsHandler050a0587b7544547bf325f094a3db8347ECC3691",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "BucketNotificationsHandler050a0587b7544547bf325f094a3db8347ECC3691",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "BucketNotificationsHandler050a0587b7544547bf325f094a3db834RoleDefaultPolicy2CF63D36",
+   "check": "CKV_AWS_111"
+  },
+  {
+   "resource": "CodeExecutionApiDeploymentStageprod833B3589",
+   "check": "CKV_AWS_73"
+  },
+  {
+   "resource": "CodeExecutionApiDeploymentStageprod833B3589",
+   "check": "CKV_AWS_76"
+  },
+  {
+   "resource": "CodeExecutionApiresultsexecutionIdGET46847BE4",
+   "check": "CKV_AWS_59"
+  },
+  {
+   "resource": "CodeExecutionApisubmitPOST034E0E16",
+   "check": "CKV_AWS_59"
+  },
+  {
+   "resource": "ExecutionOrchestratorLambdaB66A24C1",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "ExecutionOrchestratorLambdaB66A24C1",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "ExecutionOrchestratorLambdaB66A24C1",
+   "check": "CKV_AWS_173"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB",
+   "check": "CKV_AWS_111"
+  },
+  {
+   "resource": "RequestValidatorLambdaB67CBA6B",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "RequestValidatorLambdaB67CBA6B",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "RequestValidatorLambdaB67CBA6B",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "RequestValidatorLambdaB67CBA6B",
+   "check": "CKV_AWS_173"
+  },
+  {
+   "resource": "ResponseHandlerLambda9A621604",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "ResponseHandlerLambda9A621604",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "ResponseHandlerLambda9A621604",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "ResponseHandlerLambda9A621604",
+   "check": "CKV_AWS_173"
+  },
+  {
+   "resource": "ResultProcessorLambdaB6ED6587",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "ResultProcessorLambdaB6ED6587",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "ResultProcessorLambdaB6ED6587",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "ResultProcessorLambdaB6ED6587",
+   "check": "CKV_AWS_173"
+  },
+  {
+   "resource": "ResultsDB53D9FAAE",
+   "check": "CKV_AWS_119"
+  },
+  {
+   "resource": "WebACL",
+   "check": "CKV_AWS_192"
+  }
+ ],
+ "n_applicable": 204
+}

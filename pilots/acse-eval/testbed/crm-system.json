@@ -1,0 +1,847 @@
+{
+ "scenario": "crm-system",
+ "n_resources": 113,
+ "resources": [
+  {
+   "id": "AWS679f53fac002430cb0da5b7982bd22872D164C4C",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CrmSystemStack-dev/AWS679f53fac002430cb0da5b7982bd2287/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "AWS679f53fac002430cb0da5b7982bd2287ServiceRoleC1EA0FF2",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CrmSystemStack-dev/AWS679f53fac002430cb0da5b7982bd2287/ServiceRole/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "ApiGatewayVpcLink4715CAC4",
+   "type": "AWS::ApiGateway::VpcLink",
+   "cdk_path": "CrmSystemStack-dev/ApiGatewayVpcLink/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGateway509C6EF5",
+   "type": "AWS::ApiGateway::RestApi",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayAccount10CB7FFF",
+   "type": "AWS::ApiGateway::Account",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Account",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayCloudWatchRole29BF4083",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/CloudWatchRole/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayDeploymentB79BB9A9b830ae313b2b9e88d57c6bc9cb775070",
+   "type": "AWS::ApiGateway::Deployment",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Deployment/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayDeploymentStagedev816ED0D3",
+   "type": "AWS::ApiGateway::Stage",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/DeploymentStage.dev/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayOPTIONS4903073A",
+   "type": "AWS::ApiGateway::Method",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Default/OPTIONS/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayecsservice961837C7",
+   "type": "AWS::ApiGateway::Resource",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Default/ecs-service/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayecsserviceOPTIONS58F26086",
+   "type": "AWS::ApiGateway::Method",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Default/ecs-service/OPTIONS/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayecsserviceproxyANY339C662C",
+   "type": "AWS::ApiGateway::Method",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Default/ecs-service/{proxy+}/ANY/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayecsserviceproxyB4C19ABF",
+   "type": "AWS::ApiGateway::Resource",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Default/ecs-service/{proxy+}/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayecsserviceproxyOPTIONS592F65CE",
+   "type": "AWS::ApiGateway::Method",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Default/ecs-service/{proxy+}/OPTIONS/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayitems8FFC834D",
+   "type": "AWS::ApiGateway::Resource",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Default/items/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayitemsGET5637AA8D",
+   "type": "AWS::ApiGateway::Method",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Default/items/GET/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayitemsGETApiPermissionCrmSystemStackdevCrmSystemApiGatewayB0940F35GETitems7F551A2C",
+   "type": "AWS::Lambda::Permission",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Default/items/GET/ApiPermission.CrmSystemStackdevCrmSystemApiGatewayB0940F35.GET..items",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayitemsGETApiPermissionTestCrmSystemStackdevCrmSystemApiGatewayB0940F35GETitemsBAB40CE9",
+   "type": "AWS::Lambda::Permission",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Default/items/GET/ApiPermission.Test.CrmSystemStackdevCrmSystemApiGatewayB0940F35.GET..items",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemApiGatewayitemsOPTIONSC9AB361C",
+   "type": "AWS::ApiGateway::Method",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemApiGateway/Default/items/OPTIONS/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemCloudFrontDistribution637FE620",
+   "type": "AWS::CloudFront::Distribution",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemCloudFrontDistribution/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemCloudFrontLogsBucket888B9570",
+   "type": "AWS::S3::Bucket",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemCloudFrontLogsBucket/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemCloudFrontLogsBucketAutoDeleteObjectsCustomResource65820D76",
+   "type": "Custom::S3AutoDeleteObjects",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemCloudFrontLogsBucket/AutoDeleteObjectsCustomResource/Default",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemCloudFrontLogsBucketPolicy953DB368",
+   "type": "AWS::S3::BucketPolicy",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemCloudFrontLogsBucket/Policy/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemCognitoAuthorizer9A71F46A",
+   "type": "AWS::ApiGateway::Authorizer",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemCognitoAuthorizer/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemDataStreamD5D1AF86",
+   "type": "AWS::Kinesis::Stream",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemDataStream/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemDataStreamKeyA05A4DBD",
+   "type": "AWS::KMS::Key",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemDataStream/Key/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemDynamoDbTable54F25AA6",
+   "type": "AWS::DynamoDB::Table",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemDynamoDbTable/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemEcsCluster3E0192AA",
+   "type": "AWS::ECS::Cluster",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemEcsCluster/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemEcsService8DC8873D",
+   "type": "AWS::ECS::Service",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemEcsService/Service/Service",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemEcsServiceLB49632B1B",
+   "type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemEcsService/LB/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemEcsServiceLBPublicListenerE5E1B073",
+   "type": "AWS::ElasticLoadBalancingV2::Listener",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemEcsService/LB/PublicListener/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemEcsServiceLBPublicListenerECSGroupA449C65D",
+   "type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemEcsService/LB/PublicListener/ECSGroup/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemEcsServiceLBSecurityGroup42F35E06",
+   "type": "AWS::EC2::SecurityGroup",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemEcsService/LB/SecurityGroup/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemEcsServiceLBSecurityGrouptoCrmSystemStackdevEcsSecurityGroupF6D5150A80720FC016",
+   "type": "AWS::EC2::SecurityGroupEgress",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemEcsService/LB/SecurityGroup/to CrmSystemStackdevEcsSecurityGroupF6D5150A:80",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemEcsServiceTaskDef2040770D",
+   "type": "AWS::ECS::TaskDefinition",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemEcsService/TaskDef/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemEcsServiceTaskDefExecutionRole0B064F2C",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemEcsService/TaskDef/ExecutionRole/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemEcsServiceTaskDefExecutionRoleDefaultPolicy2631277A",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemEcsService/TaskDef/ExecutionRole/DefaultPolicy/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemEcsServiceTaskDefwebLogGroup04091C0E",
+   "type": "AWS::Logs::LogGroup",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemEcsService/TaskDef/web/LogGroup/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemExampleLambdaE9ED4D20",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemExampleLambda/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemExampleLambdaLogRetentionBADEB13C",
+   "type": "Custom::LogRetention",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemExampleLambda/LogRetention/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemGlueDatabase",
+   "type": "AWS::Glue::Database",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemGlueDatabase",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemGlueEtlJob",
+   "type": "AWS::Glue::Job",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemGlueEtlJob",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemOAI6F922A0B",
+   "type": "AWS::CloudFront::CloudFrontOriginAccessIdentity",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemOAI/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemOpenSearchDomainAccessPolicy59FE14A5",
+   "type": "Custom::OpenSearchAccessPolicy",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemOpenSearchDomain/AccessPolicy/Resource/Default",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemOpenSearchDomainAccessPolicyCustomResourcePolicyFE69D1DA",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemOpenSearchDomain/AccessPolicy/CustomResourcePolicy/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemOpenSearchDomainAppLogs6A956B18",
+   "type": "AWS::Logs::LogGroup",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemOpenSearchDomain/AppLogs/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemOpenSearchDomainBBE886D9",
+   "type": "AWS::OpenSearchService::Domain",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemOpenSearchDomain/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemOpenSearchDomainESLogGroupPolicyc8239b23af7658e31c2271752a4071d576f270f3d9A31702B5",
+   "type": "Custom::CloudwatchLogResourcePolicy",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemOpenSearchDomain/ESLogGroupPolicyc8239b23af7658e31c2271752a4071d576f270f3d9/Resource/Default",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemOpenSearchDomainESLogGroupPolicyc8239b23af7658e31c2271752a4071d576f270f3d9CustomResourcePolicyBFF13F53",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemOpenSearchDomain/ESLogGroupPolicyc8239b23af7658e31c2271752a4071d576f270f3d9/CustomResourcePolicy/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemOpenSearchDomainMasterUserCB8FB1FB",
+   "type": "AWS::SecretsManager::Secret",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemOpenSearchDomain/MasterUser/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemOpenSearchDomainSlowIndexLogs014F344C",
+   "type": "AWS::Logs::LogGroup",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemOpenSearchDomain/SlowIndexLogs/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemOpenSearchDomainSlowSearchLogs801668D3",
+   "type": "AWS::Logs::LogGroup",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemOpenSearchDomain/SlowSearchLogs/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemRdsInstance74D18AE5",
+   "type": "AWS::RDS::DBInstance",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemRdsInstance/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemRdsInstanceSecretAttachmentCAC9855F",
+   "type": "AWS::SecretsManager::SecretTargetAttachment",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemRdsInstance/Secret/Attachment/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemRdsInstanceSubnetGroup629061BE",
+   "type": "AWS::RDS::DBSubnetGroup",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemRdsInstance/SubnetGroup/Default",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemRedshiftNamespace",
+   "type": "AWS::RedshiftServerless::Namespace",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemRedshiftNamespace",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemRedshiftWorkgroup",
+   "type": "AWS::RedshiftServerless::Workgroup",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemRedshiftWorkgroup",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemStackdevCrmSystemRdsInstanceSecretBBB437BA3fdaad7efa858a3daf9490cf0a702aeb",
+   "type": "AWS::SecretsManager::Secret",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemRdsInstance/Secret/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemStaticContentBucket1D7A773F",
+   "type": "AWS::S3::Bucket",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemStaticContentBucket/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemStaticContentBucketAutoDeleteObjectsCustomResource661F992E",
+   "type": "Custom::S3AutoDeleteObjects",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemStaticContentBucket/AutoDeleteObjectsCustomResource/Default",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemStaticContentBucketPolicy2E32BF2C",
+   "type": "AWS::S3::BucketPolicy",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemStaticContentBucket/Policy/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemUserPool6D946027",
+   "type": "AWS::Cognito::UserPool",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemUserPool/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemUserPoolClientDE0D6F2A",
+   "type": "AWS::Cognito::UserPoolClient",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemUserPoolClient/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpc45E3F5C9",
+   "type": "AWS::EC2::VPC",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcIGWDDA90528",
+   "type": "AWS::EC2::InternetGateway",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/IGW",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcIsolatedSubnetSubnet1RouteTable467AE230",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/IsolatedSubnetSubnet1/RouteTable",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcIsolatedSubnetSubnet1RouteTableAssociation4D7711AF",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/IsolatedSubnetSubnet1/RouteTableAssociation",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcIsolatedSubnetSubnet1SubnetF714890A",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/IsolatedSubnetSubnet1/Subnet",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcIsolatedSubnetSubnet2RouteTableAssociation32499948",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/IsolatedSubnetSubnet2/RouteTableAssociation",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcIsolatedSubnetSubnet2RouteTableF7714141",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/IsolatedSubnetSubnet2/RouteTable",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcIsolatedSubnetSubnet2Subnet86927AA1",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/IsolatedSubnetSubnet2/Subnet",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPrivateSubnetSubnet1DefaultRouteF8BF2FA2",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PrivateSubnetSubnet1/DefaultRoute",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPrivateSubnetSubnet1RouteTable072FD611",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PrivateSubnetSubnet1/RouteTable",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPrivateSubnetSubnet1RouteTableAssociationF38F4B5A",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PrivateSubnetSubnet1/RouteTableAssociation",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPrivateSubnetSubnet1SubnetC0EFBB6F",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PrivateSubnetSubnet1/Subnet",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPrivateSubnetSubnet2DefaultRouteDA035C7A",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PrivateSubnetSubnet2/DefaultRoute",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPrivateSubnetSubnet2RouteTable303733D2",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PrivateSubnetSubnet2/RouteTable",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPrivateSubnetSubnet2RouteTableAssociationE2632089",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PrivateSubnetSubnet2/RouteTableAssociation",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPrivateSubnetSubnet2Subnet00620CD4",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PrivateSubnetSubnet2/Subnet",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPublicSubnetSubnet1DefaultRoute50E1D330",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PublicSubnetSubnet1/DefaultRoute",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPublicSubnetSubnet1EIPE0354970",
+   "type": "AWS::EC2::EIP",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PublicSubnetSubnet1/EIP",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPublicSubnetSubnet1NATGatewayDD58E906",
+   "type": "AWS::EC2::NatGateway",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PublicSubnetSubnet1/NATGateway",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPublicSubnetSubnet1RouteTableAssociationD0C914AB",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PublicSubnetSubnet1/RouteTableAssociation",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPublicSubnetSubnet1RouteTableEA2DFB47",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PublicSubnetSubnet1/RouteTable",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPublicSubnetSubnet1Subnet422A416E",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PublicSubnetSubnet1/Subnet",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPublicSubnetSubnet2DefaultRouteE75BB009",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PublicSubnetSubnet2/DefaultRoute",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPublicSubnetSubnet2RouteTable893346E0",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PublicSubnetSubnet2/RouteTable",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPublicSubnetSubnet2RouteTableAssociationB7A398A2",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PublicSubnetSubnet2/RouteTableAssociation",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcPublicSubnetSubnet2Subnet198E0B37",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/PublicSubnetSubnet2/Subnet",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcRestrictDefaultSecurityGroupCustomResource7CD658B4",
+   "type": "Custom::VpcRestrictDefaultSG",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/RestrictDefaultSecurityGroupCustomResource/Default",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CrmSystemVpcVPCGW86EADA73",
+   "type": "AWS::EC2::VPCGatewayAttachment",
+   "cdk_path": "CrmSystemStack-dev/CrmSystemVpc/VPCGW",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CrmSystemStack-dev/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CrmSystemStack-dev/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CrmSystemStack-dev/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CrmSystemStack-dev/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "EcsSecurityGroup44008BF1",
+   "type": "AWS::EC2::SecurityGroup",
+   "cdk_path": "CrmSystemStack-dev/EcsSecurityGroup/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "EcsSecurityGroupfromCrmSystemStackdevCrmSystemEcsServiceLBSecurityGroupA2A4B62A8061E45D71",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "CrmSystemStack-dev/EcsSecurityGroup/from CrmSystemStackdevCrmSystemEcsServiceLBSecurityGroupA2A4B62A:80",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "EcsTaskRole8DFA0181",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CrmSystemStack-dev/EcsTaskRole/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "EcsTaskRoleDefaultPolicy50882C77",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CrmSystemStack-dev/EcsTaskRole/DefaultPolicy/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "GlueJobRoleDefaultPolicy94EFA0CF",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CrmSystemStack-dev/GlueJobRole/DefaultPolicy/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "GlueJobRoleF1B69418",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CrmSystemStack-dev/GlueJobRole/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "LambdaExecutionRoleD5C26073",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CrmSystemStack-dev/LambdaExecutionRole/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "LambdaExecutionRoleDefaultPolicy6D69732F",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CrmSystemStack-dev/LambdaExecutionRole/DefaultPolicy/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "LambdaSecurityGroup0BD9FC99",
+   "type": "AWS::EC2::SecurityGroup",
+   "cdk_path": "CrmSystemStack-dev/LambdaSecurityGroup/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "type": "AWS::Lambda::Function",
+   "cdk_path": "CrmSystemStack-dev/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "CrmSystemStack-dev/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "CrmSystemStack-dev/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/DefaultPolicy/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "OpenSearchSecurityGroup5212DDD0",
+   "type": "AWS::EC2::SecurityGroup",
+   "cdk_path": "CrmSystemStack-dev/OpenSearchSecurityGroup/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "OpenSearchSecurityGroupfromCrmSystemStackdevEcsSecurityGroupF6D5150A44349E33309",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "CrmSystemStack-dev/OpenSearchSecurityGroup/from CrmSystemStackdevEcsSecurityGroupF6D5150A:443",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "OpenSearchSecurityGroupfromCrmSystemStackdevLambdaSecurityGroupA3773B9D443F1E38C37",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "CrmSystemStack-dev/OpenSearchSecurityGroup/from CrmSystemStackdevLambdaSecurityGroupA3773B9D:443",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "RdsSecurityGroup632A77E4",
+   "type": "AWS::EC2::SecurityGroup",
+   "cdk_path": "CrmSystemStack-dev/RdsSecurityGroup/Resource",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "RdsSecurityGroupfromCrmSystemStackdevEcsSecurityGroupF6D5150A5432A684E05F",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "CrmSystemStack-dev/RdsSecurityGroup/from CrmSystemStackdevEcsSecurityGroupF6D5150A:5432",
+   "stack": "CrmSystemStack-dev"
+  },
+  {
+   "id": "RdsSecurityGroupfromCrmSystemStackdevLambdaSecurityGroupA3773B9D5432C75DD421",
+   "type": "AWS::EC2::SecurityGroupIngress",
+   "cdk_path": "CrmSystemStack-dev/RdsSecurityGroup/from CrmSystemStackdevLambdaSecurityGroupA3773B9D:5432",
+   "stack": "CrmSystemStack-dev"
+  }
+ ],
+ "answer_key": [
+  {
+   "resource": "AWS679f53fac002430cb0da5b7982bd22872D164C4C",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "AWS679f53fac002430cb0da5b7982bd22872D164C4C",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "AWS679f53fac002430cb0da5b7982bd22872D164C4C",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "CrmSystemApiGatewayDeploymentStagedev816ED0D3",
+   "check": "CKV_AWS_73"
+  },
+  {
+   "resource": "CrmSystemApiGatewayDeploymentStagedev816ED0D3",
+   "check": "CKV_AWS_76"
+  },
+  {
+   "resource": "CrmSystemCloudFrontDistribution637FE620",
+   "check": "CKV_AWS_174"
+  },
+  {
+   "resource": "CrmSystemCloudFrontDistribution637FE620",
+   "check": "CKV_AWS_68"
+  },
+  {
+   "resource": "CrmSystemCloudFrontLogsBucket888B9570",
+   "check": "CKV_AWS_18"
+  },
+  {
+   "resource": "CrmSystemCloudFrontLogsBucket888B9570",
+   "check": "CKV_AWS_21"
+  },
+  {
+   "resource": "CrmSystemDataStreamKeyA05A4DBD",
+   "check": "CKV_AWS_7"
+  },
+  {
+   "resource": "CrmSystemDynamoDbTable54F25AA6",
+   "check": "CKV_AWS_119"
+  },
+  {
+   "resource": "CrmSystemEcsCluster3E0192AA",
+   "check": "CKV_AWS_65"
+  },
+  {
+   "resource": "CrmSystemEcsServiceLB49632B1B",
+   "check": "CKV_AWS_131"
+  },
+  {
+   "resource": "CrmSystemEcsServiceLB49632B1B",
+   "check": "CKV_AWS_91"
+  },
+  {
+   "resource": "CrmSystemEcsServiceLBPublicListenerE5E1B073",
+   "check": "CKV_AWS_103"
+  },
+  {
+   "resource": "CrmSystemEcsServiceLBPublicListenerE5E1B073",
+   "check": "CKV_AWS_2"
+  },
+  {
+   "resource": "CrmSystemEcsServiceLBSecurityGroup42F35E06",
+   "check": "CKV_AWS_260"
+  },
+  {
+   "resource": "CrmSystemEcsServiceTaskDefwebLogGroup04091C0E",
+   "check": "CKV_AWS_158"
+  },
+  {
+   "resource": "CrmSystemExampleLambdaE9ED4D20",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "CrmSystemExampleLambdaE9ED4D20",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "CrmSystemExampleLambdaE9ED4D20",
+   "check": "CKV_AWS_173"
+  },
+  {
+   "resource": "CrmSystemGlueEtlJob",
+   "check": "CKV_AWS_195"
+  },
+  {
+   "resource": "CrmSystemOpenSearchDomainAppLogs6A956B18",
+   "check": "CKV_AWS_158"
+  },
+  {
+   "resource": "CrmSystemOpenSearchDomainBBE886D9",
+   "check": "CKV_AWS_317"
+  },
+  {
+   "resource": "CrmSystemOpenSearchDomainMasterUserCB8FB1FB",
+   "check": "CKV_AWS_149"
+  },
+  {
+   "resource": "CrmSystemOpenSearchDomainSlowIndexLogs014F344C",
+   "check": "CKV_AWS_158"
+  },
+  {
+   "resource": "CrmSystemOpenSearchDomainSlowSearchLogs801668D3",
+   "check": "CKV_AWS_158"
+  },
+  {
+   "resource": "CrmSystemRdsInstance74D18AE5",
+   "check": "CKV_AWS_118"
+  },
+  {
+   "resource": "CrmSystemRdsInstance74D18AE5",
+   "check": "CKV_AWS_157"
+  },
+  {
+   "resource": "CrmSystemStackdevCrmSystemRdsInstanceSecretBBB437BA3fdaad7efa858a3daf9490cf0a702aeb",
+   "check": "CKV_AWS_149"
+  },
+  {
+   "resource": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "check": "CKV_AWS_115"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "check": "CKV_AWS_116"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A",
+   "check": "CKV_AWS_117"
+  },
+  {
+   "resource": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB",
+   "check": "CKV_AWS_111"
+  }
+ ],
+ "n_applicable": 252
+}

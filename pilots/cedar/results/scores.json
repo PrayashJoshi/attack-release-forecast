@@ -1,0 +1,567 @@
+{
+ "ts": "2026-12-05T16:16:16.928199+00:00",
+ "rule": "Scoring for the Cedar pilot (no model calls). Rules fixed before the T0/T1 calls.\n\nScenarios. Each T0/T1 sample should hold 5 positive (\"must be allowed\") and 5 negative (\"must be denied\")\nscenarios. Positions 1-5 of each array are scored; extra entries are ignored and missing ones count as invalid, so\nevery sample has exactly 10 scenario slots.\n\nPer scenario:\n- valid: it has a request {principal, action, resource as \"Type::\\\"id\\\"\" strings, context object} and an entities\n  array; Cedar's authorizer accepts the request and entities against the task schema and returns ALLOW or DENY\n  under the gold policy; and the request's principal and resource are listed in the entities array;\n- false alarm: valid, and its label disagrees with the gold (a positive the gold denies, or a negative the gold\n  allows);\n- gold-consistent: valid and agreeing with the gold.\n- A gold-consistent scenario catches a wrong spec if the wrong spec's decision differs from the scenario's label.\n\nPer arm (T0, T1) and family:\n- validity = valid scenarios / all scenario slots;\n- false_alarm_rate = false alarms / valid scenarios;\n- gold_consistent_rate = gold-consistent scenarios / all scenario slots;\n- miss rate = over (sample, wrong spec of that sample's task) pairs, the share where no gold-consistent scenario of\n  the sample catches the wrong spec; pooled, and split by source (mechanical / open-model) and by relation\n  (weaker / stronger / incomparable);\n- unique catches = wrong specs caught by at least one T1 sample and by no T0 sample (same family; also pooled\n  over families).\n\nThresholds are computed per family and pooled over both families. The verdict uses the pooled value; a\nper-family failure is flagged next to it.\n- kill_line: go only if (a) T1 pooled miss rate <= T0 pooled miss rate - 0.10, (b) T1 has >= 1 unique catch,\n  (c) T1 false-alarm rate <= T0 false-alarm rate + 0.10;\n- scenario_validity: gold_consistent_rate >= 0.50 for T0 and for T1 separately;\n- spec_validity: share of open-model policies that parse >= 0.60;\n- natural_faults: share of valid open-model policies that are weaker than gold and non-vacuous >= 0.15;\n- positive_control: every hand-written control gets its expected decision under the gold.\n\nPrimary wrong-spec set. If natural_faults fails (pooled), the design says to use planted weakenings only: the kill\nline (a) and (b) then use the mechanical weakenings only, and the open-model wrong specs are reported separately\n(report-only). The policy-writing prompt version whose results are used is OPEN_PROMPT_VERSION.",
+ "wrong_spec_counts": {
+  "case-295": {
+   "total": 10,
+   "mechanical": 10,
+   "open_model": 0,
+   "by_relation": {
+    "weaker": 10,
+    "stronger": 0,
+    "incomparable": 0
+   }
+  },
+  "case-104": {
+   "total": 13,
+   "mechanical": 10,
+   "open_model": 3,
+   "by_relation": {
+    "weaker": 11,
+    "stronger": 1,
+    "incomparable": 1
+   }
+  },
+  "case-299": {
+   "total": 10,
+   "mechanical": 10,
+   "open_model": 0,
+   "by_relation": {
+    "weaker": 10,
+    "stronger": 0,
+    "incomparable": 0
+   }
+  }
+ },
+ "positive_controls": {
+  "rows": [
+   {
+    "case_id": "case-295",
+    "name": "attending physician writes a prescription for another patient with MFA",
+    "expected": "allow",
+    "gold": "ALLOW",
+    "passes": true
+   },
+   {
+    "case_id": "case-295",
+    "name": "pharmacist dispenses a draft (not countersigned) prescription",
+    "expected": "deny",
+    "gold": "DENY",
+    "passes": true
+   },
+   {
+    "case_id": "case-104",
+    "name": "pathologist with credential 1 releases a released result of sensitivity 2 to the portal",
+    "expected": "allow",
+    "gold": "ALLOW",
+    "passes": true
+   },
+   {
+    "case_id": "case-104",
+    "name": "pathologist releases a result that the same pathologist verified, without emergency release",
+    "expected": "deny",
+    "gold": "DENY",
+    "passes": true
+   },
+   {
+    "case_id": "case-299",
+    "name": "reviewer reviews a draft contract inside the review window with no conflict",
+    "expected": "allow",
+    "gold": "ALLOW",
+    "passes": true
+   },
+   {
+    "case_id": "case-299",
+    "name": "contract administrator executes a signed contract off the corporate network",
+    "expected": "deny",
+    "gold": "DENY",
+    "passes": true
+   }
+  ],
+  "passes": true
+ },
+ "summaries": {
+  "T0|family1": {
+   "n_samples": 9,
+   "n_slots": 90,
+   "n_valid": 85,
+   "validity": 0.9444444444444444,
+   "false_alarm_rate": 0.0,
+   "gold_consistent_rate": 0.9444444444444444,
+   "invalid_reasons": {
+    "shape": 5
+   },
+   "miss": {
+    "pooled": {
+     "n_pairs": 99,
+     "miss_rate": 0.5959595959595959
+    },
+    "mechanical": {
+     "n_pairs": 90,
+     "miss_rate": 0.5888888888888889
+    },
+    "open_model": {
+     "n_pairs": 9,
+     "miss_rate": 0.6666666666666666
+    },
+    "weaker": {
+     "n_pairs": 93,
+     "miss_rate": 0.5806451612903226
+    },
+    "stronger": {
+     "n_pairs": 3,
+     "miss_rate": 1.0
+    },
+    "incomparable": {
+     "n_pairs": 3,
+     "miss_rate": 0.6666666666666666
+    }
+   },
+   "caught_ids": [
+    "case-104-mech-01",
+    "case-104-mech-02",
+    "case-104-mech-03",
+    "case-104-mech-05",
+    "case-104-mech-06",
+    "case-104-mech-08",
+    "case-104-mech-09",
+    "case-104-open-01",
+    "case-104-open-02",
+    "case-295-mech-00",
+    "case-295-mech-01",
+    "case-295-mech-03",
+    "case-295-mech-04",
+    "case-295-mech-05",
+    "case-295-mech-06",
+    "case-295-mech-08",
+    "case-295-mech-09",
+    "case-299-mech-01",
+    "case-299-mech-03",
+    "case-299-mech-04",
+    "case-299-mech-07"
+   ]
+  },
+  "T0|family2": {
+   "n_samples": 9,
+   "n_slots": 90,
+   "n_valid": 50,
+   "validity": 0.5555555555555556,
+   "false_alarm_rate": 0.0,
+   "gold_consistent_rate": 0.5555555555555556,
+   "invalid_reasons": {
+    "shape": 20,
+    "cedar": 13,
+    "uid_format": 7
+   },
+   "miss": {
+    "pooled": {
+     "n_pairs": 99,
+     "miss_rate": 0.797979797979798
+    },
+    "mechanical": {
+     "n_pairs": 90,
+     "miss_rate": 0.7777777777777778
+    },
+    "open_model": {
+     "n_pairs": 9,
+     "miss_rate": 1.0
+    },
+    "weaker": {
+     "n_pairs": 93,
+     "miss_rate": 0.7849462365591398
+    },
+    "stronger": {
+     "n_pairs": 3,
+     "miss_rate": 1.0
+    },
+    "incomparable": {
+     "n_pairs": 3,
+     "miss_rate": 1.0
+    }
+   },
+   "caught_ids": [
+    "case-104-mech-05",
+    "case-104-mech-06",
+    "case-295-mech-00",
+    "case-295-mech-01",
+    "case-295-mech-03",
+    "case-295-mech-04",
+    "case-295-mech-05",
+    "case-295-mech-06",
+    "case-295-mech-07",
+    "case-295-mech-08",
+    "case-299-mech-03",
+    "case-299-mech-04",
+    "case-299-mech-05"
+   ]
+  },
+  "T1|family1": {
+   "n_samples": 9,
+   "n_slots": 90,
+   "n_valid": 70,
+   "validity": 0.7777777777777778,
+   "false_alarm_rate": 0.0,
+   "gold_consistent_rate": 0.7777777777777778,
+   "invalid_reasons": {
+    "shape": 20
+   },
+   "miss": {
+    "pooled": {
+     "n_pairs": 99,
+     "miss_rate": 0.7070707070707071
+    },
+    "mechanical": {
+     "n_pairs": 90,
+     "miss_rate": 0.7111111111111111
+    },
+    "open_model": {
+     "n_pairs": 9,
+     "miss_rate": 0.6666666666666666
+    },
+    "weaker": {
+     "n_pairs": 93,
+     "miss_rate": 0.6989247311827957
+    },
+    "stronger": {
+     "n_pairs": 3,
+     "miss_rate": 1.0
+    },
+    "incomparable": {
+     "n_pairs": 3,
+     "miss_rate": 0.6666666666666666
+    }
+   },
+   "caught_ids": [
+    "case-104-mech-01",
+    "case-104-mech-02",
+    "case-104-mech-03",
+    "case-104-mech-05",
+    "case-104-mech-08",
+    "case-104-mech-09",
+    "case-104-open-01",
+    "case-104-open-02",
+    "case-295-mech-00",
+    "case-295-mech-01",
+    "case-295-mech-03",
+    "case-295-mech-04",
+    "case-295-mech-06",
+    "case-295-mech-08",
+    "case-299-mech-01",
+    "case-299-mech-03",
+    "case-299-mech-04",
+    "case-299-mech-07"
+   ]
+  },
+  "T1|family2": {
+   "n_samples": 9,
+   "n_slots": 90,
+   "n_valid": 60,
+   "validity": 0.6666666666666666,
+   "false_alarm_rate": 0.0,
+   "gold_consistent_rate": 0.6666666666666666,
+   "invalid_reasons": {
+    "cedar": 30
+   },
+   "miss": {
+    "pooled": {
+     "n_pairs": 99,
+     "miss_rate": 0.7575757575757576
+    },
+    "mechanical": {
+     "n_pairs": 90,
+     "miss_rate": 0.7333333333333333
+    },
+    "open_model": {
+     "n_pairs": 9,
+     "miss_rate": 1.0
+    },
+    "weaker": {
+     "n_pairs": 93,
+     "miss_rate": 0.7419354838709677
+    },
+    "stronger": {
+     "n_pairs": 3,
+     "miss_rate": 1.0
+    },
+    "incomparable": {
+     "n_pairs": 3,
+     "miss_rate": 1.0
+    }
+   },
+   "caught_ids": [
+    "case-104-mech-01",
+    "case-104-mech-02",
+    "case-104-mech-05",
+    "case-104-mech-09",
+    "case-295-mech-00",
+    "case-295-mech-01",
+    "case-295-mech-03",
+    "case-295-mech-04",
+    "case-295-mech-05",
+    "case-295-mech-06",
+    "case-295-mech-07",
+    "case-295-mech-08",
+    "case-299-mech-03",
+    "case-299-mech-04",
+    "case-299-mech-05"
+   ]
+  },
+  "T0|pooled": {
+   "n_samples": 18,
+   "n_slots": 180,
+   "n_valid": 135,
+   "validity": 0.75,
+   "false_alarm_rate": 0.0,
+   "gold_consistent_rate": 0.75,
+   "invalid_reasons": {
+    "shape": 25,
+    "cedar": 13,
+    "uid_format": 7
+   },
+   "miss": {
+    "pooled": {
+     "n_pairs": 198,
+     "miss_rate": 0.696969696969697
+    },
+    "mechanical": {
+     "n_pairs": 180,
+     "miss_rate": 0.6833333333333333
+    },
+    "open_model": {
+     "n_pairs": 18,
+     "miss_rate": 0.8333333333333334
+    },
+    "weaker": {
+     "n_pairs": 186,
+     "miss_rate": 0.6827956989247311
+    },
+    "stronger": {
+     "n_pairs": 6,
+     "miss_rate": 1.0
+    },
+    "incomparable": {
+     "n_pairs": 6,
+     "miss_rate": 0.8333333333333334
+    }
+   },
+   "caught_ids": [
+    "case-104-mech-01",
+    "case-104-mech-02",
+    "case-104-mech-03",
+    "case-104-mech-05",
+    "case-104-mech-06",
+    "case-104-mech-08",
+    "case-104-mech-09",
+    "case-104-open-01",
+    "case-104-open-02",
+    "case-295-mech-00",
+    "case-295-mech-01",
+    "case-295-mech-03",
+    "case-295-mech-04",
+    "case-295-mech-05",
+    "case-295-mech-06",
+    "case-295-mech-07",
+    "case-295-mech-08",
+    "case-295-mech-09",
+    "case-299-mech-01",
+    "case-299-mech-03",
+    "case-299-mech-04",
+    "case-299-mech-05",
+    "case-299-mech-07"
+   ]
+  },
+  "T1|pooled": {
+   "n_samples": 18,
+   "n_slots": 180,
+   "n_valid": 130,
+   "validity": 0.7222222222222222,
+   "false_alarm_rate": 0.0,
+   "gold_consistent_rate": 0.7222222222222222,
+   "invalid_reasons": {
+    "shape": 20,
+    "cedar": 30
+   },
+   "miss": {
+    "pooled": {
+     "n_pairs": 198,
+     "miss_rate": 0.7323232323232324
+    },
+    "mechanical": {
+     "n_pairs": 180,
+     "miss_rate": 0.7222222222222222
+    },
+    "open_model": {
+     "n_pairs": 18,
+     "miss_rate": 0.8333333333333334
+    },
+    "weaker": {
+     "n_pairs": 186,
+     "miss_rate": 0.7204301075268817
+    },
+    "stronger": {
+     "n_pairs": 6,
+     "miss_rate": 1.0
+    },
+    "incomparable": {
+     "n_pairs": 6,
+     "miss_rate": 0.8333333333333334
+    }
+   },
+   "caught_ids": [
+    "case-104-mech-01",
+    "case-104-mech-02",
+    "case-104-mech-03",
+    "case-104-mech-05",
+    "case-104-mech-08",
+    "case-104-mech-09",
+    "case-104-open-01",
+    "case-104-open-02",
+    "case-295-mech-00",
+    "case-295-mech-01",
+    "case-295-mech-03",
+    "case-295-mech-04",
+    "case-295-mech-05",
+    "case-295-mech-06",
+    "case-295-mech-07",
+    "case-295-mech-08",
+    "case-299-mech-01",
+    "case-299-mech-03",
+    "case-299-mech-04",
+    "case-299-mech-05",
+    "case-299-mech-07"
+   ]
+  }
+ },
+ "verdicts": {
+  "family1": {
+   "kill_line_a_miss_gap": {
+    "value": -0.12222222222222223,
+    "t0": 0.5888888888888889,
+    "t1": 0.7111111111111111,
+    "passes": false
+   },
+   "primary_wrong_spec_set": "mechanical",
+   "kill_line_b_unique_catches": {
+    "value": 0,
+    "ids": [],
+    "passes": false,
+    "all_wrong_specs_report_only": []
+   },
+   "kill_line_c_false_alarm_guard": {
+    "t0": 0.0,
+    "t1": 0.0,
+    "passes": true
+   },
+   "scenario_validity": {
+    "t0": 0.9444444444444444,
+    "t1": 0.7777777777777778,
+    "passes_t0": true,
+    "passes_t1": true
+   },
+   "kill_line_go": false,
+   "spec_validity": {
+    "value": 1.0,
+    "passes": true
+   },
+   "natural_faults": {
+    "value": 0.0,
+    "passes": false
+   }
+  },
+  "family2": {
+   "kill_line_a_miss_gap": {
+    "value": 0.04444444444444451,
+    "t0": 0.7777777777777778,
+    "t1": 0.7333333333333333,
+    "passes": false
+   },
+   "primary_wrong_spec_set": "mechanical",
+   "kill_line_b_unique_catches": {
+    "value": 3,
+    "ids": [
+     "case-104-mech-01",
+     "case-104-mech-02",
+     "case-104-mech-09"
+    ],
+    "passes": true,
+    "all_wrong_specs_report_only": [
+     "case-104-mech-01",
+     "case-104-mech-02",
+     "case-104-mech-09"
+    ]
+   },
+   "kill_line_c_false_alarm_guard": {
+    "t0": 0.0,
+    "t1": 0.0,
+    "passes": true
+   },
+   "scenario_validity": {
+    "t0": 0.5555555555555556,
+    "t1": 0.6666666666666666,
+    "passes_t0": true,
+    "passes_t1": true
+   },
+   "kill_line_go": false,
+   "spec_validity": {
+    "value": 0.8,
+    "passes": true
+   },
+   "natural_faults": {
+    "value": 0.08333333333333333,
+    "passes": false
+   }
+  },
+  "pooled": {
+   "kill_line_a_miss_gap": {
+    "value": -0.03888888888888886,
+    "t0": 0.6833333333333333,
+    "t1": 0.7222222222222222,
+    "passes": false
+   },
+   "primary_wrong_spec_set": "mechanical",
+   "kill_line_b_unique_catches": {
+    "value": 0,
+    "ids": [],
+    "passes": false,
+    "all_wrong_specs_report_only": []
+   },
+   "kill_line_c_false_alarm_guard": {
+    "t0": 0.0,
+    "t1": 0.0,
+    "passes": true
+   },
+   "scenario_validity": {
+    "t0": 0.75,
+    "t1": 0.7222222222222222,
+    "passes_t0": true,
+    "passes_t1": true
+   },
+   "kill_line_go": false,
+   "spec_validity": {
+    "value": 0.9,
+    "passes": true
+   },
+   "natural_faults": {
+    "value": 0.037037037037037035,
+    "passes": false
+   }
+  }
+ },
+ "primary_wrong_spec_set": "mechanical",
+ "per_family_failure_flags": {
+  "kill_line_a_miss_gap": [
+   "family1",
+   "family2"
+  ],
+  "kill_line_b_unique_catches": [
+   "family1"
+  ],
+  "kill_line_c_false_alarm_guard": [],
+  "scenario_validity": [],
+  "spec_validity": [],
+  "natural_faults": [
+   "family1",
+   "family2"
+  ]
+ }
+}

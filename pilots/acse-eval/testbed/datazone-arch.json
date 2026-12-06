@@ -1,0 +1,329 @@
+{
+ "scenario": "datazone-arch",
+ "n_resources": 46,
+ "resources": [
+  {
+   "id": "AuroraCluster23D869C0",
+   "type": "AWS::RDS::DBCluster",
+   "cdk_path": "DataZoneUnifiedCatalogStack/AuroraCluster/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "AuroraClusterInstance19E8278EB",
+   "type": "AWS::RDS::DBInstance",
+   "cdk_path": "DataZoneUnifiedCatalogStack/AuroraCluster/Instance1",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "AuroraClusterInstance2FE2217C4",
+   "type": "AWS::RDS::DBInstance",
+   "cdk_path": "DataZoneUnifiedCatalogStack/AuroraCluster/Instance2",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "AuroraClusterSecretAttachmentDB8032DA",
+   "type": "AWS::SecretsManager::SecretTargetAttachment",
+   "cdk_path": "DataZoneUnifiedCatalogStack/AuroraCluster/Secret/Attachment/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "AuroraClusterSubnetsF3E9E6AD",
+   "type": "AWS::RDS::DBSubnetGroup",
+   "cdk_path": "DataZoneUnifiedCatalogStack/AuroraCluster/Subnets/Default",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataIngestionGlueJob",
+   "type": "AWS::Glue::Job",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataIngestionGlueJob",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataLakeBucket0256EA8E",
+   "type": "AWS::S3::Bucket",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataLakeBucket/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneGlueDatabase",
+   "type": "AWS::Glue::Database",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneGlueDatabase",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneServiceRoleA75BAF22",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneServiceRole/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneServiceRoleDefaultPolicy3736EFAD",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneServiceRole/DefaultPolicy/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneUnifiedCatalogStackAuroraClusterSecret43275B773fdaad7efa858a3daf9490cf0a702aeb",
+   "type": "AWS::SecretsManager::Secret",
+   "cdk_path": "DataZoneUnifiedCatalogStack/AuroraCluster/Secret/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpc62676910",
+   "type": "AWS::EC2::VPC",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcIGW326F4372",
+   "type": "AWS::EC2::InternetGateway",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/IGW",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPrivateSubnet1DefaultRoute10CD41C6",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PrivateSubnet1/DefaultRoute",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPrivateSubnet1RouteTableAssociationC05FAE5A",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PrivateSubnet1/RouteTableAssociation",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPrivateSubnet1RouteTableE7C1924C",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PrivateSubnet1/RouteTable",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPrivateSubnet1Subnet4C21081B",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PrivateSubnet1/Subnet",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPrivateSubnet2DefaultRoute6DB273F6",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PrivateSubnet2/DefaultRoute",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPrivateSubnet2RouteTableAssociationF4E5BDBF",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PrivateSubnet2/RouteTableAssociation",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPrivateSubnet2RouteTableE46C72DC",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PrivateSubnet2/RouteTable",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPrivateSubnet2Subnet868E922C",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PrivateSubnet2/Subnet",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPublicSubnet1DefaultRouteD2DF3045",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PublicSubnet1/DefaultRoute",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPublicSubnet1EIP15D797CA",
+   "type": "AWS::EC2::EIP",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PublicSubnet1/EIP",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPublicSubnet1NATGateway5C70FB4C",
+   "type": "AWS::EC2::NatGateway",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PublicSubnet1/NATGateway",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPublicSubnet1RouteTable354E05D0",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PublicSubnet1/RouteTable",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPublicSubnet1RouteTableAssociationBAA3CDB4",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PublicSubnet1/RouteTableAssociation",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPublicSubnet1Subnet0B91E883",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PublicSubnet1/Subnet",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPublicSubnet2DefaultRoute656E6A6E",
+   "type": "AWS::EC2::Route",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PublicSubnet2/DefaultRoute",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPublicSubnet2RouteTableAssociation66C0C97F",
+   "type": "AWS::EC2::SubnetRouteTableAssociation",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PublicSubnet2/RouteTableAssociation",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPublicSubnet2RouteTableEA0C63D5",
+   "type": "AWS::EC2::RouteTable",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PublicSubnet2/RouteTable",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcPublicSubnet2SubnetC0BADDE0",
+   "type": "AWS::EC2::Subnet",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/PublicSubnet2/Subnet",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DataZoneVpcVPCGW4704C918",
+   "type": "AWS::EC2::VPCGatewayAttachment",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DataZoneVpc/VPCGW",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DefaultSG9E612A1A",
+   "type": "AWS::EC2::SecurityGroup",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DefaultSG/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "DynamoDBTable59784FC0",
+   "type": "AWS::DynamoDB::Table",
+   "cdk_path": "DataZoneUnifiedCatalogStack/DynamoDBTable/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "FirehoseToS3",
+   "type": "AWS::KinesisFirehose::DeliveryStream",
+   "cdk_path": "DataZoneUnifiedCatalogStack/FirehoseToS3",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "FirehoseToS3Role866B62A2",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "DataZoneUnifiedCatalogStack/FirehoseToS3Role/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "FirehoseToS3RoleDefaultPolicyF9D71893",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "DataZoneUnifiedCatalogStack/FirehoseToS3Role/DefaultPolicy/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "GlueCrawlerRole4AA4B387",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "DataZoneUnifiedCatalogStack/GlueCrawlerRole/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "GlueCrawlerRoleDefaultPolicy44958AC9",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "DataZoneUnifiedCatalogStack/GlueCrawlerRole/DefaultPolicy/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "GlueJobRoleDefaultPolicy94EFA0CF",
+   "type": "AWS::IAM::Policy",
+   "cdk_path": "DataZoneUnifiedCatalogStack/GlueJobRole/DefaultPolicy/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "GlueJobRoleF1B69418",
+   "type": "AWS::IAM::Role",
+   "cdk_path": "DataZoneUnifiedCatalogStack/GlueJobRole/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "PrimaryDataStream11D4DD43",
+   "type": "AWS::Kinesis::Stream",
+   "cdk_path": "DataZoneUnifiedCatalogStack/PrimaryDataStream/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "PrimaryDataStreamKeyE4CC8979",
+   "type": "AWS::KMS::Key",
+   "cdk_path": "DataZoneUnifiedCatalogStack/PrimaryDataStream/Key/Resource",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "RedshiftCluster",
+   "type": "AWS::Redshift::Cluster",
+   "cdk_path": "DataZoneUnifiedCatalogStack/RedshiftCluster",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "RedshiftSubnetGroup",
+   "type": "AWS::Redshift::ClusterSubnetGroup",
+   "cdk_path": "DataZoneUnifiedCatalogStack/RedshiftSubnetGroup",
+   "stack": "DataZoneUnifiedCatalogStack"
+  },
+  {
+   "id": "S3DataLakeCrawler",
+   "type": "AWS::Glue::Crawler",
+   "cdk_path": "DataZoneUnifiedCatalogStack/S3DataLakeCrawler",
+   "stack": "DataZoneUnifiedCatalogStack"
+  }
+ ],
+ "answer_key": [
+  {
+   "resource": "AuroraCluster23D869C0",
+   "check": "CKV_AWS_162"
+  },
+  {
+   "resource": "AuroraCluster23D869C0",
+   "check": "CKV_AWS_96"
+  },
+  {
+   "resource": "AuroraClusterInstance19E8278EB",
+   "check": "CKV_AWS_118"
+  },
+  {
+   "resource": "AuroraClusterInstance2FE2217C4",
+   "check": "CKV_AWS_118"
+  },
+  {
+   "resource": "DataIngestionGlueJob",
+   "check": "CKV_AWS_195"
+  },
+  {
+   "resource": "DataLakeBucket0256EA8E",
+   "check": "CKV_AWS_18"
+  },
+  {
+   "resource": "DataZoneUnifiedCatalogStackAuroraClusterSecret43275B773fdaad7efa858a3daf9490cf0a702aeb",
+   "check": "CKV_AWS_149"
+  },
+  {
+   "resource": "DynamoDBTable59784FC0",
+   "check": "CKV_AWS_119"
+  },
+  {
+   "resource": "PrimaryDataStreamKeyE4CC8979",
+   "check": "CKV_AWS_7"
+  },
+  {
+   "resource": "RedshiftCluster",
+   "check": "CKV_AWS_71"
+  },
+  {
+   "resource": "S3DataLakeCrawler",
+   "check": "CKV_AWS_195"
+  }
+ ],
+ "n_applicable": 90
+}

@@ -1,0 +1,11 @@
+{
+ "scenario": "datazone-arch",
+ "patches": [
+  {
+   "file": "cdk.ts",
+   "old": "nodeType: 'dc2.large',\n        numberOfNodes: 2,",
+   "new": "nodeType: 'dc2.large',\n        clusterType: 'multi-node',\n        numberOfNodes: 2,",
+   "reason": "required property missing; value implied by numberOfNodes: 2"
+  }
+ ]
+}

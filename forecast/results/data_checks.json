@@ -1,0 +1,107 @@
+{
+ "vocabulary_gap": {
+  "tie_vocab_size": 611,
+  "rows": [
+   {
+    "transition": "16.1->17.1",
+    "new_links_warm_groups": 114,
+    "outside_tie_vocab": 22,
+    "new_links_existing_technique": 95,
+    "outside_tie_vocab_existing_technique": 3,
+    "new_links_episode_rules": 74,
+    "outside_tie_vocab_episode_rules": 3
+   },
+   {
+    "transition": "17.1->18.1",
+    "new_links_warm_groups": 122,
+    "outside_tie_vocab": 23,
+    "new_links_existing_technique": 104,
+    "outside_tie_vocab_existing_technique": 5,
+    "new_links_episode_rules": 103,
+    "outside_tie_vocab_episode_rules": 4
+   },
+   {
+    "transition": "18.1->19.2",
+    "new_links_warm_groups": 164,
+    "outside_tie_vocab": 103,
+    "new_links_existing_technique": 72,
+    "outside_tie_vocab_existing_technique": 11,
+    "new_links_episode_rules": 72,
+    "outside_tie_vocab_episode_rules": 11
+   },
+   {
+    "transition": "19.2->20.0",
+    "new_links_warm_groups": 105,
+    "outside_tie_vocab": 18,
+    "new_links_existing_technique": 104,
+    "outside_tie_vocab_existing_technique": 17,
+    "new_links_episode_rules": 103,
+    "outside_tie_vocab_episode_rules": 17
+   }
+  ],
+  "total": {
+   "new_links_warm_groups": 505,
+   "outside_tie_vocab": 166,
+   "new_links_existing_technique": 375,
+   "outside_tie_vocab_existing_technique": 36,
+   "new_links_episode_rules": 352,
+   "outside_tie_vocab_episode_rules": 35
+  }
+ },
+ "batch_curation": {
+  "rows": [
+   {
+    "transition": "14.1->15.1",
+    "new_parent_links": 48,
+    "batch_links": 3,
+    "batch_in_recency_top40": 0,
+    "non_batch_in_recency_top40": 12
+   },
+   {
+    "transition": "15.1->16.1",
+    "new_parent_links": 116,
+    "batch_links": 17,
+    "batch_in_recency_top40": 11,
+    "non_batch_in_recency_top40": 34
+   },
+   {
+    "transition": "16.1->17.1",
+    "new_parent_links": 57,
+    "batch_links": 4,
+    "batch_in_recency_top40": 4,
+    "non_batch_in_recency_top40": 20
+   },
+   {
+    "transition": "17.1->18.1",
+    "new_parent_links": 64,
+    "batch_links": 3,
+    "batch_in_recency_top40": 0,
+    "non_batch_in_recency_top40": 26
+   },
+   {
+    "transition": "18.1->19.2",
+    "new_parent_links": 41,
+    "batch_links": 0,
+    "batch_in_recency_top40": 0,
+    "non_batch_in_recency_top40": 10
+   },
+   {
+    "transition": "19.2->20.0",
+    "new_parent_links": 56,
+    "batch_links": 0,
+    "batch_in_recency_top40": 0,
+    "non_batch_in_recency_top40": 26
+   }
+  ],
+  "total": {
+   "new_parent_links": 382,
+   "batch_links": 27,
+   "batch_in_recency_top40": 15,
+   "non_batch_in_recency_top40": 128
+  }
+ },
+ "forward_holdout": {
+  "new_group_subtechnique_links": 0,
+  "new_group_parent_links": 0
+ }
+}
