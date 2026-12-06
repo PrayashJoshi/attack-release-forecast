@@ -1,0 +1,61 @@
+# Pre-specified analysis: time-ordered ATT&CK release holdout
+
+Written 2026-12-06, before arms A-C below are run. Pre-run review passed 2026-12-06.
+
+**What was already seen.** An exploratory pilot scored every transition from ATT&CK v10.1 to v20.0 (parent and sub-technique levels) and a census of post-cutoff CISA advisories. Its numbers informed this file. So the windows below are not unseen data: this file fixes the analysis after exploratory scoring, and the paper says so. Arms A-C are new computations; none of their outputs had been seen when this file was written. Any change after this file is committed is recorded as a dated amendment at the end, never by editing the text above it.
+
+## Data
+
+| File | Source | SHA-256 |
+|---|---|---|
+| `enterprise-attack-{10.1,11.3,12.1,13.1,14.1,15.1,16.1,17.1,18.1,19.2,20.0}.json` | `https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-<v>.json` | listed in `forecast/data_manifest.json` |
+| `combined_dataset_full_frequency.json`, `combined_dataset_parent_only.json` | TIE repository `center-for-threat-informed-defense/technique-inference-engine`, commit `42542d30f459ff1b23e15b654539789427e99611` (2024-09-07), path `data/` | listed in `forecast/data_manifest.json` |
+| `app.trained.model.zip` | same commit, path `src/tie-web-interface/public/` | listed in `forecast/data_manifest.json` |
+
+Release dates come from the `attack-stix-data` `index.json`. Files are stored in `data/raw/` (git-ignored).
+
+## Episodes (unchanged from the pilot)
+- Transitions: v10.1 -> 11.3 -> 12.1 -> 13.1 -> 14.1 -> 15.1 -> 16.1 -> 17.1 -> 18.1 -> 19.2 -> 20.0 (t = 0..9). Warm-up t = 0..3; primary window t = 4..9; post-cutoff window t = 6..9 (a subset of the primary window, reported as a subset, not a replication).
+- An episode is a (group, transition) pair. It needs the group present at the earlier release and at least one new group-technique link whose technique existed at the earlier release and whose relationship `created` date is on or after the earlier release date (links back-dated before the release are excluded). Parent level maps sub-techniques to their parent.
+- Known techniques (the group's links at the earlier release) are never ranked.
+
+## Models (unchanged from the pilot unless stated)
+TopTechniques (count of groups using a technique), RecExp2y (each link weighted by exp(-age/2 years)), CosJ_rec (item cosine over groups, software and campaigns), WALS_G and WALS_J (weighted ALS on groups only, and on groups + software + campaigns; 64-config grid k x alpha x reg), BPR_G and BPR_J (9-config grid), frozen TIE (TIE_Top = report counts; TIE_WMF = WALS fitted on the 6,236 pre-cutoff reports, scored only from t = 6). Every hyperparameter is chosen at transition t by mean Recall@20 over transitions 0..t-1 only.
+
+## Metric and statistics
+- Primary metric: Recall@20 per episode, averaged over episodes (macro). Secondary: Recall@10, Recall@50, NDCG@20.
+- Primary interval: group-clustered bootstrap, B = 2000, seed 7. Episode-level and release-clustered intervals are secondary.
+- Tests: two-sided Wilcoxon signed-rank on per-group mean differences (groups, not episodes, are the unit). Holm correction over H1-H3.
+
+## Primary hypotheses (Holm family)
+- **H1** (parent, t = 4..9): RecExp2y - TopTechniques > 0.
+- **H2** (parent, t = 4..9): WALS_J - TopTechniques. The statement "no prior-tuned factorization beats popularity" is reported only if this difference is not significantly above 0 after Holm; the 95% upper bound is always reported, and the wording is "no evidence that it beats", not "equal".
+- **H3** (sub-technique, t = 6..9): the corpus share of frozen TIE's gap (arm B) is below 0.
+
+## Arm A: random split vs time order (same corpus, same groups)
+- Snapshot v20.0 (primary) and v14.1 (secondary). Level: parent (primary), sub-technique (secondary).
+- Groups: the groups with at least one parent episode in t = 4..9 (primary); all groups with at least 2 links (secondary).
+- Split: for each group with at least 2 links, hold out round(20%) of its links (at least 1), uniformly at random; seeds 0-4. Every group's held-out links are removed from training. Software and campaign rows stay whole.
+- Tuning: a further 20% of each group's training links is held out as validation (same seed); WALS_G and WALS_J configs (64-grid), BPR_G config (9-grid) and the Rec+CosJ blend weight lambda (0..1 in 0.1 steps) are chosen on validation mean Recall@20, then refitted on all training links.
+- Models: TopTechniques, RecExp2y, CosJ_rec, WALS_G, WALS_J, BPR_G, blend.
+- Estimand: per group, L_rand = mean over seeds of (WALS_J - TopTechniques) under the random split, and L_time = mean over that group's t = 4..9 episodes of (WALS_J - TopTechniques). Report the mean over groups of L_rand - L_time with a group bootstrap 95% CI. "A random split flatters factorization" is stated only if the lower bound is above 0. L_rand alone is reported with its CI.
+
+## Arm B: decomposing frozen TIE's gap (t = 6..9)
+- Level: sub-technique (primary), parent (secondary).
+- Shared vocabulary S_t: techniques present both in STIX at the earlier release and in TIE's vocabulary.
+- STIX_TopFrozen: TopTechniques counted on v15.1 (the last ATT&CK release before the TIE commit).
+- Episode set: episodes with at least one new link inside S_t (the number dropped is reported). All terms are computed on this set.
+- Terms (each with group-clustered CI): total = TIE_Top - STIX_Top (all candidates); vocabulary = total - (TIE_Top_S - STIX_Top_S); staleness = STIX_TopFrozen_S - STIX_Top_S; corpus = TIE_Top_S - STIX_TopFrozen_S. Here _S means candidates and new links restricted to S_t. total = vocabulary + staleness + corpus.
+- Also reported: TIE_WMF_S - TIE_Top_S (factorization over its own popularity, shared vocabulary).
+
+## Arm C: personalisation gain with score scaling tuned on earlier releases
+- Blend: (1 - lambda) * s(RecExp2y) + lambda * s(CosJ_rec) with s in {rank percentile, min-max, z-score}; (s, lambda) chosen jointly at each t on transitions 0..t-1 (ties: first in that order, then smaller lambda). Group-size shrinkage variant: weight n_g / (n_g + m), (s, m) chosen the same way.
+- Estimand: tuned blend - RecExp2y, parent t = 4..9 (primary), sub-technique (secondary).
+- Margin delta = 0.02 Recall@20, set after the exploratory runs. "Personalisation adds less than delta" iff the group-clustered upper bound is below delta; "adds a gain" iff the lower bound is above 0; otherwise inconclusive.
+- Secondary: each scaling's tuned-lambda blend vs RecExp2y, Holm within those three.
+
+## Illustrative table (no test)
+Post-cutoff CISA advisories with a hand-verified primary group and original release date (7 group advisories; 11 including software advisories), scored from the last ATT&CK release before each advisory: RecExp2y, TopTechniques, TIE_Top, TIE_WMF, parent and sub-technique Recall@20. Reported as illustration of report-domain targets, not as a test.
+
+## Amendments
+(none)

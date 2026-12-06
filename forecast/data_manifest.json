@@ -1,0 +1,24 @@
+{
+ "attack_stix": {
+  "enterprise-attack-10.1.json": "0a999035f26f4326ad670ec51727014fd42c21fca4bda4be784ac6ad0510fcb6",
+  "enterprise-attack-11.3.json": "4bb7a2bc26246e029f2cb722e5fc8637571322e33e920b1d2337921b2be8e688",
+  "enterprise-attack-12.1.json": "e84679af4bc46bba2ba92f60182101f146d5b966898e47924de7321e6bffeaa1",
+  "enterprise-attack-13.1.json": "5ec90131dc595ef7f2dd6ae0ee24074fbd5e317ed3261f9465660e04f97d426d",
+  "enterprise-attack-14.1.json": "13af7514ad1bcb59deba6b6b46571168544bbe674eb52f41361916bb1cd9c3d6",
+  "enterprise-attack-15.1.json": "a57988bffe402bb3e19d92dbe80a12143e1970b814e013e080f9df2fa5a3f6bc",
+  "enterprise-attack-16.1.json": "8423d8dac3fc2feb825bb07d26e5f5d905e08a88f6fe4652cc20834cbe982813",
+  "enterprise-attack-17.1.json": "0d1c347a4d584cf7e11ef46556c33b7689341443bf86299188d46c307274323b",
+  "enterprise-attack-18.1.json": "f857d8f78f2f0c0b7db321a711a39fba98546c1e3076a657684850c83d0962fb",
+  "enterprise-attack-19.2.json": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
+  "enterprise-attack-20.0.json": "2339a3c36353d5ee2c07e98af3fafbf00761e0e3979ede06402657445b7b4278"
+ },
+ "tie_42542d30": {
+  "app.trained.model.zip": "41dbb36dffa033788b9fcc643788e9bd113289b50590991e4d43bac3bf34ae5d",
+  "combined_dataset_full_frequency.json": "5f2eb22fef30e18afa6ff2dc282b630c13884418d4bbcbf1c1b6416a6d5892ad",
+  "combined_dataset_parent_only.json": "c4d9784d143ae880630cbc8b4e867b39b80d5e3761bb299e0ecfbcc063599722"
+ },
+ "sources": {
+  "attack_stix": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-<v>.json",
+  "tie_42542d30": "https://github.com/center-for-threat-informed-defense/technique-inference-engine at commit 42542d30f459ff1b23e15b654539789427e99611 (data/ and src/tie-web-interface/public/)"
+ }
+}
