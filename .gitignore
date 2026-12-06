@@ -10,3 +10,13 @@ node_modules/
 cdk.out/
 pilots/acse-eval/data/interim/
 pilots/acse-eval/cdk-synth/apps/
+# LaTeX build artifacts in submission/
+submission/*.aux
+submission/*.bbl
+submission/*.blg
+submission/*.fdb_latexmk
+submission/*.fls
+submission/*.log
+submission/*.out
+submission/*.synctex.gz
+submission/main-backup.tex

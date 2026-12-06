@@ -1,0 +1,165 @@
+% Adapted Apart Research template in ACM SIGCONF layout (non-ACM mode)
+% Compile with: latexmk -pdf main.tex  (uses ./latexmkrc -> ./sigconf/)
+\documentclass[sigconf,nonacm,screen]{acmart}
+
+% Suppress ACM-only boilerplate (copyright block, CCS concepts, ACM Reference Format)
+\setcopyright{none}
+\settopmatter{printccs=false, printacmref=false, printfolios=true}
+
+% Look up figures in submission/figures/
+\graphicspath{{figures/}}
+
+% Tighten vertical gaps on page 1 so Abstract fits cleanly without shrinking the teaser
+\makeatletter
+\patchcmd{\@mktitle@iii}{\@titlefont\centering}{\vspace*{-14pt}\@titlefont\centering}{}{}
+\patchcmd{\@mkauthors@iii}{\par\bigskip}{\par\smallskip}{}{}
+\patchcmd{\@mkteasers}{\par\bigskip}{\par\smallskip}{}{}
+\patchcmd{\@mkteasers}{\medskip}{}{}{}
+% Run-in Keywords line (no section heading) so it fits under the abstract on page 1
+\patchcmd{\maketitle}{\@specialsection{\keywordsname}}{\par\smallskip\noindent\textbf{\keywordsname:}\ }{}{\typeout{WARNING: keywords patch failed}}
+\makeatother
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+
+% Running headers and footers adapted from main-backup.tex
+\AtBeginDocument{%
+  \fancypagestyle{firstpagestyle}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyfoot[C]{\sffamily\footnotesize \thepage}%
+  }%
+  \fancypagestyle{standardpagestyle}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyhead[LE,RO]{\sffamily\footnotesize Apart Research Hackathon Submission}%
+    \fancyhead[RE]{\sffamily\footnotesize \shortauthors}%
+    \fancyhead[LO]{\sffamily\footnotesize \shorttitle}%
+    \fancyfoot[C]{\sffamily\footnotesize \thepage}%
+  }%
+  \pagestyle{standardpagestyle}%
+}
+
+
+% Grey placeholder text. Every \ph{...} must be gone before the PDF is submitted: grep -n '\\ph{' main.tex
+\newcommand{\ph}[1]{{\color{gray}\itshape [#1]}}
+
+\begin{document}
+
+\title[\ph{Short title}]{\ph{Project title}}
+
+\author{Prayash Joshi}
+\affiliation{%
+  \institution{Virginia Polytechnic Institute and State University}
+  \department{With Apart Research}
+  \country{}
+}
+\renewcommand{\shortauthors}{Prayash Joshi}
+
+% Official template: 150-250 words, written by the author, last. Problem, approach, key results, main takeaway.
+\begin{abstract}
+\ph{Abstract, 150--250 words, written last by the author.}
+\end{abstract}
+
+\keywords{\ph{keywords}}
+
+% Optional full-width teaser on page 1. Uncomment once the figure exists in figures/.
+% \begin{teaserfigure}
+%   \centering
+%   \includegraphics[width=0.80\textwidth]{fig1-teaser.png}
+%   \caption{...}
+%   \Description{...}
+%   \label{fig:teaser}
+% \end{teaserfigure}
+
+\maketitle
+{\renewcommand{\thefootnote}{}\footnotetext{Research conducted at the Threat Intelligence \& Threat Modelling Hackathon, December 2026.}}
+
+% Official template guide: Intro and Related Work 1 page, Methods and Results 2.5 pages, Discussion 0.5 page.
+% Hard cap: 8 template pages excluding references and appendices. In this two-column layout aim for 4-6 pages.
+
+\section{Introduction}
+\label{sec:intro}
+% What problem, why it matters in practice, enough background, the threat model or failure mode, prior work that motivates it.
+\ph{Introduction.}
+
+Our main contributions are:
+\begin{enumerate}
+  \item \ph{First contribution: what new thing did you create, discover, or demonstrate?}
+  \item \ph{Second contribution.}
+  \item \ph{Third contribution, if applicable.}
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+% Most similar prior work and how this differs. When would someone use this over the state of the art? What insight is new?
+\ph{Related work.}
+
+\section{Methods}
+\label{sec:methods}
+% Enough to replicate: data, models, key parameters and design choices (with prior work behind them), what was tried and did not work.
+\ph{Methods.}
+
+\section{Results}
+\label{sec:results}
+% Main findings with evidence; at least one figure. Separate observation from interpretation.
+% Robustness: enough data? significant? sensitive to small changes in setup?
+% Number figures and tables, standalone captions, place near first mention, legible text.
+\ph{Results.}
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+% Broader implications for AI safety; what the results mean; trends.
+\ph{Discussion.}
+
+\subsection{Limitations}
+% Methodological and scope limits, what was not addressed, assumptions and how the reading changes if one fails.
+\ph{Limitations.}
+
+\subsection{Future Work}
+\ph{Future work.}
+
+\section{Conclusion}
+\label{sec:conclusion}
+% Main findings and implications in 1-2 paragraphs.
+\ph{Conclusion.}
+
+\section*{Code and Data}
+% Organiser rule: the repository stays private. Code, data and other artifacts are shared only through the Google Drive link given with the submission.
+\textbf{Code and data:} \ph{Google Drive link provided with the submission; describe what the bundle contains.}
+
+\textbf{Information hazard:} \ph{One or two sentences; details in Appendix~\ref{app:limits}.}
+
+\section*{Author Contributions}
+\ph{Prayash Joshi is the sole author. ...}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+
+\section*{Appendix}
+
+\section{Limitations and Dual-Use / Ethical Considerations}
+\label{app:limits}
+% Required. What the results do and do not establish; whether the method or its outputs could help an attacker more than a defender.
+
+\subsection{What the results do and do not establish}
+\ph{Required.}
+
+\subsection{Dual-use and misuse risk}
+\ph{Required: does the method or its output help an attacker more than a defender?}
+
+\subsection{Data handling}
+\ph{Public data only; publicly attributed adversaries only.}
+
+\textbf{Pre-existing versus sprint work.} \ph{What predates 4 December 2026 and what was done during the sprint.}
+
+\section*{LLM Usage Statement}
+% Official template: briefly note how LLMs were used; ensure all claims and results have been verified.
+% The organisers strongly encourage that the final version is primarily written by the team.
+\ph{How LLMs were used, and that every claim and result was verified by the author.}
+
+\end{document}
