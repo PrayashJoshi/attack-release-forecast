@@ -58,4 +58,8 @@ TopTechniques (count of groups using a technique), RecExp2y (each link weighted 
 Post-cutoff CISA advisories with a hand-verified primary group and original release date (7 group advisories; 11 including software advisories), scored from the last ATT&CK release before each advisory: RecExp2y, TopTechniques, TIE_Top, TIE_WMF, parent and sub-technique Recall@20. Reported as illustration of report-domain targets, not as a test.
 
 ## Amendments
-(none)
+
+**2026-12-06, illustrative table.** Written after its first run. The rules below were set before that run, and the run used them.
+1. Dates. Each advisory is dated by the page text that is scored. The version history on three pages shows a later substantive update: AA24-109A (2025-11-13), AA25-071A (2026-08-18) and AA24-131A (2024-11-08; original 2024-05-10). These three are scored from the release before the update and marked as revisions. The 7 group advisories at original release are unchanged. Two later edits fall before the next ATT&CK release and do not change the scoring release (AA24-207A, AA25-239A). One correction concerns indicators only (AA25-141A).
+2. Three more releases. Three advisories need a release that was not among the 11 above: AA26-194A needs 19.1, AA24-109A needs 18.0 and AA24-131A needs 16.0. The first run scored them from the latest earlier release on disk (18.1, 17.1 and 15.1), marked as fallbacks. The three releases were then downloaded from the same source (`attack-stix-data`) and added to `forecast/data_manifest.json`, and the table was re-run. The reported table scores all 11 advisories at the required release. Compared with the first run, the only change to a 7-advisory mean is TIE_WMF at parent level (0.319 to 0.295).
+3. Parent-level link age uses the earliest `created` date among a parent's sub-technique links, as in the holdout. The exploratory census used the latest date, which changes one exploratory value (AA24-190A, RecExp2y at parent level).

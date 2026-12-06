@@ -1,0 +1,10 @@
+{"ts": "2026-12-06T05:13:54.166582+00:00", "script": "forecast/holdout.py", "event": "start", "git_head": "15fd3e90b3c014086ae000e599f1ab3f9cfdbe6e"}
+{"ts": "2026-12-06T05:14:00.106691+00:00", "script": "forecast/random_split.py", "event": "start", "git_head": "15fd3e90b3c014086ae000e599f1ab3f9cfdbe6e", "arm": "A"}
+{"ts": "2026-12-06T05:15:33.869987+00:00", "script": "forecast/random_split.py", "event": "end", "git_head": "15fd3e90b3c014086ae000e599f1ab3f9cfdbe6e", "arm": "A", "outputs": ["forecast/results/random_split.json"]}
+{"ts": "2026-12-06T05:17:32.584866+00:00", "script": "forecast/holdout.py", "event": "end", "git_head": "15fd3e90b3c014086ae000e599f1ab3f9cfdbe6e", "outputs": ["forecast/results/holdout_results.json", "forecast/results/arms_bc.json"]}
+{"ts": "2026-12-06T05:17:48.625168+00:00", "script": "forecast/analyze.py", "event": "start", "git_head": "15fd3e90b3c014086ae000e599f1ab3f9cfdbe6e", "step": "analyze"}
+{"ts": "2026-12-06T05:17:48.699041+00:00", "script": "forecast/analyze.py", "event": "end", "git_head": "15fd3e90b3c014086ae000e599f1ab3f9cfdbe6e", "step": "analyze", "outputs": ["forecast/results/summary.json", "forecast/results/summary.md"]}
+{"ts": "2026-12-06T06:11:41.120279+00:00", "script": "forecast/cisa_table.py", "event": "start", "git_head": "15fd3e90b3c014086ae000e599f1ab3f9cfdbe6e", "step": "cisa_table"}
+{"ts": "2026-12-06T06:11:43.760399+00:00", "script": "forecast/cisa_table.py", "event": "end", "git_head": "15fd3e90b3c014086ae000e599f1ab3f9cfdbe6e", "step": "cisa_table", "outputs": ["forecast/results/cisa_table.json", "forecast/results/cisa_table.md"]}
+{"ts": "2026-12-06T06:21:11.129981+00:00", "script": "forecast/cisa_table.py", "event": "start", "git_head": "15fd3e90b3c014086ae000e599f1ab3f9cfdbe6e", "step": "cisa_table"}
+{"ts": "2026-12-06T06:21:14.364129+00:00", "script": "forecast/cisa_table.py", "event": "end", "git_head": "15fd3e90b3c014086ae000e599f1ab3f9cfdbe6e", "step": "cisa_table", "outputs": ["forecast/results/cisa_table.json", "forecast/results/cisa_table.md"]}

@@ -6,9 +6,12 @@
   "enterprise-attack-13.1.json": "5ec90131dc595ef7f2dd6ae0ee24074fbd5e317ed3261f9465660e04f97d426d",
   "enterprise-attack-14.1.json": "13af7514ad1bcb59deba6b6b46571168544bbe674eb52f41361916bb1cd9c3d6",
   "enterprise-attack-15.1.json": "a57988bffe402bb3e19d92dbe80a12143e1970b814e013e080f9df2fa5a3f6bc",
+  "enterprise-attack-16.0.json": "b7c3d0bc3ba895a95bd79a8a441362a74388aebee16a223e4421d72bfb2922d0",
   "enterprise-attack-16.1.json": "8423d8dac3fc2feb825bb07d26e5f5d905e08a88f6fe4652cc20834cbe982813",
   "enterprise-attack-17.1.json": "0d1c347a4d584cf7e11ef46556c33b7689341443bf86299188d46c307274323b",
+  "enterprise-attack-18.0.json": "ff94838b09edfe7d59eec1cd7af0a1e229c4bc0ae0bdfa98ad170aeec9c3e272",
   "enterprise-attack-18.1.json": "f857d8f78f2f0c0b7db321a711a39fba98546c1e3076a657684850c83d0962fb",
+  "enterprise-attack-19.1.json": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
   "enterprise-attack-19.2.json": "dc1639caa5501d720e280cf1cbd8fbe009884a0c9b3e6e9ed9d0c25166c3d8f4",
   "enterprise-attack-20.0.json": "2339a3c36353d5ee2c07e98af3fafbf00761e0e3979ede06402657445b7b4278"
  },
@@ -19,6 +22,20 @@
  },
  "sources": {
   "attack_stix": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-<v>.json",
-  "tie_42542d30": "https://github.com/center-for-threat-informed-defense/technique-inference-engine at commit 42542d30f459ff1b23e15b654539789427e99611 (data/ and src/tie-web-interface/public/)"
+  "tie_42542d30": "https://github.com/center-for-threat-informed-defense/technique-inference-engine at commit 42542d30f459ff1b23e15b654539789427e99611 (data/ and src/tie-web-interface/public/)",
+  "cisa": "https://www.cisa.gov/news-events/cybersecurity-advisories/<advisory id, lower case> (pages as saved 2026-12-05)"
+ },
+ "cisa": {
+  "aa24-109a.html": "70f856995b032d93ea66b4d8a6c4d5408640f950376931b402944b25168220e7",
+  "aa24-131a.html": "10f88502075deeffcea05db5d494ddd2ec2758760ab0e358588f2fec5618c364",
+  "aa24-190a.html": "b21e1bac8479316f2f52d807c1a0b8153608a0188c3e1168ab8f449b71682de4",
+  "aa24-207a.html": "3b27f312d13fae83b451f1930feb7ea7aca81280376a604e5c86333cfb38f2c3",
+  "aa24-241a.html": "b44756924ffa0c0674eb0948e3874abae3412ac5ee0911a270c97592570502f4",
+  "aa24-249a.html": "8fad9e1fecc383d8acc5839528fa0433056a12e413a5ce097aa2d5d9015c8bae",
+  "aa25-071a.html": "56bfd1c1d0fdbb512cfee302d26ec9467a32908fdfa98b2b2a66a2e59bfff67f",
+  "aa25-141a.html": "21a9b8e03b30e84ebe2ecddc5e9bf368d250643754a922cb7af9d5b7c3677d1b",
+  "aa25-141b.html": "0bcc24486e66b3917fa4c9f6992af524229ef7a04693c756a050286ddc022a09",
+  "aa25-239a.html": "ed21e0d16db071aca6ea1ffc4832b10a0566ad182ba188c7efc57c9a2c771e7f",
+  "aa26-194a.html": "0aaf2a4d90af34514e2ce86e7629e23a19b3aeff4223101eafeff6ad2b430126"
  }
 }
