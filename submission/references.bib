@@ -1,7 +1,6 @@
-% Every entry below was checked against the arXiv API on 2026-12-06 (title, authors, year, identifier).
-% Venue fields come from the arXiv journal_ref where one exists. Entries marked "venue not verified" list
-% only arXiv; add a venue only after checking the publisher page. Add a new entry only after checking it.
-% Data and tool sources (ATT&CK STIX, TIE repository, CISA advisories) go here once their exact form is chosen.
+% Checked at the source before adding: arXiv API (2026-12-06, entries with an eprint field);
+% DOI metadata, publisher PDF title page, GitHub API or the page itself (2026-12-07, all others).
+% Add a new entry only after checking it.
 
 @misc{turner2025tie,
   author       = {Turner, Matthew J. and Carenzo, Mike and Lasky, Jackie and Morris-King, James and Ross, James},
@@ -12,14 +11,13 @@
   url          = {https://arxiv.org/abs/2503.04819}
 }
 
-@misc{ji2020popularity,
-  author       = {Ji, Yitong and Sun, Aixin and Zhang, Jie and Li, Chenliang},
-  title        = {A Re-visit of the Popularity Baseline in Recommender Systems},
-  year         = {2020},
-  eprint       = {2005.13829},
-  archivePrefix= {arXiv},
-  url          = {https://arxiv.org/abs/2005.13829},
-  note         = {venue not verified}
+@inproceedings{ji2020popularity,
+  author    = {Ji, Yitong and Sun, Aixin and Zhang, Jie and Li, Chenliang},
+  title     = {A Re-visit of the Popularity Baseline in Recommender Systems},
+  booktitle = {Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  pages     = {1749--1752},
+  year      = {2020},
+  doi       = {10.1145/3397271.3401233}
 }
 
 @article{ji2023leakage,
@@ -55,34 +53,22 @@
   url          = {https://arxiv.org/abs/1907.06902}
 }
 
-@misc{poursafaei2022dgb,
-  author       = {Poursafaei, Farimah and Huang, Shenyang and Pelrine, Kellin and Rabbany, Reihaneh},
-  title        = {Towards Better Evaluation for Dynamic Link Prediction},
-  year         = {2022},
-  eprint       = {2207.10128},
-  archivePrefix= {arXiv},
-  url          = {https://arxiv.org/abs/2207.10128},
-  note         = {venue not verified}
+@inproceedings{poursafaei2022dgb,
+  author    = {Poursafaei, Farimah and Huang, Shenyang and Pelrine, Kellin and Rabbany, Reihaneh},
+  title     = {Towards Better Evaluation for Dynamic Link Prediction},
+  booktitle = {Advances in Neural Information Processing Systems 35, Datasets and Benchmarks Track},
+  pages     = {32928--32941},
+  year      = {2022},
+  doi       = {10.52202/068431-2386}
 }
 
-@misc{huang2023tgb,
-  author       = {Huang, Shenyang and Poursafaei, Farimah and Danovitch, Jacob and Fey, Matthias and Hu, Weihua and Rossi, Emanuele and others},
-  title        = {Temporal Graph Benchmark for Machine Learning on Temporal Graphs},
-  year         = {2023},
-  eprint       = {2307.01026},
-  archivePrefix= {arXiv},
-  url          = {https://arxiv.org/abs/2307.01026},
-  note         = {venue not verified; author list truncated after six names}
-}
-
-@misc{gastinger2024history,
-  author       = {Gastinger, Julia and Meilicke, Christian and Errica, Federico and Sztyler, Timo and Schuelke, Anett and Stuckenschmidt, Heiner},
-  title        = {History repeats Itself: A Baseline for Temporal Knowledge Graph Forecasting},
-  year         = {2024},
-  eprint       = {2404.16726},
-  archivePrefix= {arXiv},
-  url          = {https://arxiv.org/abs/2404.16726},
-  note         = {venue not verified}
+@inproceedings{gastinger2024history,
+  author    = {Gastinger, Julia and Meilicke, Christian and Errica, Federico and Sztyler, Timo and Sch{\"u}lke, Anett and Stuckenschmidt, Heiner},
+  title     = {History Repeats Itself: A Baseline for Temporal Knowledge Graph Forecasting},
+  booktitle = {Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence},
+  pages     = {4016--4024},
+  year      = {2024},
+  doi       = {10.24963/ijcai.2024/444}
 }
 
 @misc{saha2025kitten,
@@ -101,4 +87,183 @@
   eprint       = {2503.23175},
   archivePrefix= {arXiv},
   url          = {https://arxiv.org/abs/2503.23175}
+}
+
+@inproceedings{kaiser2021afp,
+  author    = {Kaiser, Florian Klaus and Budig, Tobias and Goebel, Elisabeth and Fischer, Tessa and Muff, Jurek and Wiens, Marcus and Schultmann, Frank},
+  title     = {Attack Forecast and Prediction},
+  booktitle = {Proceedings of the 28th Computer and Electronics Security Application Rendezvous (C\&ESAR 2021)},
+  series    = {CEUR Workshop Proceedings},
+  volume    = {3056},
+  pages     = {77--97},
+  year      = {2021},
+  url       = {https://ceur-ws.org/Vol-3056/paper-05.pdf}
+}
+
+@inproceedings{hu2008implicit,
+  author    = {Hu, Yifan and Koren, Yehuda and Volinsky, Chris},
+  title     = {Collaborative Filtering for Implicit Feedback Datasets},
+  booktitle = {2008 Eighth IEEE International Conference on Data Mining},
+  pages     = {263--272},
+  year      = {2008},
+  doi       = {10.1109/ICDM.2008.22}
+}
+
+@misc{temporalcti,
+  author       = {{Sharon A} and Sinha, Vedanti},
+  title        = {{TemporalCTI}: Temporal Analysis and Prediction of {APT} Behavioral Evolution Using {MITRE ATT\&CK}},
+  year         = {2026},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/CodeWithSharon/TemporalCTI},
+  note         = {Accessed 2026-12-07}
+}
+
+@misc{konan2026linkpred,
+  author       = {Konan, Otioh Corianne},
+  title        = {Link Prediction on the {MITRE ATT\&CK} Graph},
+  year         = {2026},
+  howpublished = {GitHub repository, course project},
+  url          = {https://github.com/Corianne1172/attack-link-prediction},
+  note         = {Accessed 2026-12-07}
+}
+
+@misc{ctid_tie_code,
+  author       = {{Center for Threat-Informed Defense}},
+  title        = {Technique Inference Engine},
+  year         = {2024},
+  howpublished = {GitHub repository, commit 42542d30},
+  url          = {https://github.com/center-for-threat-informed-defense/technique-inference-engine},
+  note         = {Accessed 2026-12-07}
+}
+
+@techreport{strom2020attack,
+  author      = {Strom, Blake E. and Applebaum, Andy and Miller, Doug P. and Nickels, Kathryn C. and Pennington, Adam G. and Thomas, Cody B.},
+  title       = {{MITRE ATT\&CK}: Design and Philosophy},
+  institution = {The MITRE Corporation},
+  number      = {MP180360R1},
+  year        = {2020},
+  note        = {Originally published July 2018, revised March 2020},
+  url         = {https://attack.mitre.org/docs/ATTACK_Design_and_Philosophy_March_2020.pdf}
+}
+
+@misc{cisa2023scattered,
+  author       = {{Federal Bureau of Investigation} and {Cybersecurity and Infrastructure Security Agency} and others},
+  title        = {Scattered Spider},
+  year         = {2023},
+  howpublished = {Cybersecurity Advisory AA23-320A},
+  url          = {https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a},
+  note         = {Published 2023-11-16, last revised 2025-07-29. Accessed 2026-12-07}
+}
+
+@misc{attack_groups,
+  author       = {{The MITRE Corporation}},
+  title        = {Groups, {MITRE ATT\&CK}},
+  year         = {2026},
+  url          = {https://attack.mitre.org/groups/},
+  note         = {ATT\&CK content v20.1. Accessed 2026-12-07}
+}
+
+@misc{thiergart2026sl5,
+  author       = {Thiergart, Lisa and Tzfati, Yoav and Wagstaff, Peter and {Guy} and Cosio, Luis and Reiner, Philip},
+  title        = {{SL5} Standard for {AI} Security},
+  year         = {2026},
+  eprint       = {2605.08449},
+  archivePrefix= {arXiv},
+  url          = {https://standard.sl5.org/},
+  note         = {Release 0.1.4, 2026-12-03}
+}
+
+@misc{attack_stix_data,
+  author       = {{The MITRE Corporation}},
+  title        = {{MITRE ATT\&CK} {STIX} Data},
+  year         = {2026},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/mitre-attack/attack-stix-data},
+  note         = {Enterprise v10.1--v20.1; Mobile and ICS v10.1--v20.0. Accessed 2026-12-07}
+}
+
+@article{holm1979simple,
+  author  = {Holm, Sture},
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979},
+  url     = {https://www.jstor.org/stable/4615733}
+}
+
+@inproceedings{rendle2009bpr,
+  author       = {Rendle, Steffen and Freudenthaler, Christoph and Gantner, Zeno and Schmidt-Thieme, Lars},
+  title        = {{BPR}: {B}ayesian Personalized Ranking from Implicit Feedback},
+  booktitle    = {Proceedings of the 25th Conference on Uncertainty in Artificial Intelligence},
+  pages        = {460--469},
+  year         = {2009},
+  publisher    = {PMLR},
+  eprint       = {1205.2618},
+  archivePrefix= {arXiv},
+  url          = {https://proceedings.mlr.press/r7/rendle09a.html}
+}
+
+@misc{cisa2024apt40,
+  author       = {{Australian Signals Directorate's Australian Cyber Security Centre} and {Cybersecurity and Infrastructure Security Agency} and others},
+  title        = {People's Republic of China ({PRC}) Ministry of State Security {APT40} Tradecraft in Action},
+  year         = {2024},
+  howpublished = {Cybersecurity Advisory AA24-190A},
+  url          = {https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-190a},
+  note         = {Published 2024-07-08. Saved page checked 2026-12-06}
+}
+
+@misc{cisa2024andariel,
+  author       = {{Federal Bureau of Investigation} and {Cybersecurity and Infrastructure Security Agency} and others},
+  title        = {North Korea Cyber Group Conducts Global Espionage Campaign to Advance Regime's Military and Nuclear Programs},
+  year         = {2024},
+  howpublished = {Cybersecurity Advisory AA24-207A},
+  url          = {https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-207a},
+  note         = {Published 2024-07-25, revised 2024-08-06. Saved page checked 2026-12-06}
+}
+
+@misc{cisa2024foxkitten,
+  author       = {{Federal Bureau of Investigation} and {Cybersecurity and Infrastructure Security Agency} and {Department of Defense Cyber Crime Center}},
+  title        = {{Iran}-based Cyber Actors Enabling Ransomware Attacks on {US} Organizations},
+  year         = {2024},
+  howpublished = {Cybersecurity Advisory AA24-241A},
+  url          = {https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-241a},
+  note         = {Published 2024-08-28. Saved page checked 2026-12-06}
+}
+
+@misc{cisa2024emberbear,
+  author       = {{Federal Bureau of Investigation} and {Cybersecurity and Infrastructure Security Agency} and {National Security Agency} and others},
+  title        = {Russian Military Cyber Actors Target {US} and Global Critical Infrastructure},
+  year         = {2024},
+  howpublished = {Cybersecurity Advisory AA24-249A},
+  url          = {https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-249a},
+  note         = {Published 2024-09-05. Saved page checked 2026-12-06}
+}
+
+@misc{cisa2025apt28,
+  author       = {{National Security Agency} and {Federal Bureau of Investigation} and others},
+  title        = {Russian {GRU} Targeting Western Logistics Entities and Technology Companies},
+  year         = {2025},
+  howpublished = {CISA Cybersecurity Advisory AA25-141A},
+  url          = {https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a},
+  note         = {Published May 2025, revised 2026-04-17. Saved page checked 2026-12-06}
+}
+
+@misc{cisa2025salttyphoon,
+  author       = {{National Security Agency} and {Cybersecurity and Infrastructure Security Agency} and {Federal Bureau of Investigation} and others},
+  title        = {Countering Chinese State-Sponsored Actors Compromise of Networks Worldwide to Feed Global Espionage System},
+  year         = {2025},
+  howpublished = {Cybersecurity Advisory AA25-239A},
+  url          = {https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a},
+  note         = {Published 2025-08-27, v1.1 2025-09-03. Saved page checked 2026-12-06}
+}
+
+@misc{cisa2026dragonfly,
+  author       = {{National Security Agency} and {Cybersecurity and Infrastructure Security Agency} and {Federal Bureau of Investigation} and others},
+  title        = {Improve Router Hygiene to Protect Against Russian State-Sponsored Targeting},
+  year         = {2026},
+  howpublished = {Cybersecurity Advisory AA26-194A},
+  url          = {https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-194a},
+  note         = {Published 2026-07-13. Saved page checked 2026-12-06}
 }

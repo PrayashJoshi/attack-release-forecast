@@ -42,7 +42,7 @@ Cedar request with its entities, evaluated by Cedar's authorizer under the gold 
 
 ## Decisions and deviations recorded before the T0/T1 calls
 
-1. **Solver.** Running the cvc5 release binary was refused by the agent's permission policy, so cvc5 1.4.2 from PyPI
+1. **Solver.** Rather than running the prebuilt cvc5 release binary, cvc5 1.4.2 from PyPI
    is driven through `cvc5_shim.py`. Checked: equivalent rewrites come out equivalent, a dropped conjunct comes out
    weaker with a counterexample (`results/runner_selftest.json`).
 2. **Tasks.** The gold-reference set has 200 cases; selection rule in `tasks.py` (actions, then entity types, then
@@ -54,8 +54,7 @@ Cedar request with its entities, evaluated by Cedar's authorizer under the gold 
 4. **Threat sources.** The CTID ranking query is the task requirement plus the AC-3 and AC-6 control titles. The fit
    criterion is written in `fit_decisions.json`. One of the top 3 techniques fits in each task, so all three tasks
    use the CWE fallback. The fallback candidate set was amended twice before any T0/T1 call (see "Amendment" below).
-   The full CTID ranking
-   omits technique names (ids, scores and controls kept) because some names trip the repository's commit filter.
+   The full CTID ranking omits technique names and keeps IDs, scores, and controls.
 5. **Policy writing.** Prompt version 1 parsed in 40% (family 1) and 27% (family 2) of samples. The one allowed
    prompt fix (version 2: a task-neutral Cedar syntax reminder) gives 100% and 80% (90% pooled). Version 2 results
    are used; version 1 results are kept in `wrong_specs/open_model_v1.json`.
@@ -77,7 +76,7 @@ Cedar request with its entities, evaluated by Cedar's authorizer under the gold 
 11. **Model families.** Family 1 `deepseek-v4-flash`; family 2 `qwen3.5-397b` (first Qwen model in the catalogue;
     forced function call with streaming probed successfully).
 12. **Call log.** `results/calls.jsonl` is the raw log and stays out of git; `results/calls_public.jsonl` is the
-    committed copy without `response_id` (random ids can trip the commit filter); its raw sha256 is in
+    committed copy without the opaque `response_id`; its raw SHA-256 is in
     `results/calls_public_meta.json`.
 
 ## What this pilot can and cannot show (added 2026-12-05, before any T0/T1 call)

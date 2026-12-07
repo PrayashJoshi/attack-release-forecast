@@ -1,5 +1,5 @@
 [project]
-name = "frontier-threat-modelling"
+name = "attack-release-forecast"
 version = "0.1.0"
 description = "Apart Research x SL5 Threat Intelligence & Threat Modelling Sprint (Dec 2026)"
 readme = "README.md"

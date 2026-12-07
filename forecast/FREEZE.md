@@ -74,3 +74,8 @@ Post-cutoff CISA advisories with a hand-verified primary group and original rele
 2. Evidence age: the time from the newest dated source a new link cites to the release that adds it.
 
 **2026-12-06, other ATT&CK domains (counts only).** A replication of H1 on ATT&CK Mobile and ICS was considered. Their releases 10.1 to 20.0 were downloaded from the same source and added to `forecast/data_manifest.json`. Under the episode rules above they give 2 (Mobile) and 0 (ICS) group episodes in t = 4..9 (`forecast/results/data_checks.md`, section 7), so no model was scored on them and no test was run.
+
+**2026-12-07, more descriptive checks added after the freeze** (`forecast/posthoc_checks.py`, results in `forecast/results/posthoc_checks.md`; no test added, no correction). Written after they were computed. They show how few episodes carry the gains.
+1. H1: the three best of 43 episodes supply 89% of the summed gain; without them the difference is +0.006 [-0.015, +0.029]. On episodes with 5+ new links it is +0.011 [-0.026, +0.048]. At Recall@50 the sign reverses (-0.045 [-0.121, +0.011]).
+2. H3: one one-link episode supplies 47% of the corpus term; without the three largest episodes the interval crosses zero.
+3. Also reported there: other cutoffs and metrics, TunedBlend - RecExp2y, the random-split difference between RecExp2y and TopTechniques, H1 with random tie-breaking, the shared recency order, and one advisory's share of the CISA sub-technique difference.
