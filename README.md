@@ -1,6 +1,6 @@
 # attack-release-forecast
 
-Can we predict which ATT&CK techniques a known threat group will gain in the next ATT&CK release? This repository tests that question on a time-ordered holdout. Each model sees one release and is scored on the group-technique links that first appear in the next one. Popularity, meaning how many groups use each technique, is the baseline. A recency count beats it: the same count, but with each link's weight decaying with its age (time constant two years). The matrix factorization we tested, tuned only on earlier releases, shows no evidence of beating popularity.
+Can we forecast which techniques MITRE will add to a known threat group in the next ATT&CK release? This repository tests that question on a time-ordered holdout. Each model sees one release and is scored on the group-technique links that first appear in the next one. Popularity, meaning how many groups use each technique, is the baseline. A recency count beats it: the same count, but with each link's weight decaying with its age (time constant two years). The matrix factorization we tested, tuned only on earlier releases, shows no evidence of beating popularity.
 
 This is our submission to the Apart Research x SL5 Threat Intelligence & Threat Modelling sprint (Dec 4-6, 2026). The work is in `forecast/`. The folders under `pilots/` hold three earlier pilots that we closed.
 
@@ -27,14 +27,15 @@ The window is parent level, t = 4..9 (43 episodes, 30 groups), unless a row says
 |---|---|
 | Does recency beat popularity? (H1) | Yes. RecExp2y scores 0.395 and TopTechniques 0.342: +0.052 [+0.010, +0.107], Holm p = 0.037. |
 | Does a tuned factorization beat popularity? (H2) | There is no evidence that it does. Weighted ALS on groups, software and campaigns scores 0.304: -0.038 [-0.179, +0.077], Holm p = 0.578. |
-| Why do TIE's report counts trail ATT&CK popularity on new releases? (H3, arm B; sub-technique level, t = 6..9, 23 episodes) | Mostly because they count reports, not ATT&CK groups. The gap of -0.088 splits into corpus -0.093 [-0.196, -0.025] (Holm p = 0.044), vocabulary +0.009 [+0.002, +0.017] and staleness -0.004 [-0.015, +0.007]. TIE's factorization still adds +0.092 [+0.019, +0.204] over its own report counts. |
+| Why do TIE's report counts trail ATT&CK popularity on new releases? (H3, arm B; sub-technique level, t = 6..9, 23 episodes) | Mostly because of which reports TIE counts and because TIE counts reports rather than groups; the corpus term cannot separate the two. The gap of -0.088 splits into corpus -0.093 [-0.196, -0.025] (Holm p = 0.044), vocabulary +0.009 [+0.002, +0.017] and staleness -0.004 [-0.015, +0.007]. TIE's factorization still adds +0.092 [+0.019, +0.204] over its own report counts. |
 | Does a random 20% split flatter factorization? (arm A) | Not shown. We measured weighted ALS's gain over popularity on the same 30 groups at v20.0. Under a random split the gain is larger than under time order by +0.120 [-0.003, +0.264]. The pre-set rule needs the lower bound above 0. |
 | Does personalisation add anything over recency? (arm C) | A little. A blend of recency and item similarity, tuned on earlier releases, scores 0.408: +0.014 [+0.005, +0.025]. Giving the similarity term more weight for groups with more known techniques scores 0.395, +0.001 over recency. |
 
-We also report one illustration and two sets of descriptive checks, which carry no hypothesis test:
+We also report one illustration and three sets of descriptive checks, which carry no hypothesis test:
 
 - **CISA advisories** (`forecast/results/cisa_table.md`). We took 7 group advisories published after TIE's data cutoff. We scored each from the last ATT&CK release before it, against the techniques that the advisory names and the group did not yet have. At sub-technique level, TIE_Top scores 0.121 and TopTechniques 0.066. So at sub-technique level, report counts beat ATT&CK counts when the targets come from advisories, and lose to ATT&CK counts in H3, where the targets come from ATT&CK. At parent level the four models score between 0.24 and 0.31.
 - **Post-hoc checks** (`forecast/results/posthoc_checks.md`). Descriptive, added after the freeze. The gains are concentrated: three of 43 episodes supply 89% of the H1 gain.
+- **Metric checks** (`forecast/results/metric_stress.md`). Descriptive, added after the freeze. Recency's lead at Recall@10 and NDCG@20 stays above zero in every check. Its Recall@20 interval crosses zero in three checks. At Recall@50 popularity scores higher.
 - **Data checks** (`forecast/results/data_checks.md`).
   - 10% of new post-cutoff sub-technique links (35 of 352) point to techniques outside TIE's vocabulary.
   - 7% of new parent links (27 of 382) come from batches, in which one release adds the same technique to 3 or more groups.
@@ -68,6 +69,7 @@ uv run python forecast/data_checks.py     # data checks (seconds)
 uv run python forecast/posthoc_checks.py  # descriptive checks added after the freeze (seconds)
 uv run python forecast/bench/export_bench.py         # benchmark files; stops if any episode differs from the results above
 uv run python forecast/bench/tests/test_reproduce.py # checks the benchmark files (no raw data needed)
+uv run python forecast/metric_stress.py   # the same checks on every planned metric (seconds)
 ```
 
 Outputs go to `forecast/results/`. Each script appends a start record and an end record to `run_log.jsonl`, with the time and the git commit. `fetch_data.py` downloads only the files that are missing and checks every file against its SHA-256. CISA pages can change when an advisory is revised. If a downloaded page differs from the one we scored, `fetch_data.py` reports a mismatch.
@@ -79,7 +81,7 @@ Outputs go to `forecast/results/`. Each script appends a start record and an end
 | `forecast/` | The submission: analysis plan (`FREEZE.md`), data manifest, scripts and results |
 | `forecast/bench/` | Benchmark: episodes, scorer, reference rankings, forward forecast |
 | `rq.md` | Research questions, motivation and limitations |
-| `submission/` | Report template, figures and bibliography |
+| `submission/` | Report (Markdown draft and LaTeX source), figures and bibliography |
 | `pilots/sl5/`, `pilots/cedar/`, `pilots/acse-eval/` | Closed pilots, each with its own README |
 | `src/ftm/` | Logged model-call wrapper used by the pilots |
 | `data/raw/` | Downloads (git-ignored) |
