@@ -147,13 +147,13 @@ def tab_tie():
     write("tab-tie-gap", [
         r"\begin{tabular}{@{}l r r @{\hspace{22pt}}r r@{}}", r"\toprule",
         rf"& \multicolumn{{2}}{{c}}{{Sub-technique ({s['n_episodes']} episodes, {s['n_groups']} groups)}} & \multicolumn{{2}}{{c}}{{Parent ({p['n_episodes']} episodes, {p['n_groups']} groups)}} \\",
-        r"\midrule", row("TIE counts minus popularity (total)", T["total"], P["total"]),
+        r"\midrule", row("TIE's report counts minus popularity (total)", T["total"], P["total"]),
         row(r"\quad = vocabulary", T["vocabulary"], P["vocabulary"]),
         row(r"\quad + age of the snapshot", T["staleness"], P["staleness"]),
         row(r"\quad + corpus (H3)", T["corpus"], P["corpus"], bold=True), r"\midrule",
         row("Corpus, without its largest episode", conc["without_largest"], None),
         row("Corpus, without its 3 largest", conc["without_3_largest"], None), r"\midrule",
-        row("TIE factorization minus TIE counts", T["tie_wmf_lift_S"], P["tie_wmf_lift_S"]),
+        row("TIE factorization minus TIE's report counts", T["tie_wmf_lift_S"], P["tie_wmf_lift_S"]),
         r"\bottomrule", r"\end{tabular}"])
 
 
