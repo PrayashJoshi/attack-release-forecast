@@ -386,7 +386,7 @@ def build_figure(data):
     bg.text(mx0 - 4, rule_y - 3.0, f"All {data['n_groups_17']} groups",
             fontsize=7.0, fontweight="bold", color=INK, ha="right", va="top")
 
-    # Summary rows over ALL 162 groups (no score bars)
+    # Summary rows over all 162 groups
     y_pop_cnt = 204.0
     y_rec_sc = 186.0
     y_pop_rk = 168.0
@@ -410,7 +410,7 @@ def build_figure(data):
     bg.add_patch(Rectangle((col9_x0, 158.0), dx, ex_bot - 158.0,
                            facecolor="none", edgecolor=BLUE, lw=0.65, linestyle=":", zorder=2))
 
-    # Keep both equations cleanly below (no 32-known sentence, no symbol-definition line)
+    # The two scoring equations, below the grid
     bg.text(mx0, 139.0, r"$\mathrm{recency}(j) = \sum_{g} M_{gj}\,e^{-a_{gj}/2}$",
             fontsize=7.8, color=BLUE, ha="left", va="center")
     bg.text(mx0 + 114, 139.0, r"$\mathrm{popularity}(j) = \sum_{g} M_{gj}$",
@@ -453,7 +453,7 @@ def build_figure(data):
     bg.text(x_end + 3.0, y_sim + box_sz / 2, f"{len(data['tb_hits'])} of {len(ex['targets'])}",
             fontsize=7.2, fontweight="bold", color=INK, ha="left", va="center")
 
-    # EXACTLY TWO ARROWS:
+    # Arrows
     # Arrow 1: grid -> the "these 9" bracket
     draw_arrow(bg, mx1 + 3, 211.5, x_b0 - 4, by_hi, color=BLUE, lw=1.0, mutation_scale=7.5)
     # Arrow 2: 18.1 -> the squares (dashed, labelled "filled = added in 18.1")

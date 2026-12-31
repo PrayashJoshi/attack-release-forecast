@@ -44,7 +44,7 @@ RELEASES = [
     ("20.0", "2026-10-13"),
 ]
 
-# Full 64-config WALS grid (CRITICAL 3 Fix A)
+# Full 64-config WALS grid
 WALS_K = [4, 8, 16, 32]
 WALS_A = [0.5, 1.0, 5.0, 10.0]
 WALS_R = [0.01, 0.1, 1.0, 10.0]
@@ -511,7 +511,7 @@ def main():
             fitted[(par_only, t_idx)] = (wg, wj, wjr, bg, bj)
     print(f"All WALS/BPR grids finished in {time.time()-t_pool:.1f}s!", flush=True)
 
-    # Save structured output for Part 2 (CISA + Conformal + Dropout)
+    # Structured output, saved to holdout_results.json
     export_json = {"releases": RELEASES, "modes": {}}
 
     for par_only, mlbl in [(True, "PARENT-ONLY (T1xxx)"), (False, "FULL SUB-TECHNIQUES")]:
@@ -602,7 +602,7 @@ def main():
                 "r_cosj_rec": norm_mat(cos_j_rec, avg_rank_pct),
                 "r_cosj_bin": norm_mat(cos_j_bin, avg_rank_pct),
                 "r_tie_wmf": norm_mat(tie_wmf_sc, avg_rank_pct) if t_idx >= 6 else None,
-                # Minmax & Z-score normalizations for MAJOR 5a check
+                # Minmax & Z-score normalizations
                 "mm_rec2": norm_mat(rec2_sc, minmax_norm),
                 "mm_cosj_rec": norm_mat(cos_j_rec, minmax_norm),
                 "zs_rec2": norm_mat(rec2_sc, zscore_norm),
@@ -898,7 +898,7 @@ def main():
                       "FixedLam(Rec+WALS_JR)", "EB_nk(Rec+WALS_JR,prior-m)"] + post_tie_extra,
                      show_tie_ref=True)
 
-        # Print explicit Stage 1 decomposition on t=6..9 (CRITICAL 3 Fix A)
+        # Print explicit Stage 1 decomposition on t=6..9
         print(f"\n--- STAGE 1 EXACT DECOMPOSITION ON STRICT POST-CUTOFF (t=6..9) [{mlbl}] ---")
         ref6 = [r for t in range(6, 10) for r in rows_clean["TopTech"][t]]
         g6 = [r["g"] for r in ref6]; rel6 = [r["rel"] for r in ref6]
@@ -969,7 +969,7 @@ def main():
                 "walsjr_lam": lam_wjr, "walsjr_m": m_wjr, "walsjr_cfg": list(wcfg_jr),
             }
 
-        # Export conformal & episode rows for Part 2
+        # Export per-episode rows
         key_str = "parent" if par_only else "subtech"
         conf_models = [
             "TopTech", "RecExp2y", "WALS_J", "WALS_JR", "CosJ_rec",

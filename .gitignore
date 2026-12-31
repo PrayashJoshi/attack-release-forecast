@@ -20,3 +20,5 @@ submission/*.log
 submission/*.out
 submission/*.synctex.gz
 submission/main-backup.tex
+# Working draft, kept locally; the report is submission/main.tex and main.pdf
+submission/draft.md

@@ -1,8 +1,14 @@
 # attack-release-forecast
 
-Can we forecast which techniques MITRE will add to a known threat group in the next ATT&CK release? This repository tests that question on a time-ordered holdout. Each model sees one release and is scored on the group-technique links that first appear in the next one. Popularity, meaning how many groups use each technique, is the baseline. A recency count beats it: the same count, but with each link's weight decaying with its age (time constant two years). The matrix factorization we tested, tuned only on earlier releases, shows no evidence of beating popularity.
+MITRE ATT&CK is a public catalogue of cyber attack techniques and the threat groups reported to use them. Each release adds techniques to known groups. Seeing only one release, can we forecast which techniques the next one will add to each group? This repository tests that on a time-ordered holdout: each model ranks the techniques a group does not yet have and is scored on the links that first appear in the next release.
 
-This is our submission to the Apart Research x SL5 Threat Intelligence & Threat Modelling sprint (Dec 4-6, 2026). The work is in `forecast/`. The folders under `pilots/` hold three earlier pilots that we closed.
+**Main result.** A recency count (how many groups use a technique, with each link's weight decaying with its age, time constant two years) places on average 39.5% of a group's new techniques in its top 20. A plain popularity count places 34.2%. The difference is +0.052, 95% interval [+0.010, +0.107], over 43 episodes (one group in one release step) from 30 groups. The matrix factorization we tested, tuned only on earlier releases, shows no evidence of beating popularity.
+
+**Main limit.** The gain is concentrated. Three of the 43 episodes supply 89% of it, and the two counts tie in 25. Without those three episodes the difference is +0.006 [-0.015, +0.029]. These releases had also been scored in exploratory work before the analysis plan was fixed.
+
+**Read the report: [submission/main.pdf](submission/main.pdf).** Full result tables are in [forecast/results/summary.md](forecast/results/summary.md), and the benchmark is described in [forecast/bench/BENCHMARK_CARD.md](forecast/bench/BENCHMARK_CARD.md).
+
+This is our submission to the Apart Research x SL5 Threat Intelligence & Threat Modelling sprint (Dec 4-6, 2026). The work is in `forecast/`. The folders under `pilots/` hold three earlier pilots that we closed. The report was submitted while this repository was private, so its text says the repository is private. The organisers have since approved publishing it.
 
 ## Status (2026-12-07)
 
@@ -81,7 +87,7 @@ Outputs go to `forecast/results/`. Each script appends a start record and an end
 | `forecast/` | The submission: analysis plan (`FREEZE.md`), data manifest, scripts and results |
 | `forecast/bench/` | Benchmark: episodes, scorer, reference rankings, forward forecast |
 | `rq.md` | Research questions, motivation and limitations |
-| `submission/` | Report (Markdown draft and LaTeX source), figures and bibliography |
+| `submission/` | Report (PDF and LaTeX source), figures and bibliography |
 | `pilots/sl5/`, `pilots/cedar/`, `pilots/acse-eval/` | Closed pilots, each with its own README |
 | `src/ftm/` | Logged model-call wrapper used by the pilots |
 | `data/raw/` | Downloads (git-ignored) |
@@ -107,4 +113,4 @@ Some files were adapted from the author's repository for the Apart Research AI x
 
 ## License
 
-Code is MIT; text, figures and results are CC BY 4.0; third-party material keeps its own terms. See `LICENSE`.
+Code is MIT; text, figures and results are CC BY 4.0; third-party material keeps its own terms. See `LICENSE`, and `THIRD_PARTY_NOTICES.md` for the third-party sources and their notices.

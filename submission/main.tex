@@ -35,7 +35,7 @@
 \setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 
-% Running headers and footers adapted from main-backup.tex
+% Running headers and footers
 \AtBeginDocument{%
   \fancypagestyle{firstpagestyle}{%
     \fancyhf{}%
@@ -54,9 +54,6 @@
   }%
   \pagestyle{standardpagestyle}%
 }
-
-% Grey placeholder text. Every \ph{...} must be gone before the PDF is submitted: grep -n '\\ph{' main.tex
-\newcommand{\ph}[1]{{\color{gray}\itshape [#1]}}
 
 \begin{document}
 \emergencystretch=1.5em
@@ -86,9 +83,6 @@ Threat intelligence teams use MITRE ATT\&CK group profiles to plan detection. Th
 \end{teaserfigure}
 
 \maketitle
-
-% Official template guide: Intro and Related Work 1 page, Methods and Results 2.5 pages, Discussion 0.5 page.
-% Hard cap: 8 template pages excluding references and appendices. In this two-column layout aim for 4-6 pages.
 
 % Page 1 holds title, teaser, abstract, keywords, and footnote; the Introduction opens page 2.
 \clearpage
@@ -283,7 +277,7 @@ Prayash Joshi is the sole author. The author designed the study, wrote the code 
 \appendix
 % Let two wide tables share the top of an appendix page
 \setcounter{dbltopnumber}{3}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.05}
-% Number appendix tables A1, B1, B2, B3 as in the draft
+% Number appendix tables A1, B1, B2, B3
 \counterwithin*{table}{section}
 \renewcommand{\thetable}{\thesection\arabic{table}}
 
